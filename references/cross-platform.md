@@ -57,5 +57,5 @@ export function GlassSurface({ style, tinted, ...rest }: ViewProps & { tinted?: 
 The kit (`kit/components/`) applies this pattern to every primitive. Keep `Platform.OS` checks **inside** primitives, never in screens.
 
 ## 4. Test matrix
-iOS 26 Simulator (glass) · iOS 18 device or Simulator (no glass → blur fallback) · the slowest Android shop device (release build) ·
+iOS 26 Simulator (glass) · iOS 18 device or Simulator (no glass → blur fallback) · the slowest Android device (release build) ·
 an Android 12+ phone. On each: light, dark, Arabic RTL, the largest font scale. The two platforms side by side should read as the same app.

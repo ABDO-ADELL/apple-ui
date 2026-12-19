@@ -37,7 +37,7 @@ so changing the palette option re-skins everything:
 | `success`, `danger`, `warning`, `info` | `c.gain`/`c.success`, `c.danger`, `c.warning`, `c.info` |
 | `gradients.gold` | `c.metal` + `c.metalStops` |
 | `chart` | `c.chart` (5 colours) |
-Keep app-only brand constants (the `BRAND_INK` navy plate) as they are. Update the app's design doc (`docs/UI-MAP.md`) when the palette changes.
+Keep app-only brand constants as they are, and update the app's design doc when the palette changes.
 
 ## Rules the kit encodes
 - Springs from `motion.ts` only, using the physics form (Reanimated's `duration` is not Apple's).
@@ -47,5 +47,5 @@ Keep app-only brand constants (the `BRAND_INK` navy plate) as they are. Update t
 - Prices go through `PriceText`: tabular, with arrow + colour, and bidi-isolated for Arabic.
 
 ## Verify after copying
-`npx tsc --noEmit`, then the app on an iOS 26 Simulator, an iOS 18 device (no glass), and the slowest Android shop device in a release build.
+`npx tsc --noEmit`, then the app on an iOS 26 Simulator, an iOS 18 device (no glass), and the slowest Android device in a release build.
 Check light and dark, Arabic, and the largest font size (`references/performance.md` §6, `references/cross-platform.md` §4).

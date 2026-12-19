@@ -109,7 +109,7 @@
     },
     "aurum": {
       "name": "Aurum Deep",
-      "mood": "Private-bank gold on deep navy and warm ivory. A navy brand plate (#0C1020) and gold, refined: lower chroma, hue that warms as it darkens.",
+      "mood": "Private-bank gold on deep navy and warm ivory. Deep navy and gold, refined: lower chroma, hue that warms as it darkens.",
       "bestFor": "Gold trading, vaults, ERP for jewellers.",
       "light": {
         "bg": "#FBF9F4",
@@ -213,7 +213,7 @@
           "#B5A6E6"
         ]
       },
-      "inspiredBy": "Brand gold #C9A227 on a navy plate #0C1020; bullion-bar metal"
+      "inspiredBy": "Classic bullion gold on deep navy; bullion-bar metal"
     },
     "champagne": {
       "name": "Apple Champagne",

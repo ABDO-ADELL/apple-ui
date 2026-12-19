@@ -1,7 +1,7 @@
 # Performance: Apple-smooth means 60/120fps, every frame
 
 Apple's motion only feels right when it never drops a frame. One jank during a sheet drag undoes all the spring tuning.
-iPhones with ProMotion run at 120Hz, which gives an 8.3ms frame budget, and mid-range Android shop devices are much slower than an iPhone.
+iPhones with ProMotion run at 120Hz, which gives an 8.3ms frame budget, and mid-range Android devices are much slower than an iPhone.
 
 ## 1. Animate on the UI thread, and only cheap properties
 - Drive motion with Reanimated shared values plus `useAnimatedStyle`. Never use React state per frame: no `setState` in `onScroll`,
