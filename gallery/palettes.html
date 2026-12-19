@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gold Palettes</title>
+<meta name="description" content="Pick a premium gold theme for an Apple-style Expo app: six palettes on real gold-app screens, light and dark, English and Arabic, with hex and contrast.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%238A5A1E'/%3E%3Cstop offset='.4' stop-color='%23F6E3A1'/%3E%3Cstop offset='1' stop-color='%23B98A35'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect x='3' y='3' width='26' height='26' rx='8' fill='url(%23g)'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root { --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", system-ui, sans-serif; --display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", system-ui, sans-serif;
+  --round: ui-rounded, "SF Pro Rounded", -apple-system, "Inter", sans-serif; --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace; --ar: "SF Arabic", "IBM Plex Sans Arabic", -apple-system, sans-serif;
+  --page: #F5F5F7; --card: #FFFFFF; --ink: #1D1D1F; --ink2: #6E6E73; --hair: #D2D2D7; --chip: rgba(0,0,0,.05); color-scheme: light; }
+:root[data-theme="dark"] { --page: #000; --card: #161617; --ink: #F5F5F7; --ink2: #A1A1A6; --hair: #424245; --chip: rgba(255,255,255,.08); color-scheme: dark; }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 70px; }
+body { margin: 0; background: var(--page); color: var(--ink); font: 17px/1.47 var(--font); letter-spacing: -.022em; -webkit-font-smoothing: antialiased; }
+a { color: inherit; }
+button { font: inherit; color: inherit; }
+.bar { position: sticky; top: 0; z-index: 50; display: flex; align-items: center; gap: 14px; flex-wrap: wrap; padding: 10px 22px; min-height: 60px;
+  background: color-mix(in srgb, var(--page) 80%, transparent); -webkit-backdrop-filter: saturate(180%) blur(20px); backdrop-filter: saturate(180%) blur(20px); border-bottom: .5px solid var(--hair); }
+.bar .brand { font: 600 17px var(--display); white-space: nowrap; }
+.bar .brand small { color: var(--ink2); font-weight: 400; margin-inline-start: 6px; }
+.bar .sp { flex: 1; }
+.seg { display: inline-flex; padding: 2px; border-radius: 9px; background: var(--chip); }
+.seg button { border: 0; background: none; padding: 5px 12px; border-radius: 7px; font: 500 13px var(--font); cursor: pointer; color: var(--ink); white-space: nowrap; }
+.seg button.on { background: var(--card); box-shadow: 0 1px 4px rgba(0,0,0,.12); font-weight: 600; }
+.links { display: flex; gap: 8px; flex-wrap: wrap; min-width: 0; max-width: 100%; }
+.links a { font-size: 13px; padding: 5px 10px; border-radius: 14px; background: var(--chip); text-decoration: none; white-space: nowrap; }
+main { max-width: 1480px; margin: 0 auto; padding: 32px 22px 120px; }
+h1 { font: 700 44px/1.08 var(--display); letter-spacing: -.028em; margin: 10px 0 10px; }
+.lede { color: var(--ink2); max-width: 820px; margin: 0 0 28px; }
+h2 { font: 700 30px/1.15 var(--display); letter-spacing: -.02em; margin: 56px 0 8px; }
+h2 + p { color: var(--ink2); margin: 0 0 22px; max-width: 820px; }
+.picker { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 12px; margin-bottom: 26px; }
+.pick { text-align: start; border: 0; border-radius: 18px; padding: 0; background: var(--card); cursor: pointer; overflow: hidden; box-shadow: 0 0 0 1px var(--hair); transition: box-shadow .2s, transform .3s cubic-bezier(0,0,.5,1); }
+.pick:hover { transform: translateY(-2px); }
+.pick.on { box-shadow: 0 0 0 2.5px var(--ink); }
+.pick .art { height: 74px; display: grid; grid-template-columns: 1fr 1fr; }
+.pick .art span { display: block; }
+.pick .meta { padding: 10px 14px 14px; }
+.pick .meta b { display: block; font: 600 16px var(--display); }
+.pick .meta small { color: var(--ink2); font-size: 12.5px; line-height: 1.35; display: block; margin-top: 2px; }
+.detail { background: var(--card); border-radius: 24px; padding: 28px; }
+.detail h3 { font: 700 26px var(--display); margin: 0 0 4px; }
+.detail .mood { color: var(--ink2); margin: 0 0 6px; max-width: 900px; }
+.detail .best { font-size: 14px; color: var(--ink2); margin: 0 0 20px; }
+.phones { display: flex; gap: 26px; flex-wrap: wrap; justify-content: center; }
+.phone-col { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.phone-col .lbl { font: 500 12px var(--font); color: var(--ink2); }
+.ph { --w: 300px; width: var(--w); height: 620px; border-radius: 48px; border: 9px solid #1D1D1F; box-sizing: content-box; position: relative; overflow: hidden; clip-path: inset(0 round 48px);
+  background: var(--bgGrouped); color: var(--label); font-family: var(--font); letter-spacing: -.3px; }
+.ph[dir="rtl"] { font-family: var(--ar); letter-spacing: 0; }
+.ph .isl { position: absolute; top: 9px; left: 50%; width: 96px; height: 28px; margin-left: -48px; border-radius: 15px; background: #000; z-index: 9; }
+.ph .st { position: absolute; top: 0; left: 0; right: 0; height: 44px; display: flex; justify-content: space-between; align-items: center; padding: 6px 28px 0 32px; font: 600 14px var(--font); z-index: 8; direction: ltr; }
+.ph .hm { position: absolute; bottom: 6px; left: 50%; width: 110px; height: 4px; margin-left: -55px; border-radius: 3px; background: var(--label); opacity: .85; z-index: 9; }
+.ph .sc { position: absolute; inset: 0; overflow: hidden; padding: 50px 0 0; }
+.lt { font: 700 27px/1.2 var(--display); letter-spacing: .3px; padding: 4px 16px 10px; }
+.ph[dir="rtl"] .lt { font-family: var(--ar); letter-spacing: 0; font-size: 26px; line-height: 1.35; }
+.hero { margin: 0 12px 12px; border-radius: 20px; padding: 16px; position: relative; overflow: hidden; color: #1B140A; }
+.hero .k { font: 600 11px var(--font); opacity: .75; text-transform: uppercase; letter-spacing: .4px; }
+.ph[dir="rtl"] .hero .k { text-transform: none; letter-spacing: 0; font-family: var(--ar); font-size: 12px; }
+.hero .p { font: 600 34px/1.1 var(--round); font-variant-numeric: tabular-nums; letter-spacing: -.5px; margin-top: 4px; direction: ltr; unicode-bidi: isolate; }
+.ph[dir="rtl"] .hero .p { text-align: right; }
+.hero .chg { font: 600 13px var(--font); font-variant-numeric: tabular-nums; margin-top: 4px; }
+.hero .shine { position: absolute; inset: 0; background: linear-gradient(105deg, transparent 30%, rgba(255,255,255,.35) 45%, transparent 60%); transform: translateX(-120%); }
+.hero.edge { color: var(--label); background: linear-gradient(180deg, color-mix(in srgb, var(--tint) 14%, var(--elevated)), var(--surface)); box-shadow: inset 0 1px 0 color-mix(in srgb, var(--tint) 60%, transparent); }
+.sg { display: flex; margin: 0 12px 12px; padding: 2px; border-radius: 16px; background: var(--fill3); }
+.sg span { flex: 1; text-align: center; font: 500 12px/26px var(--font); border-radius: 14px; }
+.ph[dir="rtl"] .sg span { font-family: var(--ar); }
+.sg span.on { background: var(--segOn); font-weight: 600; box-shadow: 0 2px 6px rgba(0,0,0,.12); }
+.chart { margin: 0 12px 12px; border-radius: 16px; background: var(--surface); padding: 10px 10px 4px; }
+.chart svg { display: block; width: 100%; height: 86px; }
+.grp { margin: 0 12px 12px; border-radius: 18px; background: var(--surface); overflow: hidden; }
+.hd { font: 600 12px var(--font); color: var(--label2); padding: 6px 26px 6px; }
+.ph[dir="rtl"] .hd { font-family: var(--ar); }
+.row { display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 14px; position: relative; }
+.row + .row::before { content: ''; position: absolute; top: 0; inset-inline-start: 56px; inset-inline-end: 0; height: .5px; background: var(--separator); }
+.row.noic + .row.noic::before { inset-inline-start: 14px; }
+.row .ic { width: 32px; height: 32px; border-radius: 9px; flex: none; }
+.row .tx { flex: 1; min-width: 0; font-size: 14.5px; }
+.row .tx small { display: block; font-size: 12px; color: var(--label2); }
+.row .vl { font: 600 14px var(--font); font-variant-numeric: tabular-nums; direction: ltr; unicode-bidi: isolate; }
+.row .cv { color: var(--label3); font-size: 13px; }
+.ph[dir="rtl"] .row .cv { transform: scaleX(-1); }
+.gain { color: var(--gain); } .loss { color: var(--loss); }
+.tab { position: absolute; left: 14px; right: 14px; bottom: 16px; height: 54px; border-radius: 27px; display: flex; align-items: center; justify-content: space-around; padding: 0 6px;
+  background: color-mix(in srgb, var(--elevated) 82%, transparent); -webkit-backdrop-filter: blur(14px) saturate(170%); backdrop-filter: blur(14px) saturate(170%); box-shadow: 0 6px 20px rgba(0,0,0,.14), inset 0 0 0 .5px var(--hairline); }
+.tab span { display: flex; flex-direction: column; align-items: center; gap: 1px; font: 500 9.5px var(--font); color: var(--label2); padding: 5px 12px; border-radius: 22px; }
+.ph[dir="rtl"] .tab span { font-family: var(--ar); font-size: 10px; }
+.tab span.on { color: var(--tintText); background: var(--fill3); }
+.tab svg { width: 20px; height: 20px; }
+.thumb { width: 44px; height: 44px; border-radius: 10px; flex: none; position: relative; overflow: hidden; }
+.thumb::after { content: ''; position: absolute; inset: 0; background: radial-gradient(circle at 32% 28%, rgba(255,250,230,.6), transparent 45%); }
+.swipe { position: relative; overflow: hidden; }
+.swipe .acts { position: absolute; inset-block: 0; inset-inline-end: 0; display: flex; }
+.swipe .acts span { width: 66px; display: flex; align-items: center; justify-content: center; font: 600 12px var(--font); }
+.ph[dir="rtl"] .swipe .acts span { font-family: var(--ar); }
+.swipe .front { background: var(--surface); transform: translateX(-132px); }
+.ph[dir="rtl"] .swipe .front { transform: translateX(132px); }
+.photo { height: 230px; position: relative; overflow: hidden; }
+.photo .ring { position: absolute; left: 50%; top: 52%; width: 150px; height: 150px; margin: -75px 0 0 -75px; border-radius: 50%; }
+.photo .ring::after { content: ''; position: absolute; inset: 22px; border-radius: 50%; background: var(--bgGrouped); }
+.btn { margin: 0 12px; height: 46px; border-radius: 23px; display: flex; align-items: center; justify-content: center; font: 600 15px var(--font); background: var(--tint); color: var(--onTint); }
+.ph[dir="rtl"] .btn { font-family: var(--ar); }
+.btn.sec { background: var(--tintSoft); color: var(--tintText); margin-top: 8px; }
+.sheet { position: absolute; left: 6px; right: 6px; bottom: 6px; height: 170px; border-radius: 38px; background: color-mix(in srgb, var(--elevated) 90%, transparent); -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px); box-shadow: 0 -6px 30px rgba(0,0,0,.18); padding: 12px 16px; z-index: 7; }
+.sheet .grab { width: 34px; height: 4px; border-radius: 2px; background: var(--label3); margin: 0 auto 10px; }
+.sheet .t { font: 600 15px var(--font); text-align: center; margin-bottom: 10px; }
+.ph[dir="rtl"] .sheet .t { font-family: var(--ar); }
+.swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: 10px; margin-top: 24px; }
+.sw { border: 0; padding: 0; text-align: start; border-radius: 12px; overflow: hidden; background: var(--page); cursor: copy; box-shadow: 0 0 0 1px var(--hair); }
+.sw i { display: block; height: 46px; }
+.sw div { padding: 7px 9px; font-size: 11.5px; line-height: 1.35; }
+.sw b { display: block; font-weight: 600; font-size: 12px; }
+.sw code { font: 10.5px var(--mono); color: var(--ink2); }
+.sw .cr { float: right; font: 600 10px var(--font); padding: 1px 5px; border-radius: 5px; background: var(--chip); }
+.sw .cr.ok { color: #1E7D3A; } .sw .cr.bad { color: #D70015; }
+:root[data-theme="dark"] .sw .cr.ok { color: #30D158; } :root[data-theme="dark"] .sw .cr.bad { color: #FF4245; }
+.metalbar { height: 44px; border-radius: 12px; margin-top: 12px; }
+.compare { display: grid; grid-template-columns: repeat(auto-fill, minmax(206px, 1fr)); gap: 16px; }
+.compare .phone-col .ph { --w: 196px; height: 430px; border-width: 7px; border-radius: 38px; clip-path: inset(0 round 38px); }
+.compare .ph .st { padding: 4px 16px 0 22px; font-size: 11px; }
+.compare .ph .isl { width: 70px; height: 22px; margin-left: -35px; top: 8px; }
+.compare .ph .lt { font-size: 22px; }
+.compare .hero .p { font-size: 21px; white-space: nowrap; }
+.compare .tab span { padding: 4px 7px; font-size: 8.5px; }
+.lib { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
+.lib .sw i { height: 58px; }
+.lib h4 { grid-column: 1 / -1; margin: 18px 0 2px; font: 600 15px var(--font); }
+.conf { font-size: 10px; color: var(--ink2); }
+.toast { position: fixed; bottom: 22px; left: 50%; transform: translateX(-50%) translateY(20px); opacity: 0; padding: 10px 16px; border-radius: 20px; background: var(--ink); color: var(--page); font: 500 13px var(--font); transition: opacity .2s, transform .35s cubic-bezier(.34,1.4,.64,1); pointer-events: none; z-index: 99; }
+.toast.on { opacity: 1; transform: translateX(-50%); }
+@media (max-width: 700px) { main { padding: 20px 12px 100px; } h1 { font-size: 32px; } .detail { padding: 18px 12px; } .ph { --w: calc(100vw - 70px); } .bar { padding: 8px 12px; } }
+</style>
+</head>
+<body>
+<header class="bar">
+  <span class="brand">Gold Palettes<small>apple-ui</small></span>
+  <span class="seg" id="schemeSeg"><button data-v="light" class="on">Light</button><button data-v="dark">Dark</button><button data-v="both">Both</button></span>
+  <span class="seg" id="langSeg"><button data-v="en" class="on">English</button><button data-v="ar">عربي</button></span>
+  <span class="seg" id="pageSeg"><button data-v="light" class="on">Page light</button><button data-v="dark">Page dark</button></span>
+  <span class="sp"></span>
+  <span class="links"><a href="#pick">Options</a><a href="#compare">Compare all</a><a href="#library">Apple colours</a><a href="mobile.html">Components ›</a><a href="web.html">Web ›</a></span>
+</header>
+<main>
+  <h1>Pick your gold.</h1>
+  <p class="lede">Six complete themes for an Apple-style gold app: Apple Default plus five golds. Each one is shown on three real screens, in light and dark, English or Arabic.
+    Every colour pair passes the contrast checks in <code>kit/tools/contrast.mjs</code>. Click any swatch to copy its hex. The same values are in <code>kit/theme/palettes.json</code>,
+    and the <b>Palette</b> menu in <a href="mobile.html">mobile.html</a> applies them to every component.</p>
+
+  <section id="pick"><div class="picker" id="picker"></div><div class="detail" id="detail"></div></section>
+
+  <section id="compare"><h2>Compare all six</h2><p>The same home screen in every option. Switch Light/Dark and English/Arabic in the bar.</p><div class="compare" id="compareGrid"></div></section>
+
+  <section id="library"><h2>Apple colour library</h2><p>The colours Apple ships: iOS 26 system colours, the gold and premium product finishes, and app palettes. Confidence: <b>H</b> = Apple-published, <b>M</b> = sources agree, <b>L</b> = sampled or recreated. Full sources are in <code>references/colors-apple.md</code>.</p><div class="lib" id="lib"></div></section>
+</main>
+<div class="toast" id="toast"></div>
+<!--PALETTES:BEGIN--><script>const PALETTES = {"version":1,"notes":"Single source of truth for kit/theme (RN) and gallery/palettes.html + mobile.html. Checked by kit/tools/contrast.mjs. Gold rules: references/gold-themes.md.","options":{"apple":{"name":"Apple Default","mood":"Stock iOS 26: system blue on white and black. The baseline every Apple user already knows.","bestFor":"Utility screens, settings, anything that should feel exactly like iOS.","exceptions":{"onTint/tint":"Apple's own filled button (white on systemBlue) is about 3.4:1; kept faithful. Use 17pt semibold or larger labels.","label2/bg":"Apple's secondaryLabel is 3.4:1 on white; kept faithful. The gold options use a darker base and pass AA.","label2/surface":"Same as label2/bg."},"light":{"bg":"#FFFFFF","bgGrouped":"#F2F2F7","surface":"#FFFFFF","elevated":"#FFFFFF","elevated2":"#F2F2F7","label":"#000000","label2":"rgba(60,60,67,0.6)","label3":"rgba(60,60,67,0.3)","label4":"rgba(60,60,67,0.18)","separator":"rgba(60,60,67,0.29)","hairline":"#C6C6C8","fill":"rgba(120,120,128,0.2)","fill2":"rgba(120,120,128,0.16)","fill3":"rgba(118,118,128,0.12)","tint":"#0088FF","tintText":"#0066CC","onTint":"#FFFFFF","tintSoft":"rgba(0,136,255,0.14)","metal":["#8E8E93","#E5E5EA","#AEAEB2","#F7F7F9","#9A9AA0"],"metalStops":[0,0.35,0.55,0.82,1],"gain":"#1E7D3A","loss":"#D70015","success":"#1E7D3A","warning":"#C55300","danger":"#D70015","info":"#0066CC","chart":["#0088FF","#34C759","#FF8D28","#CB30E0","#00C3D0"]},"dark":{"bg":"#000000","bgGrouped":"#000000","surface":"#1C1C1E","elevated":"#1C1C1E","elevated2":"#2C2C2E","label":"#FFFFFF","label2":"rgba(235,235,245,0.6)","label3":"rgba(235,235,245,0.3)","label4":"rgba(235,235,245,0.16)","separator":"rgba(84,84,88,0.6)","hairline":"#38383A","fill":"rgba(120,120,128,0.36)","fill2":"rgba(120,120,128,0.32)","fill3":"rgba(118,118,128,0.24)","tint":"#0091FF","tintText":"#3DA5FF","onTint":"#FFFFFF","tintSoft":"rgba(0,145,255,0.2)","metal":["#48484A","#AEAEB2","#636366","#D1D1D6","#58585C"],"metalStops":[0,0.35,0.55,0.82,1],"gain":"#30D158","loss":"#FF4245","success":"#30D158","warning":"#FF9230","danger":"#FF4245","info":"#3DA5FF","chart":["#0091FF","#30D158","#FF9230","#DB34F2","#00D2E0"]},"inspiredBy":"iOS 26 system colours"},"aurum":{"name":"Aurum Deep","mood":"Private-bank gold on deep navy and warm ivory. A navy brand plate (#0C1020) and gold, refined: lower chroma, hue that warms as it darkens.","bestFor":"Gold trading, vaults, ERP for jewellers.","light":{"bg":"#FBF9F4","bgGrouped":"#F3F0E8","surface":"#FFFFFF","elevated":"#FFFFFF","elevated2":"#F3F0E8","label":"#121628","label2":"rgba(18,22,40,0.64)","label3":"rgba(18,22,40,0.32)","label4":"rgba(18,22,40,0.18)","separator":"rgba(18,22,40,0.14)","hairline":"#DCD6C9","fill":"rgba(110,98,74,0.18)","fill2":"rgba(110,98,74,0.14)","fill3":"rgba(110,98,74,0.10)","tint":"#B5812A","tintText":"#86601F","onTint":"#16120A","tintSoft":"rgba(181,129,42,0.14)","metal":["#8A5A1E","#C8963E","#F6E3A1","#D4A548","#A87828","#E9C979","#B98A35"],"metalStops":[0,0.18,0.38,0.52,0.72,0.9,1],"gain":"#267B4C","loss":"#AF3D34","success":"#267B4C","warning":"#B4461B","danger":"#AF3D34","info":"#2F5F96","chart":["#B5812A","#2F5F96","#3F8A62","#B0583F","#7A6AA8"]},"dark":{"bg":"#0A0E1A","bgGrouped":"#0A0E1A","surface":"#131A2B","elevated":"#182036","elevated2":"#1F2942","label":"#F3EEE3","label2":"rgba(236,229,214,0.64)","label3":"rgba(236,229,214,0.32)","label4":"rgba(236,229,214,0.18)","separator":"rgba(150,160,190,0.22)","hairline":"#2A3350","fill":"rgba(140,150,180,0.26)","fill2":"rgba(140,150,180,0.20)","fill3":"rgba(140,150,180,0.14)","tint":"#D8B46A","tintText":"#E4C687","onTint":"#16120A","tintSoft":"rgba(216,180,106,0.16)","metal":["#7E5219","#C8963E","#F6E3A1","#D4A548","#9A6E24","#E9C979","#B08332"],"metalStops":[0,0.18,0.38,0.52,0.72,0.9,1],"gain":"#6DC88F","loss":"#EB827B","success":"#6DC88F","warning":"#F0A06A","danger":"#EB827B","info":"#8FB4E6","chart":["#D8B46A","#8FB4E6","#6DC88F","#EB927B","#B5A6E6"]},"inspiredBy":"Brand gold #C9A227 on a navy plate #0C1020; bullion-bar metal"},"champagne":{"name":"Apple Champagne","mood":"Apple's soft product golds (iPhone Gold, Watch Light Gold, Starlight) on warm whites. Quiet, airy, expensive by restraint.","bestFor":"Customer-facing catalogue, jewellery showcase, light-first apps.","light":{"bg":"#FAF6F2","bgGrouped":"#F7EFE2","surface":"#FFFFFF","elevated":"#FFFFFF","elevated2":"#F7EFE2","label":"#1E1A16","label2":"rgba(52,42,32,0.66)","label3":"rgba(52,42,32,0.32)","label4":"rgba(52,42,32,0.18)","separator":"rgba(80,64,44,0.16)","hairline":"#E6DCCB","fill":"rgba(140,118,86,0.18)","fill2":"rgba(140,118,86,0.14)","fill3":"rgba(140,118,86,0.10)","tint":"#A8865A","tintText":"#7A6146","onTint":"#1E1A16","tintSoft":"rgba(168,134,90,0.14)","metal":["#E9D9B4","#FEFBF4","#DFD0A6","#F9ECCC","#E3D2AD"],"metalStops":[0,0.3,0.55,0.8,1],"gain":"#267B4C","loss":"#AF3D34","success":"#267B4C","warning":"#B4461B","danger":"#AF3D34","info":"#3D6488","chart":["#A8865A","#3D6488","#4C8A66","#B26450","#8A7AAE"]},"dark":{"bg":"#13110F","bgGrouped":"#13110F","surface":"#1D1A17","elevated":"#24201C","elevated2":"#2D2823","label":"#F3EDE3","label2":"rgba(240,232,218,0.64)","label3":"rgba(240,232,218,0.32)","label4":"rgba(240,232,218,0.18)","separator":"rgba(200,185,160,0.18)","hairline":"#37312A","fill":"rgba(180,165,140,0.26)","fill2":"rgba(180,165,140,0.20)","fill3":"rgba(180,165,140,0.14)","tint":"#E3CCA2","tintText":"#EAD8B6","onTint":"#1E1A16","tintSoft":"rgba(227,204,162,0.16)","metal":["#8C7558","#DFD0A6","#B89C76","#F3E6CC","#9E8564"],"metalStops":[0,0.32,0.55,0.8,1],"gain":"#6DC88F","loss":"#EB827B","success":"#6DC88F","warning":"#F0A06A","danger":"#EB827B","info":"#9DBBD8","chart":["#E3CCA2","#9DBBD8","#7FC79A","#E8957F","#BBAEE0"]},"inspiredBy":"iPhone 14 Pro Gold #F4E8CE, iPhone Air Light Gold #FAF2E3, Starlight #FAF6F2, Watch Radiant Gold #F2E1B6","notes":"Card metal is a satin version of Apple's measured Radiant Gold (apple-colors.json metals.appleRadiantGold) without its dark terminator band, so text on it stays legible. Use the full Radiant Gold gradient for text-free art."},"desert":{"name":"Desert Titanium","mood":"Sand and bronze over titanium greys, like iPhone 16 Pro in Desert Titanium. Modern, technical, warm.","bestFor":"Analytics, inventory and reports where gold should feel engineered, not ornate.","light":{"bg":"#F7F6F4","bgGrouped":"#EFEDE9","surface":"#FFFFFF","elevated":"#FFFFFF","elevated2":"#EFEDE9","label":"#1B1A19","label2":"rgba(40,36,32,0.66)","label3":"rgba(40,36,32,0.32)","label4":"rgba(40,36,32,0.18)","separator":"rgba(60,54,48,0.16)","hairline":"#DDD8D1","fill":"rgba(118,110,100,0.18)","fill2":"rgba(118,110,100,0.14)","fill3":"rgba(118,110,100,0.10)","tint":"#8E6E54","tintText":"#7A5C44","onTint":"#FFFFFF","tintSoft":"rgba(142,110,84,0.14)","metal":["#8A7564","#A8907E","#E6D6C6","#BFA48F","#A8907E","#D8C3B0"],"metalStops":[0,0.22,0.45,0.62,0.82,1],"gain":"#267B4C","loss":"#AF3D34","success":"#267B4C","warning":"#B4461B","danger":"#AF3D34","info":"#46627E","chart":["#8E6E54","#46627E","#4C8A66","#B26450","#7F7598"]},"dark":{"bg":"#111111","bgGrouped":"#111111","surface":"#1B1A19","elevated":"#232220","elevated2":"#2C2A28","label":"#F2EFEB","label2":"rgba(236,231,225,0.64)","label3":"rgba(236,231,225,0.32)","label4":"rgba(236,231,225,0.18)","separator":"rgba(190,180,168,0.18)","hairline":"#34312E","fill":"rgba(160,150,140,0.26)","fill2":"rgba(160,150,140,0.20)","fill3":"rgba(160,150,140,0.14)","tint":"#CDB197","tintText":"#DCC4AD","onTint":"#1A1512","tintSoft":"rgba(205,177,151,0.16)","metal":["#5E4E42","#A8907E","#E0CDBB","#BFA48F","#8F7868","#CDB197"],"metalStops":[0,0.22,0.45,0.62,0.82,1],"gain":"#6DC88F","loss":"#EB827B","success":"#6DC88F","warning":"#F0A06A","danger":"#EB827B","info":"#A3B9CF","chart":["#CDB197","#A3B9CF","#7FC79A","#E8957F","#B3AACB"]},"inspiredBy":"iPhone 16 Pro Desert Titanium #BFA48F (shade #A8907E), Natural Titanium #C2BCB2"},"blackCard":{"name":"Black Card","mood":"Warm OLED black with a restrained gold, like a black metal card. Gold only on numbers, the primary action and card art.","bestFor":"Premium/VIP tier, night use, owners' dashboards. Dark-first.","light":{"bg":"#F6F5F2","bgGrouped":"#EEECE7","surface":"#FFFFFF","elevated":"#FFFFFF","elevated2":"#EEECE7","label":"#171512","label2":"rgba(30,26,22,0.66)","label3":"rgba(30,26,22,0.32)","label4":"rgba(30,26,22,0.18)","separator":"rgba(30,26,22,0.14)","hairline":"#DEDAD2","fill":"rgba(110,102,92,0.18)","fill2":"rgba(110,102,92,0.14)","fill3":"rgba(110,102,92,0.10)","tint":"#1C1A17","tintText":"#86601F","onTint":"#E8CE99","tintSoft":"rgba(28,26,23,0.08)","metal":["#8A5A1E","#C8963E","#F6E3A1","#D4A548","#A87828","#E9C979","#B98A35"],"metalStops":[0,0.18,0.38,0.52,0.72,0.9,1],"gain":"#267B4C","loss":"#AF3D34","success":"#267B4C","warning":"#B4461B","danger":"#AF3D34","info":"#3D5F85","chart":["#B5812A","#1C1A17","#3F8A62","#B0583F","#6E7FA3"]},"dark":{"bg":"#0B0A09","bgGrouped":"#0B0A09","surface":"#161412","elevated":"#1E1B18","elevated2":"#28241F","label":"#F2EEE6","label2":"rgba(242,238,230,0.62)","label3":"rgba(242,238,230,0.30)","label4":"rgba(242,238,230,0.16)","separator":"rgba(220,200,160,0.14)","hairline":"#2E2924","fill":"rgba(170,155,130,0.24)","fill2":"rgba(170,155,130,0.18)","fill3":"rgba(170,155,130,0.12)","tint":"#DCB875","tintText":"#E8CE99","onTint":"#17130B","tintSoft":"rgba(220,184,117,0.14)","metal":["#7E5219","#C8963E","#F6E3A1","#D4A548","#9A6E24","#E9C979","#B08332"],"metalStops":[0,0.18,0.38,0.52,0.72,0.9,1],"gain":"#6DC88F","loss":"#EB827B","success":"#6DC88F","warning":"#F0A06A","danger":"#EB827B","info":"#9DB6D6","chart":["#DCB875","#9DB6D6","#6DC88F","#EB927B","#BFB0E0"]},"inspiredBy":"Watch Ultra Black #0F0E0E, Black Titanium #3C3C3D, polished gold bar"},"roseGold":{"name":"Rose Gold","mood":"Pink-copper gold (iPhone Rose Gold era) on blush ivory and warm plum-black. Soft, jewellery-boutique.","bestFor":"Bridal and fashion jewellery, customer apps with a softer brand.","light":{"bg":"#FDF9F7","bgGrouped":"#F8EFEA","surface":"#FFFFFF","elevated":"#FFFFFF","elevated2":"#F8EFEA","label":"#241B1A","label2":"rgba(58,40,36,0.66)","label3":"rgba(58,40,36,0.32)","label4":"rgba(58,40,36,0.18)","separator":"rgba(90,60,52,0.15)","hairline":"#EBDCD4","fill":"rgba(150,110,98,0.18)","fill2":"rgba(150,110,98,0.14)","fill3":"rgba(150,110,98,0.10)","tint":"#B9786A","tintText":"#865448","onTint":"#241B1A","tintSoft":"rgba(185,120,106,0.14)","metal":["#A38175","#D2AFA1","#F0D0C3","#FCE2D7","#FEEEE8","#D2AFA1"],"metalStops":[0,0.25,0.5,0.72,0.85,1],"gain":"#267B4C","loss":"#AF3D34","success":"#267B4C","warning":"#B4461B","danger":"#AF3D34","info":"#4A6385","chart":["#B9786A","#4A6385","#4C8A66","#C29A52","#8C78AA"]},"dark":{"bg":"#120E0E","bgGrouped":"#120E0E","surface":"#1C1717","elevated":"#241E1E","elevated2":"#2E2626","label":"#F5ECE8","label2":"rgba(242,228,222,0.64)","label3":"rgba(242,228,222,0.32)","label4":"rgba(242,228,222,0.18)","separator":"rgba(220,180,168,0.16)","hairline":"#352B2A","fill":"rgba(185,150,140,0.24)","fill2":"rgba(185,150,140,0.18)","fill3":"rgba(185,150,140,0.12)","tint":"#DEA68D","tintText":"#E8BCA7","onTint":"#241B1A","tintSoft":"rgba(222,166,141,0.16)","metal":["#A38175","#D2AFA1","#F0D0C3","#FCE2D7","#FEEEE8","#D2AFA1"],"metalStops":[0,0.25,0.5,0.72,0.85,1],"gain":"#6DC88F","loss":"#EB827B","success":"#6DC88F","warning":"#F0A06A","danger":"#EB827B","info":"#A0B4D6","chart":["#DEA68D","#A0B4D6","#7FC79A","#DDBA7A","#C1AEE0"]},"inspiredBy":"iPhone 6s Rose Gold #FAD2CD, Watch Rose Gold #F6D9CD"}}};</script><!--PALETTES:END-->
+<!--LIBRARY:BEGIN--><script>const LIBRARY = [{"group":"iOS 26 system colours (light)","name":"systemRed","hex":"#FF383C","conf":"H","where":"dark #FF4245"},{"group":"iOS 26 system colours (light)","name":"systemOrange","hex":"#FF8D28","conf":"H","where":"dark #FF9230"},{"group":"iOS 26 system colours (light)","name":"systemYellow","hex":"#FFCC00","conf":"H","where":"dark #FFD600"},{"group":"iOS 26 system colours (light)","name":"systemGreen","hex":"#34C759","conf":"H","where":"dark #30D158"},{"group":"iOS 26 system colours (light)","name":"systemMint","hex":"#00C8B3","conf":"H","where":"dark #00DAC3"},{"group":"iOS 26 system colours (light)","name":"systemTeal","hex":"#00C3D0","conf":"H","where":"dark #00D2E0"},{"group":"iOS 26 system colours (light)","name":"systemCyan","hex":"#00C0E8","conf":"H","where":"dark #3CD3FE"},{"group":"iOS 26 system colours (light)","name":"systemBlue","hex":"#0088FF","conf":"H","where":"dark #0091FF; classic #007AFF"},{"group":"iOS 26 system colours (light)","name":"systemIndigo","hex":"#6155F5","conf":"H","where":"dark #6D7CFF"},{"group":"iOS 26 system colours (light)","name":"systemPurple","hex":"#CB30E0","conf":"H","where":"dark #DB34F2"},{"group":"iOS 26 system colours (light)","name":"systemPink","hex":"#FF2D55","conf":"H","where":"dark #FF375F"},{"group":"iOS 26 system colours (light)","name":"systemBrown","hex":"#AC7F5E","conf":"H","where":"dark #B78A66"},{"group":"iOS grays & dark elevations","name":"systemGray","hex":"#8E8E93","conf":"H","where":"both schemes"},{"group":"iOS grays & dark elevations","name":"systemGray6","hex":"#F2F2F7","conf":"H","where":"grouped bg light"},{"group":"iOS grays & dark elevations","name":"Dark base","hex":"#000000","conf":"H","where":"systemBackground dark"},{"group":"iOS grays & dark elevations","name":"Dark elevated 1","hex":"#1C1C1E","conf":"M","where":"secondary / elevated"},{"group":"iOS grays & dark elevations","name":"Dark elevated 2","hex":"#2C2C2E","conf":"M","where":"tertiary / elevated secondary"},{"group":"iOS grays & dark elevations","name":"Dark elevated 3","hex":"#3A3A3C","conf":"M","where":"elevated tertiary"},{"group":"Apple golds & champagnes (product finishes)","name":"iPhone 6s/7 Gold","hex":"#F2DAC1","conf":"M","where":"2015–16 swatch"},{"group":"Apple golds & champagnes (product finishes)","name":"iPhone 8 Gold","hex":"#F7E8DD","conf":"M","where":"2017"},{"group":"Apple golds & champagnes (product finishes)","name":"iPhone XS Gold","hex":"#FADFC6","conf":"M","where":"2018"},{"group":"Apple golds & champagnes (product finishes)","name":"iPhone 11 Pro Gold","hex":"#FAD7BD","conf":"H","where":"2019"},{"group":"Apple golds & champagnes (product finishes)","name":"iPhone 12 Pro Gold","hex":"#FCEBD3","conf":"H","where":"2020; also MacBook Air M1 Gold"},{"group":"Apple golds & champagnes (product finishes)","name":"iPhone 13 Pro Gold","hex":"#FAE7CF","conf":"H","where":"2021"},{"group":"Apple golds & champagnes (product finishes)","name":"iPhone 14 Pro Gold","hex":"#F4E8CE","conf":"H","where":"2022, CSS = swatch exactly"},{"group":"Apple golds & champagnes (product finishes)","name":"iPhone Air Light Gold","hex":"#FAF2E3","conf":"H","where":"2025"},{"group":"Apple golds & champagnes (product finishes)","name":"Watch Gold titanium","hex":"#F4DEC8","conf":"H","where":"Series 10/11"},{"group":"Apple golds & champagnes (product finishes)","name":"Watch Radiant Gold titanium","hex":"#F2E1B6","conf":"M","where":"Series 12, 2026"},{"group":"Apple golds & champagnes (product finishes)","name":"Watch Light Gold aluminium","hex":"#E3D2BA","conf":"M","where":"Series 12, 2026"},{"group":"Apple golds & champagnes (product finishes)","name":"Watch Gold stainless","hex":"#D4BDA1","conf":"M","where":"Series 7–9"},{"group":"Apple golds & champagnes (product finishes)","name":"Watch Dark Bronze","hex":"#4B372A","conf":"M","where":"Series 12 aluminium"},{"group":"Apple golds & champagnes (product finishes)","name":"iPhone 6s Rose Gold","hex":"#FAD2CD","conf":"M","where":"2015–16"},{"group":"Apple golds & champagnes (product finishes)","name":"Watch Rose Gold aluminium","hex":"#F6D9CD","conf":"H","where":"Series 10/11"},{"group":"Apple golds & champagnes (product finishes)","name":"Starlight (iPhone)","hex":"#FAF6F2","conf":"H","where":"iPhone 13/14"},{"group":"Apple golds & champagnes (product finishes)","name":"Starlight (MacBook Air)","hex":"#F0E4D3","conf":"H","where":"M2–M4, CSS = swatch"},{"group":"Titaniums & neutrals","name":"Desert Titanium","hex":"#BFA48F","conf":"H","where":"iPhone 16 Pro; shade #A8907E"},{"group":"Titaniums & neutrals","name":"Natural Titanium","hex":"#C2BCB2","conf":"H","where":"iPhone 16 Pro"},{"group":"Titaniums & neutrals","name":"White Titanium","hex":"#F2F1ED","conf":"H","where":"iPhone 16 Pro"},{"group":"Titaniums & neutrals","name":"Black Titanium","hex":"#3C3C3D","conf":"H","where":"iPhone 16 Pro"},{"group":"Titaniums & neutrals","name":"Blue Titanium","hex":"#202630","conf":"H","where":"iPhone 15 Pro"},{"group":"Titaniums & neutrals","name":"Watch Slate titanium","hex":"#47423D","conf":"H","where":"Series 10/11"},{"group":"Titaniums & neutrals","name":"Watch Ultra Black","hex":"#0F0E0E","conf":"M","where":"Ultra 3"},{"group":"Titaniums & neutrals","name":"Space Black (iPhone 14 Pro)","hex":"#403E3D","conf":"H","where":"2022"},{"group":"Titaniums & neutrals","name":"Graphite","hex":"#54524F","conf":"H","where":"iPhone 13 Pro"},{"group":"Titaniums & neutrals","name":"Midnight (iPhone)","hex":"#232A31","conf":"H","where":"iPhone 13/14"},{"group":"Titaniums & neutrals","name":"Midnight (MacBook Air)","hex":"#2E3642","conf":"H","where":"M2–M4"},{"group":"Titaniums & neutrals","name":"Silver (iPhone 18 Pro)","hex":"#F7F7F7","conf":"H","where":"2026"},{"group":"Titaniums & neutrals","name":"Space Gray (MacBook)","hex":"#7D7E80","conf":"H","where":"M1–M3"},{"group":"Signature Pro colours","name":"Midnight Green","hex":"#4E5851","conf":"M","where":"iPhone 11 Pro (swatch #6C7A71)"},{"group":"Signature Pro colours","name":"Pacific Blue","hex":"#284659","conf":"H","where":"iPhone 12 Pro"},{"group":"Signature Pro colours","name":"Sierra Blue","hex":"#A7C1D9","conf":"H","where":"iPhone 13 Pro"},{"group":"Signature Pro colours","name":"Alpine Green","hex":"#576856","conf":"H","where":"iPhone 13 Pro"},{"group":"Signature Pro colours","name":"Deep Purple","hex":"#594F63","conf":"H","where":"iPhone 14 Pro"},{"group":"Signature Pro colours","name":"Cosmic Orange","hex":"#F77E2D","conf":"H","where":"iPhone 17 Pro"},{"group":"Signature Pro colours","name":"Deep Blue","hex":"#32374A","conf":"H","where":"iPhone 17 Pro"},{"group":"Signature Pro colours","name":"Burgundy","hex":"#4D1821","conf":"H","where":"iPhone 18 Pro, 2026"},{"group":"Signature Pro colours","name":"Glacier","hex":"#E8F2FF","conf":"H","where":"iPhone 18 Pro, 2026"},{"group":"Current lineup colours (2026)","name":"iPhone Air Sky Blue","hex":"#E3F1FA","conf":"H","where":"iPhone Air"},{"group":"Current lineup colours (2026)","name":"iPhone 17 Lavender","hex":"#E6D5F1","conf":"H","where":"iPhone 17"},{"group":"Current lineup colours (2026)","name":"iPhone 17 Mist Blue","hex":"#A2B9DC","conf":"H","where":"iPhone 17"},{"group":"Current lineup colours (2026)","name":"iPhone 17 Sage","hex":"#B4C294","conf":"H","where":"iPhone 17"},{"group":"Current lineup colours (2026)","name":"iPhone 17e Soft Pink","hex":"#FCE7E6","conf":"H","where":"iPhone 17e"},{"group":"Current lineup colours (2026)","name":"iPhone Duo Night Sky","hex":"#394452","conf":"H","where":"iPhone Duo"},{"group":"Current lineup colours (2026)","name":"MacBook Air Sky Blue","hex":"#C8D8E0","conf":"H","where":"MacBook Air M4"},{"group":"Current lineup colours (2026)","name":"Watch Pearl White ceramic","hex":"#F0EAE4","conf":"M","where":"Series 12"},{"group":"Current lineup colours (2026)","name":"Watch Night Blue ceramic","hex":"#2A3040","conf":"M","where":"Series 12"},{"group":"App & brand palettes","name":"Activity Move","hex":"#FA114F","conf":"H","where":"Fitness ring, always on black"},{"group":"App & brand palettes","name":"Activity Exercise","hex":"#A6FF00","conf":"H","where":"Fitness ring"},{"group":"App & brand palettes","name":"Activity Stand","hex":"#00FFF6","conf":"H","where":"Fitness ring"},{"group":"App & brand palettes","name":"Apple Music red","hex":"#FA243C","conf":"M","where":"apple.com brand"},{"group":"App & brand palettes","name":"Intelligence blue","hex":"#0894FF","conf":"L","where":"Apple Intelligence glow sweep"},{"group":"App & brand palettes","name":"Intelligence violet","hex":"#C959DD","conf":"L","where":"glow sweep"},{"group":"App & brand palettes","name":"Intelligence coral","hex":"#FF2E54","conf":"L","where":"glow sweep"},{"group":"App & brand palettes","name":"Intelligence amber","hex":"#FF9004","conf":"L","where":"glow sweep"},{"group":"App & brand palettes","name":"apple.com ink","hex":"#1D1D1F","conf":"H","where":"web text"},{"group":"App & brand palettes","name":"apple.com alt section","hex":"#F5F5F7","conf":"H","where":"web surfaces"},{"group":"App & brand palettes","name":"apple.com button","hex":"#0071E3","conf":"H","where":"web CTA; hover #0076DF"},{"group":"App & brand palettes","name":"apple.com link","hex":"#0066CC","conf":"H","where":"web links; dark #2997FF"},{"group":"App & brand palettes","name":"macOS selection","hex":"#0064E1","conf":"M","where":"selectedContentBackground"}];</script><!--LIBRARY:END-->
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const P = PALETTES.options;
+const state = { opt: 'aurum', scheme: 'light', lang: 'en' };
+try { Object.assign(state, JSON.parse(localStorage.getItem('aui-pal') || '{}')); } catch (_) {}
+const save = () => { try { localStorage.setItem('aui-pal', JSON.stringify(state)); } catch (_) {} };
+
+/* contrast (WCAG 2.x), compositing rgba over its background */
+const parse = c => { let m = c.match(/^#([0-9a-f]{6})/i); if (m) { const n = parseInt(m[1], 16); return [n >> 16 & 255, n >> 8 & 255, n & 255, 1]; } m = c.match(/rgba?\(([^)]+)\)/); const p = m[1].split(',').map(parseFloat); return [p[0], p[1], p[2], p[3] ?? 1]; };
+const lum = ([r, g, b]) => [r, g, b].map(v => { v /= 255; return v <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4; }).reduce((a, v, i) => a + v * [.2126, .7152, .0722][i], 0);
+const ratio = (fg, bg) => { const B = parse(bg), F = parse(fg), a = F[3]; const C = [0, 1, 2].map(i => F[i] * a + B[i] * (1 - a)); const [x, y] = [lum(C), lum(B)].sort((p, q) => q - p); return (x + .05) / (y + .05); };
+
+const T = {
+  en: { gold: 'Gold Price', k21: '21K · per gram', today: 'today', holdings: 'Holdings', inv: 'Inventory', detail: 'Ring', karats: ['18K', '21K', '24K'], rows: [['Bracelet 21K', '12.40 g'], ['Ring 18K', '4.10 g'], ['Chain 21K', '22.75 g'], ['Bar 24K', '50.00 g']],
+    tabs: ['Home', 'Stock', 'Sales', 'More'], sell: 'Sell', more: 'More', del: 'Delete', specs: [['Weight', '4.10 g'], ['Karat', '18K'], ['Making', 'EGP 450']], buy: 'Reserve', share: 'Share', sheet: 'Sell this piece?', confirm: 'Confirm Sale', search: 'Search' },
+  ar: { gold: 'سعر الذهب', k21: 'عيار ٢١ · للجرام', today: 'اليوم', holdings: 'المخزون', inv: 'المخزون', detail: 'خاتم', karats: ['١٨', '٢١', '٢٤'], rows: [['أسورة عيار ٢١', '12.40 g'], ['خاتم عيار ١٨', '4.10 g'], ['سلسلة عيار ٢١', '22.75 g'], ['سبيكة عيار ٢٤', '50.00 g']],
+    tabs: ['الرئيسية', 'المخزون', 'المبيعات', 'المزيد'], sell: 'بيع', more: 'المزيد', del: 'حذف', specs: [['الوزن', '4.10 g'], ['العيار', '١٨'], ['المصنعية', '450 ج.م']], buy: 'حجز', share: 'مشاركة', sheet: 'بيع هذه القطعة؟', confirm: 'تأكيد البيع', search: 'بحث' },
+};
+const ICONS = {
+  home: '<path d="M4 11 12 4l8 7v8a1 1 0 0 1-1 1h-4v-6h-6v6H5a1 1 0 0 1-1-1Z" fill="currentColor"/>',
+  box: '<path d="M4 8l8-4 8 4v8l-8 4-8-4Z M4 8l8 4 8-4 M12 12v8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>',
+  cart: '<path d="M3 4h2l2 11h11l2-8H6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="9" cy="19" r="1.5" fill="currentColor"/><circle cx="17" cy="19" r="1.5" fill="currentColor"/>',
+  dots: '<circle cx="6" cy="12" r="1.8" fill="currentColor"/><circle cx="12" cy="12" r="1.8" fill="currentColor"/><circle cx="18" cy="12" r="1.8" fill="currentColor"/>',
+};
+const svg = k => `<svg viewBox="0 0 24 24">${ICONS[k]}</svg>`;
+const metal = (c, deg = 105) => `linear-gradient(${deg}deg, ${c.metal.map((h, i) => `${h} ${Math.round(c.metalStops[i] * 100)}%`).join(', ')})`;
+const coin = c => `conic-gradient(from 210deg, ${c.metal.concat(c.metal[0]).join(', ')})`;
+const vars = c => Object.entries(c).filter(([, v]) => typeof v === 'string').map(([k, v]) => `--${k}:${v}`).join(';') + `;--segOn:${c.bg === '#000000' || c.surface.startsWith('#1') || c.surface.startsWith('#0') ? '#636366' : '#FFFFFF'}`;
+const isDarkC = c => lum(parse(c.surface)) < .2;
+
+function chart(c, up = true) {
+  const pts = [38, 42, 40, 47, 45, 52, 50, 58, 55, 62, 60, 68, 66, 72].map((v, i) => [i * 23, 86 - (up ? v : 110 - v)]);
+  const d = pts.map((p, i) => (i ? 'L' : 'M') + p.join(' ')).join(' ');
+  const id = 'g' + Math.random().toString(36).slice(2, 7);
+  return `<svg viewBox="0 0 299 86" preserveAspectRatio="none"><defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c.tint}" stop-opacity=".32"/><stop offset="1" stop-color="${c.tint}" stop-opacity="0"/></linearGradient></defs>
+    <path d="${d} L299 86 L0 86Z" fill="url(#${id})"/><path d="${d}" fill="none" stroke="${c.tint}" stroke-width="2" stroke-linejoin="round"/></svg>`;
+}
+function phone(c, screen, lang, label) {
+  const t = T[lang], dir = lang === 'ar' ? 'rtl' : 'ltr', dark = isDarkC(c);
+  const price = '3,712.50';
+  const status = `<div class="isl"></div><div class="st"><span>9:41</span><span>●●●</span></div><div class="hm"></div>`;
+  const tabbar = `<div class="tab">${['home', 'box', 'cart', 'dots'].map((k, i) => `<span class="${i === (screen === 'home' ? 0 : 1) ? 'on' : ''}">${svg(k)}${t.tabs[i]}</span>`).join('')}</div>`;
+  let body = '';
+  if (screen === 'home') {
+    const heroStyle = dark ? '' : `background:${metal(c)}`;
+    body = `<div class="lt">${t.gold}</div>
+      <div class="hero ${dark ? 'edge' : ''}" style="${heroStyle}"><div class="k">${t.k21}</div><div class="p">EGP ${price}</div><div class="chg ${dark ? 'gain' : ''}" style="${dark ? '' : 'color:#14301E'}">▲ 1.24% ${t.today}</div><div class="shine"></div></div>
+      <div class="sg">${t.karats.map((k, i) => `<span class="${i === 1 ? 'on' : ''}">${k}</span>`).join('')}</div>
+      <div class="chart">${chart(c)}</div>
+      <div class="hd">${t.holdings}</div>
+      <div class="grp">${t.rows.slice(0, 3).map(([n, w], i) => `<div class="row"><span class="ic" style="background:${coin(c)}"></span><span class="tx">${n}<small><bdi dir="ltr">${w}</bdi></small></span><span class="vl ${i === 1 ? 'loss' : 'gain'}">${i === 1 ? '▼ 0.4%' : '▲ 1.2%'}</span></div>`).join('')}</div>`;
+  } else if (screen === 'inv') {
+    body = `<div class="lt">${t.inv}</div>
+      <div class="sg" style="margin-top:0"><span class="on">${t.search}…</span></div>
+      <div class="grp">${t.rows.map(([n, w], i) => (i === 1 ? `<div class="row swipe"><div class="acts"><span style="background:var(--fill2);color:var(--label)">${t.more}</span><span style="background:var(--tint);color:var(--onTint)">${t.sell}</span></div><div class="row front" style="width:100%;padding:0"><span class="thumb" style="background:${metal(c, 140)}"></span><span class="tx">${n}<small><bdi dir="ltr">${w}</bdi></small></span><span class="vl">${(4.1 * 3712.5).toLocaleString('en', { maximumFractionDigits: 0 })}</span></div></div>`
+        : `<div class="row"><span class="thumb" style="background:${metal(c, 120 + i * 20)}"></span><span class="tx">${n}<small><bdi dir="ltr">${w}</bdi></small></span><span class="vl">${(parseFloat(w) * 3712.5).toLocaleString('en', { maximumFractionDigits: 0 })}</span><span class="cv">›</span></div>`)).join('')}</div>`;
+  } else {
+    body = `<div class="photo"><div class="ring" style="background:${coin(c)}"></div></div>
+      <div class="lt" style="padding-bottom:0">${t.detail}</div>
+      <div style="padding:0 16px 10px;font:600 22px var(--round);color:var(--tintText);font-variant-numeric:tabular-nums;direction:ltr;text-align:${lang === 'ar' ? 'right' : 'left'}">EGP 15,221</div>
+      <div class="grp">${t.specs.map(([k, v]) => `<div class="row noic"><span class="tx">${k}</span><span class="vl" style="color:var(--label2);font-weight:400"><bdi>${v}</bdi></span></div>`).join('')}</div>
+      <div class="btn">${t.buy}</div><div class="btn sec">${t.share}</div>
+      <div class="sheet"><div class="grab"></div><div class="t">${t.sheet}</div><div class="btn" style="margin:0">${t.confirm}</div></div>`;
+  }
+  return `<div class="phone-col"><div class="ph" dir="${dir}" style="${vars(c)}">${status}<div class="sc">${body}</div>${screen !== 'detail' ? tabbar : ''}</div>${label ? `<span class="lbl">${label}</span>` : ''}</div>`;
+}
+
+const KEYS = [['bg', 'Background'], ['bgGrouped', 'Grouped bg'], ['surface', 'Surface / cell'], ['elevated', 'Elevated'], ['label', 'Label'], ['label2', 'Secondary label'], ['separator', 'Separator'],
+  ['tint', 'Tint (fill)'], ['tintText', 'Tint text'], ['onTint', 'On tint'], ['tintSoft', 'Tint soft'], ['gain', 'Gain'], ['loss', 'Loss'], ['warning', 'Warning'], ['info', 'Info']];
+const CHECK = { label: 'bg', label2: 'bg', tintText: 'bg', onTint: 'tint', gain: 'surface', loss: 'surface' };
+function swatches(c) {
+  return KEYS.map(([k, n]) => { const v = c[k]; const ck = CHECK[k] ? ratio(v, c[CHECK[k]]) : null;
+    return `<button class="sw" data-hex="${v}"><i style="background:${v};${k.startsWith('bg') || k === 'surface' || k === 'elevated' ? 'box-shadow:inset 0 -1px 0 rgba(0,0,0,.08)' : ''}"></i><div>${ck ? `<span class="cr ${ck >= 4.5 ? 'ok' : 'bad'}" title="on ${CHECK[k]}">${ck.toFixed(1)}</span>` : ''}<b>${n}</b><code>${v}</code></div></button>`; }).join('')
+    + c.chart.map((v, i) => `<button class="sw" data-hex="${v}"><i style="background:${v}"></i><div><b>Chart ${i + 1}</b><code>${v}</code></div></button>`).join('');
+}
+
+function render() {
+  $$('#schemeSeg button').forEach(b => b.classList.toggle('on', b.dataset.v === state.scheme));
+  $$('#langSeg button').forEach(b => b.classList.toggle('on', b.dataset.v === state.lang));
+  $('#picker').innerHTML = Object.entries(P).map(([id, o]) => `<button class="pick ${id === state.opt ? 'on' : ''}" data-id="${id}"><span class="art"><span style="background:${metal(o.light)}"></span><span style="background:${o.dark.bg};display:flex;align-items:center;justify-content:center"><span style="width:34px;height:34px;border-radius:50%;background:${coin(o.dark)}"></span></span></span><span class="meta"><b>${o.name}</b><small>${o.bestFor}</small></span></button>`).join('');
+  $$('.pick').forEach(b => b.onclick = () => { state.opt = b.dataset.id; save(); render(); });
+  const o = P[state.opt], schemes = state.scheme === 'both' ? ['light', 'dark'] : [state.scheme];
+  let ph = '';
+  schemes.forEach(s => ['home', 'inv', 'detail'].forEach(scr => { ph += phone(o[s], scr, state.lang, `${s} · ${({ home: 'price home', inv: 'inventory + swipe', detail: 'item + sheet' })[scr]}`); }));
+  $('#detail').innerHTML = `<h3>${o.name}</h3><p class="mood">${o.mood}</p><p class="best"><b>Best for:</b> ${o.bestFor}</p>
+    ${o.exceptions ? `<p class="best"><b>Kept faithful:</b> ${Object.values(o.exceptions)[0]}</p>` : ''}
+    <div class="phones">${ph}</div>
+    ${schemes.map(s => `<h4 style="margin:26px 0 0;font:600 15px var(--font)">${s === 'light' ? 'Light' : 'Dark'} tokens <span style="color:var(--ink2);font-weight:400">(the badge is the contrast ratio; AA text needs 4.5)</span></h4><div class="swatches">${swatches(o[s])}</div><div class="metalbar" style="background:${metal(o[s], 90)}" title="metal gradient"></div>`).join('')}`;
+  $('#compareGrid').innerHTML = Object.entries(P).map(([id, p]) => phone(p[state.scheme === 'dark' ? 'dark' : 'light'], 'home', state.lang, p.name)).join('');
+  $$('#compareGrid .phone-col').forEach((col, i) => col.style.cursor = 'pointer');
+  $$('#compareGrid .phone-col').forEach((col, i) => col.onclick = () => { state.opt = Object.keys(P)[i]; save(); render(); $('#pick').scrollIntoView(); });
+  sheen();
+}
+function lib() {
+  let h = '', g = '';
+  LIBRARY.forEach(x => { if (x.group !== g) { g = x.group; h += `<h4>${g}</h4>`; } h += `<button class="sw" data-hex="${x.hex}"><i style="background:${x.hex}"></i><div><b>${x.name}</b><code>${x.hex}</code> <span class="conf">${x.conf || ''}</span><br><span class="conf">${x.where || ''}</span></div></button>`; });
+  $('#lib').innerHTML = h || '<p>No library data.</p>';
+}
+/* sheen sweep once per render, skipped under Reduce Motion */
+function sheen() {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  $$('.hero .shine').forEach((el, i) => el.animate([{ transform: 'translateX(-120%)' }, { transform: 'translateX(120%)' }], { duration: 1200, delay: 300 + i * 60, easing: 'cubic-bezier(.4,0,.6,1)', fill: 'forwards' }));
+}
+document.addEventListener('click', e => { const s = e.target.closest('.sw'); if (!s) return; navigator.clipboard?.writeText(s.dataset.hex); const t = $('#toast'); t.textContent = 'Copied ' + s.dataset.hex; t.classList.add('on'); clearTimeout(t._t); t._t = setTimeout(() => t.classList.remove('on'), 1300); });
+$$('#schemeSeg button').forEach(b => b.onclick = () => { state.scheme = b.dataset.v; save(); render(); });
+$$('#langSeg button').forEach(b => b.onclick = () => { state.lang = b.dataset.v; save(); render(); });
+$$('#pageSeg button').forEach(b => b.onclick = () => { document.documentElement.dataset.theme = b.dataset.v; $$('#pageSeg button').forEach(x => x.classList.toggle('on', x === b)); });
+if (matchMedia('(prefers-color-scheme: dark)').matches) $('#pageSeg button[data-v="dark"]').click();
+render(); lib();
+</script>
+</body>
+</html>

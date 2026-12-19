@@ -1,0 +1,1740 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Apple UI · Web</title>
+<meta name="description" content="The apple.com design language measured from its live CSS: type scale, nav, buttons, tiles, galleries, scroll effects, forms, overlays and footer, rebuilt and animated. Companion to the apple-ui skill.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='3' y='3' width='26' height='26' rx='8' fill='%231d1d1f'/%3E%3Crect x='9' y='13' width='14' height='6' rx='3' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+<style>
+/* ==========================================================================
+   TOKENS: apple.com (--sk-*), measured from the live CSS. See references/components-web.md
+   ========================================================================== */
+:root {
+  --text: "SF Pro Text", -apple-system, BlinkMacSystemFont, "Inter", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --display: "SF Pro Display", -apple-system, BlinkMacSystemFont, "Inter", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --glyph: #1d1d1f; --glyph-2: #6e6e73; --glyph-3: #86868b; --glyph-2-alt: #424245;
+  --link: #0066cc; --blue: #0071e3; --blue-hover: #0076df; --blue-active: #006edb;
+  --bg: #fff; --fill-2: #fafafc; --fill-3: #f5f5f7; --fill-gray: #1d1d1f; --line: #d2d2d7; --line-2: #e8e8ed; --line-a: rgba(0,0,0,.16);
+  --card: #fff; --nav: rgba(250,250,252,.8); --nav-solid: #fafafc; --curtain: rgba(232,232,237,.4);
+  --paddle: rgba(210,210,215,.64); --paddle-h: rgba(223,223,227,.6976); --paddle-a: rgba(193,193,198,.6544); --paddle-ic: rgba(0,0,0,.56);
+  --dot: rgba(0,0,0,.42); --dot-on: rgba(0,0,0,.8);
+  --neutral: #1d1d1f; --neutral-h: #272729; --on-neutral: #fff;
+  --green: #008009; --orange: #b64400; --red: #e30000;
+  --shadow-card: 2px 4px 12px rgba(0,0,0,.08); --shadow-card-h: 2px 4px 16px rgba(0,0,0,.16);
+  --ease: cubic-bezier(.4,0,.6,1); --ease-card: cubic-bezier(0,0,.5,1); --ease-nav-bg: cubic-bezier(.28,.11,.32,1);
+  --tint: var(--blue);
+  /* iOS tokens reused by the "iOS controls on the web" section */
+  --label:#000; --label2:rgba(60,60,67,.6); --label3:rgba(60,60,67,.3); --fill:rgba(120,120,128,.2); --fill2:rgba(120,120,128,.16); --fill3:rgba(118,118,128,.12); --fill4:rgba(116,116,128,.08);
+  --sep: rgba(60,60,67,.29); --gbg:#F2F2F7; --gbg2:#fff; --green-ios:#34C759; --red-ios:#FF383C; --mat-thick: rgba(255,255,255,.85); --bg2:#F2F2F7; --bg3:#fff;
+  --page: #fff; --ink: #1d1d1f; --ink2: #6e6e73; --hair: #d2d2d7; --shadow-float: 0 8px 30px rgba(0,0,0,.12), 0 1px 3px rgba(0,0,0,.08); --mat-regular: rgba(255,255,255,.8);
+}
+:root[data-theme="dark"] { color-scheme: dark;
+  --glyph: #f5f5f7; --glyph-2: #86868b; --glyph-3: #6e6e73; --glyph-2-alt: #d2d2d7;
+  --link: #2997ff; --bg: #000; --fill-2: #161617; --fill-3: #1d1d1f; --fill-gray: #f5f5f7; --line: #424245; --line-2: #333336; --line-a: rgba(255,255,255,.16);
+  --card: #1d1d1f; --nav: rgba(22,22,23,.8); --nav-solid: #161617; --curtain: rgba(0,0,0,.4);
+  --paddle: rgba(66,66,69,.72); --paddle-h: rgba(73,73,76,.7256); --paddle-a: rgba(57,57,60,.7); --paddle-ic: rgba(255,255,255,.8);
+  --dot: rgba(255,255,255,.36); --dot-on: rgba(255,255,255,.8);
+  --neutral: #f5f5f7; --neutral-h: #fff; --on-neutral: #1d1d1f;
+  --green: #03a10e; --orange: #ff791b; --red: #ff3037;
+  --shadow-card: 2px 4px 12px rgba(0,0,0,.4); --shadow-card-h: 2px 4px 16px rgba(0,0,0,.6);
+  --label:#fff; --label2:rgba(235,235,245,.6); --label3:rgba(235,235,245,.3); --fill:rgba(120,120,128,.36); --fill2:rgba(120,120,128,.32); --fill3:rgba(118,118,128,.24); --fill4:rgba(116,116,128,.18);
+  --sep: rgba(84,84,88,.6); --gbg:#000; --gbg2:#1C1C1E; --green-ios:#30D158; --red-ios:#FF4245; --mat-thick: rgba(37,37,37,.85); --bg2:#1C1C1E; --bg3:#2C2C2E;
+  --page: #000; --ink: #f5f5f7; --ink2: #86868b; --hair: #424245; --shadow-float: 0 8px 30px rgba(0,0,0,.5); --mat-regular: rgba(30,30,30,.8);
+}
+* { box-sizing: border-box; }
+html { font-size: 106.25%; scroll-padding-top: 110px; -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--glyph); font: 400 17px/1.47059 var(--text); letter-spacing: -.022em; -webkit-font-smoothing: antialiased; min-width: 320px; }
+a { color: var(--link); text-decoration: none; }
+a:hover { text-decoration: underline; }
+button { font: inherit; color: inherit; letter-spacing: inherit; }
+:focus-visible { outline: 2px solid var(--blue); outline-offset: 1px; }
+svg.i { width: 1em; height: 1em; display: inline-block; vertical-align: -.125em; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+
+/* ---------- type scale (size, line-height, tracking pairs from apple.com) ---------- */
+.t-hero { font: 600 80px/1.05 var(--display); letter-spacing: -.015em; }
+.t-headline-elevated { font: 600 64px/1.0625 var(--display); letter-spacing: -.009em; }
+.t-headline { font: 600 48px/1.08349 var(--display); letter-spacing: -.003em; }
+.t-headline-reduced { font: 600 40px/1.1 var(--display); letter-spacing: 0; }
+.t-eyebrow { font: 600 28px/1.14286 var(--display); letter-spacing: .007em; }
+.t-card-headline { font: 600 28px/1.14286 var(--display); letter-spacing: .007em; }
+.t-tile-subhead { font: 400 28px/1.14286 var(--display); letter-spacing: .007em; }
+.t-intro { font: 400 21px/1.381 var(--display); letter-spacing: .011em; }
+.t-label { font: 600 24px/1.16667 var(--display); letter-spacing: .009em; }
+.t-body { font: 400 17px/1.47059 var(--text); letter-spacing: -.022em; }
+.t-body-tight { font: 400 17px/1.23536 var(--text); letter-spacing: -.022em; }
+.t-reduced { font: 400 14px/1.42859 var(--text); letter-spacing: -.016em; }
+.t-caption { font: 400 12px/1.33337 var(--text); letter-spacing: -.01em; }
+.t-stat { font: 600 48px/1 var(--display); letter-spacing: -.003em; }
+@media (max-width: 1068px) { .t-hero { font-size: 64px; line-height: 1.0625; letter-spacing: -.009em; } .t-headline-elevated { font-size: 48px; line-height: 1.08349; } .t-headline { font-size: 40px; line-height: 1.1; letter-spacing: 0; } .t-headline-reduced { font-size: 32px; line-height: 1.125; letter-spacing: .004em; } .t-eyebrow, .t-card-headline { font-size: 24px; line-height: 1.16667; letter-spacing: .009em; } .t-tile-subhead { font-size: 24px; } .t-label { font-size: 21px; } }
+@media (max-width: 734px) { .t-hero { font-size: 40px; line-height: 1.1; letter-spacing: 0; } .t-headline-elevated { font-size: 40px; line-height: 1.1; letter-spacing: 0; } .t-headline { font-size: 32px; line-height: 1.125; letter-spacing: .004em; } .t-headline-reduced { font-size: 28px; line-height: 1.14286; letter-spacing: .007em; } .t-eyebrow, .t-card-headline { font-size: 21px; line-height: 1.19048; letter-spacing: .011em; } .t-tile-subhead { font-size: 19px; line-height: 1.21053; letter-spacing: .012em; } .t-intro { font-size: 19px; line-height: 1.421; letter-spacing: .012em; } .t-stat { font-size: 40px; } }
+
+/* ---------- gallery shell ---------- */
+.gbar { position: sticky; top: 0; z-index: 9000; height: 52px; display: flex; align-items: center; gap: 14px; padding: 0 22px; background: var(--nav); -webkit-backdrop-filter: saturate(180%) blur(20px); backdrop-filter: saturate(180%) blur(20px); box-shadow: inset 0 -1px 0 var(--line-a); }
+.gbar .brand { font: 600 21px/1 var(--display); letter-spacing: .011em; color: var(--glyph); white-space: nowrap; }
+.gbar .brand small { font: 400 14px var(--text); color: var(--glyph-2); margin-left: 6px; letter-spacing: -.016em; }
+.gbar .sp { flex: 1; }
+.gbar .ctl { display: flex; align-items: center; gap: 8px; font: 400 12px var(--text); color: var(--glyph-2); white-space: nowrap; }
+.gbar .menu-btn { display: none; width: 36px; height: 36px; border-radius: 18px; border: 0; background: var(--fill-3); cursor: pointer; align-items: center; justify-content: center; }
+.layout { display: grid; grid-template-columns: 250px minmax(0, 1fr); }
+.toc { position: sticky; top: 52px; height: calc(100vh - 52px); overflow: auto; padding: 22px 12px 40px 22px; border-right: 1px solid var(--line-2); overscroll-behavior: contain; background: var(--bg); }
+.toc input { width: 100%; height: 36px; border: 1px solid var(--line); border-radius: 18px; padding: 0 14px; font: 400 14px var(--text); background: var(--bg); color: var(--glyph); outline: none; letter-spacing: -.016em; }
+.toc input:focus { border-color: var(--blue); }
+.toc ol { list-style: none; margin: 0; padding: 0; }
+.toc > ol { margin-top: 16px; }
+.toc > ol > li { margin-bottom: 14px; }
+.toc .cat { display: flex; justify-content: space-between; font: 600 12px/1.33 var(--text); color: var(--glyph); padding: 4px 8px; letter-spacing: -.01em; }
+.toc .cat span { color: var(--glyph-3); font-weight: 400; }
+.toc ol ol a { display: block; padding: 3px 8px; border-radius: 6px; font: 400 14px/1.42859 var(--text); color: var(--glyph-2); letter-spacing: -.016em; }
+.toc ol ol a:hover { color: var(--glyph); text-decoration: none; background: var(--fill-3); }
+.toc ol ol a.on { color: var(--glyph); font-weight: 600; background: var(--fill-3); }
+.toc .hide { display: none; }
+main { min-width: 0; }
+.intro { padding: 80px 6% 64px; background: var(--fill-3); }
+.intro h1 { margin: 0 0 14px; }
+.intro p { max-width: 760px; color: var(--glyph-2); margin: 0 0 10px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+.chip { display: inline-flex; align-items: center; height: 28px; padding: 0 12px; border-radius: 14px; background: var(--bg); color: var(--glyph); font: 400 12px var(--text); }
+section.cat { padding: 72px 6% 24px; border-top: 1px solid var(--line-2); }
+section.cat > h2 { margin: 0 0 8px; }
+section.cat > .lede { color: var(--glyph-2); max-width: 800px; margin: 0 0 40px; }
+article.comp { margin-bottom: 72px; }
+article.comp > header { display: flex; align-items: baseline; gap: 10px; margin-bottom: 6px; }
+article.comp h3 { margin: 0; font: 600 28px/1.14286 var(--display); letter-spacing: .007em; }
+article.comp h3 a.perma { color: var(--glyph-3); opacity: 0; font-weight: 400; margin-left: 6px; }
+article.comp:hover h3 a.perma { opacity: 1; }
+article.comp .purpose { color: var(--glyph-2); max-width: 820px; margin: 0 0 22px; }
+.stage { position: relative; border-radius: 18px; background: var(--fill-3); padding: 36px; overflow: hidden; display: flex; flex-wrap: wrap; gap: 28px; align-items: flex-start; }
+.stage.white { background: var(--bg); box-shadow: inset 0 0 0 1px var(--line-2); }
+.stage.flush { padding: 0; display: block; }
+.stage.col { flex-direction: column; }
+.stage.center { justify-content: center; align-items: center; }
+.demo { display: flex; flex-direction: column; gap: 10px; align-items: flex-start; }
+.demo > .cap { font: 400 12px/1.33 var(--text); color: var(--glyph-2); }
+.row { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; }
+dl.spec { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 0 24px; margin: 18px 0 0; font: 400 12px/1.5 var(--text); }
+dl.spec div { display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; border-bottom: 1px solid var(--line-2); }
+dl.spec dt { color: var(--glyph-2); } dl.spec dd { margin: 0; font-family: var(--mono); font-size: 11.5px; text-align: right; color: var(--glyph); }
+code { overflow-wrap: anywhere; font: 12px var(--mono); background: var(--fill-3); padding: 1px 5px; border-radius: 5px; letter-spacing: 0; }
+.stage code { background: var(--bg); }
+.note { font: 400 14px/1.42859 var(--text); color: var(--glyph-2); margin: 14px 0 0; letter-spacing: -.016em; }
+@media (max-width: 1068px) {
+  .layout { grid-template-columns: 1fr; }
+  .toc { position: fixed; z-index: 8000; top: 52px; left: 0; width: min(300px, 86vw); border-right: 1px solid var(--line); transform: translateX(-102%); transition: transform .4s var(--ease); box-shadow: var(--shadow-float); }
+  body.toc-open .toc { transform: none; }
+  .gbar .menu-btn { display: inline-flex; }
+  .gbar .hide-sm { display: none; }
+}
+@media (max-width: 734px) { section.cat { padding: 56px 16px 16px; } .intro { padding: 56px 16px 44px; } .stage { padding: 20px; gap: 18px; } .gbar { padding: 0 16px; } }
+</style>
+</head>
+<body>
+<header class="gbar">
+  <button class="menu-btn" id="menuBtn" aria-label="Contents"><svg class="i" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  <a class="brand" href="#top" style="text-decoration:none">Apple UI<small>Web</small></a>
+  <a class="chip hide-sm" href="mobile.html" style="background:var(--fill-3)">Mobile gallery ›</a>
+  <div class="sp"></div>
+  <div class="ctl" id="themeCtl"></div>
+  <label class="ctl hide-sm">Reduce Motion <span id="rmSw"></span></label>
+</header>
+<div class="layout" id="top">
+<nav class="toc" aria-label="Components"><input type="search" id="tocFilter" placeholder="Search components" aria-label="Filter components"><ol id="tocList"></ol></nav>
+<main id="main">
+<div class="intro">
+  <h1 class="t-headline-elevated">The web, the Apple way.</h1>
+  <p class="t-intro" style="color:var(--glyph)">Every pattern from apple.com, measured from its live stylesheets: the type scale, the blurred nav and its flyouts, 980px pill buttons, tiles, galleries with paddles and timed dots, scroll-triggered reveals, store selectors, modals, accordions and the footer.</p>
+  <p>Values are the real ones: <code>#1d1d1f</code> text, <code>#0071e3</code> buttons, 17px body at <code>-0.022em</code>, the house easing <code>cubic-bezier(.4,0,.6,1)</code>, and 28px card corners. Product names here are invented, because this page is a style reference, not a copy of a store.</p>
+  <div class="chips"><span class="chip">Breakpoints 1068 · 734</span><span class="chip">Content 980 · grid 1260</span><span class="chip">SF Pro → Inter on Windows</span><span class="chip">Hover is instant; motion is for state</span></div>
+</div>
+<!-- =====================================================================
+     1. FOUNDATIONS
+     ===================================================================== -->
+<style>
+.swg { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 14px; width: 100%; }
+.swg div { border-radius: 12px; overflow: hidden; background: var(--bg); box-shadow: inset 0 0 0 1px var(--line-2); }
+.swg i { display: block; height: 70px; }
+.swg p { margin: 0; padding: 10px 12px; font: 400 12px/1.4 var(--text); color: var(--glyph-2); }
+.swg p b { display: block; color: var(--glyph); font-weight: 600; font-size: 14px; }
+.scale-row { display: grid; grid-template-columns: 1fr 230px; align-items: baseline; gap: 20px; padding: 14px 0; border-bottom: 1px solid var(--line-2); }
+.scale-row .m { font: 400 12px/1.4 var(--mono); color: var(--glyph-2); }
+.grid12 { display: grid; grid-template-columns: repeat(12, 1fr); gap: 20px; width: 100%; }
+.grid12 i { height: 120px; border-radius: 6px; background: color-mix(in srgb, var(--blue) 14%, transparent); }
+.radii { display: flex; flex-wrap: wrap; gap: 22px; }
+.radii div { width: 150px; height: 110px; background: var(--bg); display: flex; align-items: flex-end; padding: 12px; font: 400 12px/1.3 var(--text); color: var(--glyph-2); }
+.ease-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 14px; width: 100%; }
+.ecard { background: var(--bg); border-radius: 14px; padding: 14px; cursor: pointer; }
+.ecard h4 { margin: 0; font: 600 14px/1.3 var(--text); letter-spacing: -.016em; }
+.ecard .m { font: 400 11px/1.5 var(--mono); color: var(--glyph-2); }
+.ecard svg { width: 100%; height: 80px; display: block; margin: 8px 0; }
+.ecard .trk { height: 30px; border-radius: 15px; background: var(--fill-3); position: relative; }
+.ecard .bl { position: absolute; left: 3px; top: 3px; width: 24px; height: 24px; border-radius: 12px; background: var(--blue); }
+</style>
+<section class="cat" id="w-foundations" data-title="Foundations">
+  <h2 class="t-headline">Foundations</h2>
+  <p class="lede t-intro">apple.com runs on a small set of tokens. Near-black text on white or #f5f5f7, one blue for actions and another for links, SF Pro with a fixed tracking for every size, and one easing curve for almost everything.</p>
+
+  <article class="comp" id="w-colors" data-title="Colours" data-k="palette tokens sk glyph fill link blue">
+    <header><h3>Colours</h3></header>
+    <p class="purpose">Text is never pure black: it is #1d1d1f. Alternate sections use #f5f5f7. Buttons are #0071e3 (hover #0076df, active #006edb) while links are #0066cc, two different blues on purpose. In dark mode links become #2997ff. Toggle Dark in the bar.</p>
+    <div class="stage white"><div class="swg" id="wSw"></div></div>
+  </article>
+
+  <article class="comp" id="w-type" data-title="Type scale" data-k="typography sf pro display text tracking headline eyebrow">
+    <header><h3>Type scale and tracking</h3></header>
+    <p class="purpose">SF Pro Text up to 17px, Display from 19px. Each size has its own fixed tracking, from −0.022em at 17px to +0.012em at 19px and back to −0.015em at 80px. Large headlines step down at the 1068 and 734 breakpoints; resize the window to see them change.</p>
+    <div class="stage white" style="display:block">
+      <div class="scale-row"><span class="t-hero">Hero 80</span><span class="m">80/1.05 · −.015em · 600<br>→ 64 → 40</span></div>
+      <div class="scale-row"><span class="t-headline-elevated">Headline elevated</span><span class="m">64/1.0625 · −.009em<br>→ 48 → 40</span></div>
+      <div class="scale-row"><span class="t-headline">Headline 48</span><span class="m">48/1.083 · −.003em<br>→ 40 → 32</span></div>
+      <div class="scale-row"><span class="t-headline-reduced">Headline reduced</span><span class="m">40/1.1 · 0 → 32 → 28</span></div>
+      <div class="scale-row"><span class="t-eyebrow">Eyebrow / card headline</span><span class="m">28/1.143 · +.007em → 24 → 21</span></div>
+      <div class="scale-row"><span class="t-label">Label 24</span><span class="m">24/1.167 · +.009em</span></div>
+      <div class="scale-row"><span class="t-intro">Intro 21: the paragraph under a headline.</span><span class="m">21/1.381 · +.011em · 400</span></div>
+      <div class="scale-row"><span class="t-body">Body 17: the base size of the whole site.</span><span class="m">17/1.471 · −.022em · 400</span></div>
+      <div class="scale-row"><span class="t-reduced">Body reduced 14: prices, small print, nav menus.</span><span class="m">14/1.429 · −.016em</span></div>
+      <div class="scale-row"><span class="t-caption">Caption 12: footer, global nav links, legal.</span><span class="m">12/1.333 · −.01em</span></div>
+    </div>
+    <dl class="spec"><div><dt>Root</dt><dd>html 106.25% = 17px</dd></div><div><dt>Weights used</dt><dd>400 · 600 (500 rare)</dd></div><div><dt>Text → Display</dt><dd>at 19–20px</dd></div><div><dt>Font</dt><dd>SF Pro (Inter here)</dd></div></dl>
+  </article>
+
+  <article class="comp" id="w-layout" data-title="Layout & grid" data-k="breakpoints grid container 980 1260 columns gutters section padding">
+    <header><h3>Layout, grid and breakpoints</h3></header>
+    <p class="purpose">Two breakpoints do almost all the work: <code>max-width: 1068px</code> and <code>734px</code>. Classic pages centre a 980px column (692 at medium, 87.5% at small). The newest pages use a 12-column grid with 20px gaps, 87.5% wide and capped at 1260px. Sections breathe: 144px of padding, 120 at medium, 112 at small.</p>
+    <div class="stage white col"><div class="grid12" id="g12"></div></div>
+    <dl class="spec"><div><dt>Large</dt><dd>&gt; 1068</dd></div><div><dt>Medium</dt><dd>735–1068</dd></div><div><dt>Small</dt><dd>≤ 734</dd></div><div><dt>Nav switch</dt><dd>833 / 834</dd></div><div><dt>Classic column</dt><dd>980 → 692 → 87.5%</dd></div><div><dt>Grid</dt><dd>12 col · gap 20 · max 1260</dd></div><div><dt>Section pad</dt><dd>144 / 120 / 112</dd></div><div><dt>Tile gap</dt><dd>12</dd></div></dl>
+  </article>
+
+  <article class="comp" id="w-radius" data-title="Radius & shadow" data-k="border radius corner shadow elevation card">
+    <header><h3>Corner radius and shadow</h3></header>
+    <p class="purpose">Pills use <code>980px</code> so they stay capsules at any height. Product cards are 28px, support tiles and modal cards 18px, choice cards 12px, form fields 5px or 12px. Shadows are rare and soft, and only on store cards.</p>
+    <div class="stage"><div class="radii">
+      <div style="border-radius:980px;width:150px;height:44px;align-items:center;justify-content:center">980px pill</div>
+      <div style="border-radius:28px;box-shadow:var(--shadow-card)">28 · store / product card</div>
+      <div style="border-radius:18px;box-shadow:8px 8px 16px rgba(0,0,0,.08)">18 · support tile, modal</div>
+      <div style="border-radius:12px;box-shadow:inset 0 0 0 1px var(--glyph-3)">12 · choice card</div>
+      <div style="border-radius:5px;box-shadow:inset 0 0 0 1px var(--line-2)">5 · select, input</div>
+      <div style="border-radius:0">0 · homepage tiles</div>
+    </div></div>
+  </article>
+
+  <article class="comp" id="w-easing" data-title="Easing & timing" data-k="easing cubic bezier duration timing curve motion">
+    <header><h3>Easing and timing</h3></header>
+    <p class="purpose">One curve dominates, <code>cubic-bezier(.4,0,.6,1)</code>: 477 uses, at .24s and .32s, usually after an 80ms delay. Card hovers use <code>(0,0,.5,1)</code> over .3s. Buttons and links have <em>no</em> hover transition, so colour swaps instantly. Click a card to run its curve.</p>
+    <div class="stage"><div class="ease-grid" id="easeGrid"></div></div>
+  </article>
+</section>
+
+<!-- =====================================================================
+     2. NAVIGATION
+     ===================================================================== -->
+<style>
+.gn-wrap { position: relative; width: 100%; height: 520px; border-radius: 14px; overflow: hidden; background: var(--bg); }
+.gn-page { position: absolute; inset: 44px 0 0; padding: 60px 8%; }
+.gnav { position: absolute; top: 0; left: 0; right: 0; height: 44px; z-index: 5; background: var(--nav); -webkit-backdrop-filter: saturate(180%) blur(20px); backdrop-filter: saturate(180%) blur(20px); }
+.gnav.open { background: var(--nav-solid); -webkit-backdrop-filter: none; backdrop-filter: none; }
+.gnav ul { list-style: none; margin: 0 auto; padding: 0 22px; max-width: 1024px; height: 44px; display: flex; justify-content: space-between; align-items: center; position: relative; z-index: 2; }
+.gnav li a { display: flex; align-items: center; height: 44px; padding: 0 8px; font: 400 12px/1 var(--text); letter-spacing: -.01em; color: var(--glyph); opacity: .8; transition: opacity .24s var(--ease); }
+:root[data-theme="dark"] .gnav li a { color: #fff; }
+.gnav li a:hover { opacity: 1; text-decoration: none; }
+.gnav.open li a:not(.cur) { opacity: .5; }
+.gnav .logo { width: 14px; height: 14px; border-radius: 4px; background: var(--glyph); display: inline-block; }
+.gn-fly { position: absolute; left: 0; right: 0; top: 0; height: 44px; background: var(--nav-solid); z-index: 1; overflow: hidden; transition: height var(--fly-rate, 320ms) var(--ease); }
+.gn-fly .in { position: absolute; top: 44px; left: 0; right: 0; max-width: 1024px; margin: 0 auto; padding: 40px 44px 84px; display: flex; gap: 44px; }
+.gn-fly .grp { min-width: 160px; }
+.gn-fly .gh { font: 400 12px/1.33 var(--text); color: var(--glyph-2); margin-bottom: 14px; }
+.gn-fly a { display: block; color: var(--glyph); text-decoration: none; }
+.gn-fly .elev a { font: 600 24px/1.5 var(--display); letter-spacing: .009em; }
+.gn-fly .norm a { font: 600 12px/2.2 var(--text); letter-spacing: -.01em; }
+.gn-fly .it { opacity: 0; transform: translateY(-4px); transition: opacity .32s var(--ease), transform .32s var(--ease); }
+.gn-fly.show .it { opacity: 1; transform: none; }
+.gn-curtain { position: absolute; inset: 44px 0 0; z-index: 4; background: var(--curtain); -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px); opacity: 0; pointer-events: none; transition: opacity .32s var(--ease) 80ms; }
+.gn-curtain.on { opacity: 1; pointer-events: auto; }
+.mm-wrap { position: relative; width: 390px; height: 560px; border-radius: 30px; overflow: hidden; background: var(--bg); box-shadow: 0 0 0 10px #1d1d1f; margin: 10px; flex: none; }
+.mm-bar { position: absolute; top: 0; left: 0; right: 0; height: 48px; display: flex; align-items: center; justify-content: space-between; padding: 0 8px 0 16px; z-index: 3; background: var(--nav); -webkit-backdrop-filter: saturate(180%) blur(20px); backdrop-filter: saturate(180%) blur(20px); }
+.mm-bar button { width: 48px; height: 48px; border: 0; background: none; cursor: pointer; color: var(--glyph); display: flex; align-items: center; justify-content: center; opacity: .8; }
+.mm-menu { position: absolute; left: 0; right: 0; top: 48px; height: 0; overflow: hidden; background: var(--nav-solid); z-index: 2; transition: height 320ms var(--ease) 80ms; }
+.mm-menu ul { list-style: none; margin: 0; padding: 18px 48px; }
+.mm-menu li { font: 600 28px/1.14286 var(--display); letter-spacing: .007em; padding: 6px 0; opacity: 0; transform: translateY(-8px); transition: opacity .24s var(--ease), transform .24s var(--ease); }
+.mm-wrap.open .mm-menu li { opacity: 1; transform: none; }
+.ln-scroll { position: relative; width: 100%; height: 440px; overflow: auto; border-radius: 14px; background: var(--bg); }
+.lnav { position: sticky; top: 0; z-index: 3; height: 52px; display: flex; align-items: center; padding: 0 22px; gap: 24px; transition: background-color .24s var(--ease-nav-bg); }
+.lnav.stuck { background: var(--nav); -webkit-backdrop-filter: saturate(180%) blur(20px); backdrop-filter: saturate(180%) blur(20px); box-shadow: inset 0 -1px 0 var(--line-a); }
+.lnav .ttl { font: 600 21px/1 var(--display); letter-spacing: .011em; flex: 1; }
+.lnav .lnk { font: 400 12px/1 var(--text); color: var(--glyph); opacity: .8; letter-spacing: -.01em; }
+.lnav .lnk.cur { opacity: 1; box-shadow: 0 1px 0 var(--glyph); }
+.fln-scroll { position: relative; width: 100%; height: 460px; overflow: auto; border-radius: 14px; background: linear-gradient(180deg, #1d1d1f 0, #3a3a3c 40%, var(--fill-3) 40.1%); }
+.fln { position: sticky; top: 10px; z-index: 3; margin: 10px auto 0; max-width: 1024px; width: calc(100% - 20px); min-height: 52px; padding: 10px 10px 10px 22px; background: rgba(255,255,255,.8); -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px); box-shadow: 0 0 0 1px #e6e6e8; display: flex; flex-direction: column; overflow: hidden; }
+:root[data-theme="dark"] .fln { background: rgba(18,18,18,.8); box-shadow: 0 0 0 1px #282828; }
+.fln .top { display: flex; align-items: center; gap: 10px; height: 32px; }
+.fln .nm { flex: 1; font: 600 19px/1 var(--display); letter-spacing: .012em; }
+.fln .pick { display: flex; gap: 26px; padding: 18px 12px 8px 0; overflow-x: auto; scroll-snap-type: x mandatory; }
+.fln .pick div { flex: none; width: 120px; text-align: center; font: 400 14px/1.3 var(--text); scroll-snap-align: start; cursor: pointer; }
+.fln .pick div i { display: block; height: 90px; border-radius: 16px; margin-bottom: 8px; }
+.chap { display: flex; gap: 34px; justify-content: center; flex-wrap: wrap; padding: 6px 0; }
+.chap a { display: flex; flex-direction: column; align-items: center; gap: 8px; font: 400 12px/1.33 var(--text); color: var(--glyph); text-decoration: none; }
+.chap a i { width: 54px; height: 54px; border-radius: 14px; display: block; transition: transform .3s var(--ease-card); }
+.chap a:hover i { transform: translateY(-3px); }
+.chap a .new { font: 400 10px var(--text); color: var(--orange); }
+.crumbs { display: flex; gap: 10px; align-items: center; font: 400 12px/1.33 var(--text); color: var(--glyph-2); }
+.crumbs a { color: var(--glyph); opacity: .8; } .crumbs svg { font-size: 9px; stroke-width: 2.2; }
+</style>
+<section class="cat" id="w-navigation" data-title="Navigation">
+  <h2 class="t-headline">Navigation</h2>
+  <p class="lede t-intro">A thin, blurred global bar for the whole site, a sticky local bar for the current product, and a curtain that blurs the page whenever a menu opens. Every opening goes through the same curve: <code>cubic-bezier(.4,0,.6,1)</code>.</p>
+
+  <article class="comp" id="w-globalnav" data-title="Global nav & flyout" data-k="global nav mega menu flyout dropdown header blur curtain">
+    <header><h3>Global nav and flyout</h3></header>
+    <p class="purpose">A 44px bar: 80% white with <code>saturate(180%) blur(20px)</code> and 12px links. Hover a link for 120ms and the flyout panel grows to its content height. The duration is half the height, clamped between 240 and 480ms. The items drop in 4px with a 20ms stagger per item and 80ms per group, and the page behind is blurred under a curtain. Move between links and the panel morphs from one height to the next.</p>
+    <div class="stage flush"><div class="gn-wrap" id="gnWrap">
+      <nav class="gnav" id="gnav"><ul>
+        <li><a href="#w-globalnav" aria-label="Home"><span class="logo"></span></a></li>
+        <li><a data-m="store">Store</a></li><li><a data-m="mac">Laptops</a></li><li><a data-m="phone">Phones</a></li><li><a data-m="watch">Watch</a></li><li><a data-m="audio">Audio</a></li><li><a data-m="support">Support</a></li>
+        <li><a aria-label="Search"><i data-i="magnifyingglass"></i></a></li><li><a aria-label="Bag"><i data-i="tray"></i></a></li></ul>
+        <div class="gn-fly" id="gnFly"><div class="in" id="gnIn"></div></div></nav>
+      <div class="gn-curtain" id="gnCurtain"></div>
+      <div class="gn-page"><div class="t-headline">Lumen Pro</div><p class="t-intro" style="color:var(--glyph-2)">Hover the links above. The page blurs behind the open menu.</p>
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:20px"><div style="height:150px;border-radius:18px;background:linear-gradient(135deg,#ff9a8b,#ff6a88)"></div><div style="height:150px;border-radius:18px;background:linear-gradient(135deg,#a18cd1,#fbc2eb)"></div><div style="height:150px;border-radius:18px;background:linear-gradient(135deg,#84fab0,#8fd3f4)"></div></div></div>
+    </div></div>
+    <dl class="spec"><div><dt>Height</dt><dd>44 (48 ≤ 833)</dd></div><div><dt>Bg</dt><dd>rgba(250,250,252,.8)</dd></div><div><dt>Blur</dt><dd>saturate(180%) blur(20px)</dd></div><div><dt>Hover intent</dt><dd>120ms</dd></div><div><dt>Panel rate</dt><dd>clamp(240, h/2, 480)ms</dd></div><div><dt>Items</dt><dd>−4px→0 · .32s · 20ms stagger</dd></div><div><dt>Curtain</dt><dd>rgba(232,232,237,.4) blur 20</dd></div><div><dt>Close delay</dt><dd>.12s</dd></div></dl>
+  </article>
+
+  <article class="comp" id="w-mobilemenu" data-title="Mobile menu & hamburger" data-k="hamburger menu mobile morph x close">
+    <header><h3>Mobile menu and the hamburger morph</h3></header>
+    <p class="purpose">Below 834px the links collapse into a menu. Its two-line icon first <em>collapses</em> both lines to the middle (ease-in), then <em>rotates</em> them into an X (ease-out), in 0.24s. The menu grows to full height and its items drop 8px into place, 20ms apart.</p>
+    <div class="stage center"><div class="mm-wrap" id="mmWrap">
+      <div class="mm-bar"><span class="logo" style="width:16px;height:16px;border-radius:4px;background:var(--glyph);display:block"></span><span style="display:flex"><button aria-label="Search"><i data-i="magnifyingglass"></i></button><button aria-label="Menu" id="mmBtn"><svg width="18" height="18" viewBox="0 0 18 18"><polyline id="hb1" points="2 5,16 5" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/><polyline id="hb2" points="2 12,16 12" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg></button></span></div>
+      <div class="mm-menu" id="mmMenu"><ul><li>Store</li><li>Laptops</li><li>Phones</li><li>Watch</li><li>Audio</li><li>Home</li><li>Support</li></ul></div>
+      <div style="padding:90px 24px"><div class="t-headline">Lumen Pro</div><p class="t-body" style="color:var(--glyph-2)">Tap the menu icon.</p></div>
+    </div></div>
+    <dl class="spec"><div><dt>Icon</dt><dd>18 · stroke 1.2</dd></div><div><dt>Morph</dt><dd>0.24s · in then out</dd></div><div><dt>Menu</dt><dd>h/2 ms, clamped 240–480</dd></div><div><dt>Items</dt><dd>−8px · .24s · 20ms stagger</dd></div><div><dt>Item type</dt><dd>28px semibold</dd></div></dl>
+  </article>
+
+  <article class="comp" id="w-localnav" data-title="Local nav (sticky)" data-k="local nav product nav sticky buy ribbon subnav">
+    <header><h3>Local nav: sticky product bar</h3></header>
+    <p class="purpose">The product's own bar: a 21px title, 12px section links and a small blue <em>Buy</em> pill. It is transparent at the top of the page; once it sticks, it gains the blur and a keyline over .24s. Scroll inside the box.</p>
+    <div class="stage flush"><div class="ln-scroll" id="lnScroll">
+      <div style="height:90px;background:var(--fill-3);display:flex;align-items:center;padding:0 22px" class="t-caption">↓ global nav would be here</div>
+      <div class="lnav" id="lnav"><span class="ttl">Lumen Pro</span><a class="lnk cur">Overview</a><a class="lnk">Tech Specs</a><a class="lnk">Compare</a><a class="button reduced" style="color:#fff">Buy</a></div>
+      <div style="padding:40px 22px 600px"><div class="t-headline-reduced">Scroll down.</div><p class="t-body" style="color:var(--glyph-2);max-width:560px">The bar sticks at the top of this box and picks up its blurred background as soon as content passes beneath it.</p>
+        <div style="height:220px;border-radius:28px;background:linear-gradient(135deg,#f6d365,#fda085);margin-top:30px"></div><div style="height:220px;border-radius:28px;background:linear-gradient(135deg,#a1c4fd,#c2e9fb);margin-top:20px"></div></div>
+    </div></div>
+    <dl class="spec"><div><dt>Height</dt><dd>52 (48 ≤ 833)</dd></div><div><dt>Title</dt><dd>21 · 600 · +.011em</dd></div><div><dt>Links</dt><dd>12 · opacity .8 → 1</dd></div><div><dt>Buy pill</dt><dd>12px · 4/11 · r980</dd></div><div><dt>Stuck bg</dt><dd>.24s (.28,.11,.32,1)</dd></div><div><dt>Keyline</dt><dd>rgba(0,0,0,.16)</dd></div></dl>
+  </article>
+
+  <article class="comp" id="w-floatingnav" data-title="Floating local nav (2026)" data-k="floating nav island pill expanding picker rounded">
+    <header><h3>Floating local nav (2026 pages)</h3></header>
+    <p class="purpose">The newest product pages float the local nav as a blurred panel 10px from the top, not a full-width bar. Click <em>Models</em>: it expands into a product picker, and its corner radius grows from 18px to 32px with the progress, over .4s ease-out.</p>
+    <div class="stage flush"><div class="fln-scroll"><div class="fln" id="fln">
+      <div class="top"><span class="nm">Lumen Pro</span><button class="button reduced secondary" id="flnBtn" style="font-size:12px">Models</button><a class="button reduced" style="color:#fff">Buy</a></div>
+      <div class="pick" id="flnPick" style="height:0;padding-top:0;padding-bottom:0;opacity:0">
+        <div><i style="background:linear-gradient(135deg,#c9d6ff,#e2e2e2)"></i>Lumen Pro</div><div><i style="background:linear-gradient(135deg,#f6d365,#fda085)"></i>Lumen Pro Max</div><div><i style="background:linear-gradient(135deg,#a8edea,#fed6e3)"></i>Lumen</div><div><i style="background:linear-gradient(135deg,#d4fc79,#96e6a1)"></i>Lumen Air</div><div><i style="background:linear-gradient(135deg,#cfd9df,#e2ebf0)"></i>Lumen SE</div></div></div>
+      <div style="padding:120px 8% 500px;color:#fff"><div class="t-hero">Pro. Beyond.</div></div>
+    </div></div>
+    <dl class="spec"><div><dt>Max width</dt><dd>1024</dd></div><div><dt>Offset</dt><dd>10px top</dd></div><div><dt>Radius</dt><dd>32 − 14 × (1 − progress)</dd></div><div><dt>Anim</dt><dd>.4s ease-out</dd></div><div><dt>Bg</dt><dd>rgba(255,255,255,.8) blur 20</dd></div><div><dt>Keyline</dt><dd>0 0 0 1px #e6e6e8</dd></div></dl>
+  </article>
+
+  <article class="comp" id="w-chapternav" data-title="Chapter nav & breadcrumbs" data-k="chapter nav icon row category breadcrumbs">
+    <header><h3>Chapter nav and breadcrumbs</h3></header>
+    <p class="purpose">The row of product icons under the global nav on category pages: each icon has a 12px label and an optional orange <em>New</em>. Breadcrumbs sit at the top of the footer with 9px chevrons.</p>
+    <div class="stage white col" style="align-items:center">
+      <div class="chap"><a href="#w-chapternav"><i style="background:linear-gradient(135deg,#e0c3fc,#8ec5fc)"></i>Lumen Pro<span class="new">New</span></a><a href="#w-chapternav"><i style="background:linear-gradient(135deg,#f6d365,#fda085)"></i>Lumen</a><a href="#w-chapternav"><i style="background:linear-gradient(135deg,#a8edea,#fed6e3)"></i>Lumen Air</a><a href="#w-chapternav"><i style="background:linear-gradient(135deg,#d4fc79,#96e6a1)"></i>Compare</a><a href="#w-chapternav"><i style="background:linear-gradient(135deg,#cfd9df,#e2ebf0)"></i>Accessories</a></div>
+      <div class="crumbs"><a href="#w-chapternav"><span class="logo" style="width:12px;height:12px;border-radius:3px;background:var(--glyph);display:inline-block;vertical-align:-1px"></span></a><i data-i="chevron.right"></i><a href="#w-chapternav">Phones</a><i data-i="chevron.right"></i><span>Lumen Pro</span></div>
+    </div>
+  </article>
+</section>
+<!-- =====================================================================
+     3. BUTTONS & LINKS
+     ===================================================================== -->
+<style>
+/* .button exactly as apple.com: padding minus 1px for the 1px border, no transition */
+.button { display: inline-block; cursor: pointer; text-align: center; white-space: nowrap; border: 1px solid transparent; border-radius: 980px; min-width: 60px;
+  padding: 8px 15px; font: 400 14px/1.28577 var(--text); letter-spacing: -.016em; background: var(--blue); color: #fff; }
+.button:hover { background: var(--blue-hover); text-decoration: none; color: #fff; }
+.button:active { background: var(--blue-active); }
+.button.elevated { padding: 11px 21px; min-width: 70px; font-size: 17px; line-height: 1.17648; letter-spacing: -.022em; }
+.button.super { padding: 17px 30px; min-width: 90px; font-size: 17px; line-height: 1.17648; letter-spacing: -.022em; }
+.button.reduced { padding: 3px 10px; min-width: 45px; font-size: 12px; line-height: 1.33337; letter-spacing: -.01em; }
+.button.block { display: block; width: 100%; border-radius: 8px; } .button.block.elevated { border-radius: 10px; } .button.block.super { border-radius: 12px; }
+.button.secondary { background: transparent; border-color: var(--link); color: var(--link); }
+.button.secondary:hover { background: var(--blue-hover); border-color: var(--blue-hover); color: #fff; }
+.button.neutral { background: var(--neutral); color: var(--on-neutral); } .button.neutral:hover { background: var(--neutral-h); color: var(--on-neutral); }
+.button.secondary-neutral { background: transparent; border-color: var(--glyph); color: var(--glyph); } .button.secondary-neutral:hover { background: var(--glyph); color: var(--bg); }
+.button.blur { background: rgba(210,210,215,.64); color: var(--glyph); -webkit-backdrop-filter: saturate(180%) blur(20px); backdrop-filter: saturate(180%) blur(20px); }
+.button.blur:hover { background: rgba(223,223,227,.7); color: var(--glyph); }
+.button[disabled], .button.disabled { opacity: .42; pointer-events: none; }
+.more { color: var(--link); font: inherit; }
+.more::after { content: '\203A'; display: inline-block; padding-inline-start: .24em; font-weight: 400; transform: scale(1.25) translateY(-.02em); }
+.more:hover { text-decoration: none; } .more:hover span { text-decoration: underline; }
+.more.circle::after { content: ''; }
+.paddle { width: 36px; height: 36px; border-radius: 50%; border: 0; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; background: var(--paddle); color: var(--paddle-ic); font-size: 15px; transition: background 100ms linear, color 100ms linear, opacity 100ms linear; -webkit-backdrop-filter: saturate(180%) blur(20px); backdrop-filter: saturate(180%) blur(20px); }
+.paddle:hover { background: var(--paddle-h); } .paddle:active { background: var(--paddle-a); }
+.paddle.lg { width: 56px; height: 56px; font-size: 22px; }
+.paddle:disabled { opacity: .36; cursor: default; }
+.paddle svg { stroke-width: 2.4; }
+.closeb { width: 36px; height: 36px; border-radius: 50%; border: 0; background: #e8e8ed; color: rgba(0,0,0,.56); display: inline-flex; align-items: center; justify-content: center; cursor: pointer; font-size: 16px; transition: color 100ms linear, background 100ms linear; box-shadow: 0 0 0 4px transparent; }
+.closeb:hover { background: #ececf0; color: rgba(0,0,0,.64); } .closeb:active { background: #dfdfe4; }
+:root[data-theme="dark"] .closeb { background: #333336; color: rgba(255,255,255,.8); }
+.closeb svg { stroke-width: 2.2; }
+.plusb { width: 36px; height: 36px; border-radius: 50%; border: 0; background: var(--glyph); color: var(--bg); display: inline-flex; align-items: center; justify-content: center; cursor: pointer; font-size: 18px; transition: transform .3s var(--ease-card); }
+.plusb:hover { transform: scale(1.06); } .plusb svg { stroke-width: 2.4; }
+</style>
+<section class="cat" id="w-buttons" data-title="Buttons & links">
+  <h2 class="t-headline">Buttons and links</h2>
+  <p class="lede t-intro">Pills, always <code>border-radius: 980px</code>. Four sizes, blue for the main action and outlined for the second. Hover changes colour <em>instantly</em>, with no transition. Links in running text are a different, darker blue and underline on hover.</p>
+
+  <article class="comp" id="w-button-variants" data-title="Pill buttons" data-k="button primary secondary neutral outline pill cta">
+    <header><h3>Pill buttons</h3></header>
+    <p class="purpose">Primary is blue. Secondary is an outline that fills blue on hover. Neutral is near-black (white in dark mode). Blur is for buttons over imagery. Disabled drops to 42% opacity. Hover and press these: nothing animates, the colour just changes.</p>
+    <div class="stage white">
+      <div class="demo"><div class="cap">primary</div><a class="button">Buy</a></div>
+      <div class="demo"><div class="cap">secondary</div><a class="button secondary">Learn more</a></div>
+      <div class="demo"><div class="cap">neutral</div><a class="button neutral">Pre-order</a></div>
+      <div class="demo"><div class="cap">secondary neutral</div><a class="button secondary-neutral">Compare</a></div>
+      <div class="demo" style="padding:14px;border-radius:14px;background:linear-gradient(135deg,#ff9a8b,#a18cd1)"><div class="cap" style="color:#fff">blur, over media</div><a class="button blur">Watch the film</a></div>
+      <div class="demo"><div class="cap">disabled</div><a class="button disabled" aria-disabled="true">Sold out</a></div>
+    </div>
+    <dl class="spec"><div><dt>Bg</dt><dd>#0071e3</dd></div><div><dt>Hover</dt><dd>#0076df (instant)</dd></div><div><dt>Active</dt><dd>#006edb</dd></div><div><dt>Radius</dt><dd>980px</dd></div><div><dt>Border</dt><dd>1px (padding − 1)</dd></div><div><dt>Disabled</dt><dd>opacity .42</dd></div></dl>
+  </article>
+
+  <article class="comp" id="w-button-sizes" data-title="Button sizes" data-k="reduced default elevated super block full width">
+    <header><h3>Sizes: reduced, default, elevated, super, block</h3></header>
+    <p class="purpose">Each size pairs padding, minimum width and type. Block buttons span the container and trade the pill for a small radius (8, 10 or 12), as in store checkout flows.</p>
+    <div class="stage white" style="align-items:flex-end">
+      <div class="demo"><div class="cap">reduced · 4/11 · 12px</div><a class="button reduced">Buy</a></div>
+      <div class="demo"><div class="cap">default · 9/16 · 14px</div><a class="button">Buy</a></div>
+      <div class="demo"><div class="cap">elevated · 12/22 · 17px</div><a class="button elevated">Buy</a></div>
+      <div class="demo"><div class="cap">super · 18/31 · 17px</div><a class="button super">Continue</a></div>
+      <div class="demo" style="width:min(380px,100%)"><div class="cap">block elevated · r10</div><a class="button block elevated">Add to Bag</a></div>
+    </div>
+    <dl class="spec"><div><dt>Gap between</dt><dd>14 (elevated 18, super 22)</dd></div><div><dt>Min width</dt><dd>45 · 60 · 70 · 90</dd></div></dl>
+  </article>
+
+  <article class="comp" id="w-links" data-title="Links & chevrons" data-k="link learn more chevron arrow underline cta">
+    <header><h3>Links and “Learn more ›”</h3></header>
+    <p class="purpose">The text-link CTA is a word plus a chevron glyph spaced <code>.24em</code> away. On hover only the words underline, never the chevron. Tiles pair a filled <em>Learn more</em> button with an outlined <em>Buy</em>, 17px apart.</p>
+    <div class="stage white col">
+      <p class="t-intro" style="margin:0">Free delivery on every order. <a class="more" href="#w-links"><span>Learn more</span></a></p>
+      <div class="row"><a class="more t-intro" href="#w-links"><span>Watch the event</span></a><a class="more t-intro" href="#w-links"><span>Shop the collection</span></a></div>
+      <div class="row" style="gap:17px"><a class="button">Learn more</a><a class="button secondary">Buy</a></div>
+    </div>
+  </article>
+
+  <article class="comp" id="w-icon-buttons" data-title="Icon buttons" data-k="paddle close plus play pause circle icon button">
+    <header><h3>Circular icon buttons</h3></header>
+    <p class="purpose">Paddles move galleries (36 or 56px, translucent, 100ms linear colour changes). The close button is a 36px #e8e8ed circle inside a 44px target. The “+” opens a card's details. Play/pause controls media.</p>
+    <div class="stage white">
+      <div class="demo"><div class="cap">paddles 36</div><div class="row"><button class="paddle" aria-label="Previous"><i data-i="chevron.left"></i></button><button class="paddle" aria-label="Next"><i data-i="chevron.right"></i></button><button class="paddle" disabled aria-label="Disabled"><i data-i="chevron.right"></i></button></div></div>
+      <div class="demo"><div class="cap">paddles 56</div><div class="row"><button class="paddle lg" aria-label="Previous"><i data-i="chevron.left"></i></button><button class="paddle lg" aria-label="Next"><i data-i="chevron.right"></i></button></div></div>
+      <div class="demo"><div class="cap">close</div><button class="closeb" aria-label="Close"><i data-i="xmark"></i></button></div>
+      <div class="demo"><div class="cap">plus</div><button class="plusb" aria-label="More"><i data-i="plus"></i></button></div>
+      <div class="demo"><div class="cap">play / pause</div><button class="paddle" id="ppDemo" aria-label="Pause"><i data-i="pause.fill"></i></button></div>
+    </div>
+  </article>
+</section>
+
+<!-- =====================================================================
+     4. HEROES & TILES
+     ===================================================================== -->
+<style>
+.hero { text-align: center; padding: 64px 20px 0; overflow: hidden; }
+.hero .eyebrow { margin-bottom: 4px; }
+.hero .ctas { display: flex; gap: 14px; justify-content: center; margin: 22px 0 40px; flex-wrap: wrap; }
+.device { position: relative; margin: 0 auto; width: 220px; height: 300px; border-radius: 40px 40px 0 0; background: linear-gradient(160deg, #e3e3e8, #a9a9b2); box-shadow: inset 0 0 0 6px #c9c9cf, 0 30px 60px rgba(0,0,0,.15); }
+.device::before { content: ''; position: absolute; top: 22px; left: 22px; width: 84px; height: 84px; border-radius: 22px; background: rgba(0,0,0,.18); }
+.device::after { content: ''; position: absolute; top: 34px; left: 34px; width: 24px; height: 24px; border-radius: 50%; background: #2a2a30; box-shadow: 36px 0 0 #2a2a30, 18px 34px 0 #2a2a30; }
+.device.dark { background: linear-gradient(160deg, #4b4b52, #1c1c1f); box-shadow: inset 0 0 0 6px #5b5b63, 0 30px 60px rgba(0,0,0,.4); }
+.tiles { display: grid; gap: 12px; width: 100%; }
+.tile { text-align: center; padding: 48px 20px 0; height: 520px; overflow: hidden; position: relative; background: var(--fill-3); }
+.tile.dark { background: #000; color: #f5f5f7; }
+.tile .sub { margin-top: 6px; }
+.tile .ctas { display: flex; gap: 17px; justify-content: center; margin-top: 17px; }
+.tiles .two { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.tiles .two .tile { height: 500px; }
+.ribbon { width: 83.33%; margin: 0 auto; border-radius: 10px; padding: 14px 20px; text-align: center; background: var(--fill-3); font: 400 14px/1.42859 var(--text); letter-spacing: -.016em; }
+@keyframes ribbonDrop { 0% { transform: translateY(-100%); opacity: 0; } 100% { transform: none; opacity: 1; } }
+.ribbon.drop { animation: ribbonDrop .8s cubic-bezier(.42,0,.58,1) both; }
+@media (max-width: 734px) { .tiles .two { grid-template-columns: 1fr; } .tile { height: 440px; padding-top: 39px; } }
+</style>
+<section class="cat" id="w-heroes" data-title="Heroes & tiles">
+  <h2 class="t-headline">Heroes and tiles</h2>
+  <p class="lede t-intro">The product is the hero. The headline is short and centred, then one line of intro, two CTAs and the product image, with nothing else in the way.</p>
+
+  <article class="comp" id="w-hero" data-title="Product hero" data-k="hero headline eyebrow subhead cta product">
+    <header><h3>Product hero</h3></header>
+    <p class="purpose">The order is fixed: product name as an eyebrow (28px), the claim (80px, stepping down to 64 and 40), one intro line, a pair of CTAs, the image. Light and dark versions. The type steps down at each breakpoint.</p>
+    <div class="stage flush">
+      <div class="hero" style="background:var(--fill-3)"><div class="t-eyebrow eyebrow">Lumen Pro</div><div class="t-hero">Built to last.</div><div class="t-intro" style="color:var(--glyph-2);margin-top:8px">The thinnest phone we've ever imagined.</div><div class="ctas"><a class="button">Learn more</a><a class="button secondary">Buy</a></div><div class="device"></div></div>
+      <div class="hero" style="background:#000;color:#f5f5f7"><div class="t-eyebrow eyebrow">Lumen Pro Max</div><div class="t-hero" style="background:linear-gradient(90deg,#f5d0a9,#e9a178);-webkit-background-clip:text;background-clip:text;color:transparent">Titanic.</div><div class="t-intro" style="color:#86868b;margin-top:8px">All-day battery. All-night camera.</div><div class="ctas"><a class="button">Learn more</a><a class="button secondary" style="--link:#2997ff;border-color:#2997ff;color:#2997ff">Buy</a></div><div class="device dark"></div></div>
+    </div>
+  </article>
+
+  <article class="comp" id="w-tiles" data-title="Homepage tiles" data-k="tiles homepage promo grid full bleed stack">
+    <header><h3>Homepage tile stack</h3></header>
+    <p class="purpose">Full-bleed tiles with no corner radius, stacked 12px apart, alternating light (#f5f5f7) and dark. Below them sits a 2-up promo row that becomes one column at 734px. Each tile holds a headline (56px), a subhead (28px), a CTA row 17px below and the image anchored to the bottom.</p>
+    <div class="stage flush" style="background:var(--bg)"><div class="tiles">
+      <div class="tile"><div class="t-headline-elevated" style="font-size:clamp(32px,5vw,56px)">Lumen Pro</div><div class="t-tile-subhead sub">Hello, new era.</div><div class="ctas"><a class="button">Learn more</a><a class="button secondary">Buy</a></div><div class="device" style="position:absolute;left:50%;bottom:-60px;margin-left:-110px"></div></div>
+      <div class="tile dark"><div class="t-headline-elevated" style="font-size:clamp(32px,5vw,56px)">Air Studio</div><div class="t-tile-subhead sub">Light. Years ahead.</div><div class="ctas"><a class="button">Learn more</a><a class="button secondary" style="border-color:#2997ff;color:#2997ff">Buy</a></div><div style="position:absolute;left:50%;bottom:40px;width:340px;margin-left:-170px;height:200px;border-radius:14px 14px 4px 4px;background:linear-gradient(160deg,#9ea7b8,#4a5060);box-shadow:0 30px 60px rgba(0,0,0,.5)"></div></div>
+      <div class="two"><div class="tile"><div class="t-headline-reduced">Orbit Watch</div><div class="t-intro sub" style="color:var(--glyph-2)">Your health, on your wrist.</div><div class="ctas"><a class="button">Learn more</a><a class="button secondary">Buy</a></div><div style="position:absolute;left:50%;bottom:50px;width:150px;height:180px;margin-left:-75px;border-radius:40px;background:linear-gradient(160deg,#ff9a8b,#ff6a88)"></div></div>
+        <div class="tile" style="background:linear-gradient(180deg,#e6f0ff,#fff)"><div class="t-headline-reduced" style="color:#1d1d1f">Pods Max</div><div class="t-intro sub" style="color:#6e6e73">Sound, reimagined.</div><div class="ctas"><a class="button">Learn more</a><a class="button secondary" style="--link:#0066cc;border-color:#0066cc;color:#0066cc">Buy</a></div><div style="position:absolute;left:50%;bottom:60px;width:180px;height:160px;margin-left:-90px;border-radius:80px 80px 30px 30px;border:22px solid #c7d2e3;border-bottom:0"></div></div></div>
+    </div></div>
+    <dl class="spec"><div><dt>Gap</dt><dd>12</dd></div><div><dt>Radius</dt><dd>0</dd></div><div><dt>Padding</dt><dd>48 / 56 (39/43 small)</dd></div><div><dt>Headline</dt><dd>56 → 48 → 32</dd></div><div><dt>Subhead</dt><dd>28 → 24 → 19</dd></div><div><dt>CTA gap</dt><dd>17 (14 small)</dd></div></dl>
+  </article>
+
+  <article class="comp" id="w-ribbon" data-title="Announcement ribbon" data-k="ribbon banner announcement promo bar">
+    <header><h3>Announcement ribbon</h3></header>
+    <p class="purpose">One line of news above the first tile, 83% wide with a 10px radius. On first load it drops in over .8s with ease-in-out. Replay it.</p>
+    <div class="stage white col" style="align-items:stretch"><div class="ribbon" id="ribbonEl">Get up to $200 in credit when you trade in. <a class="more" href="#w-ribbon"><span>Shop now</span></a></div><div><button class="button reduced secondary" id="ribbonReplay">Replay</button></div></div>
+  </article>
+</section>
+
+<!-- =====================================================================
+     5. CARDS
+     ===================================================================== -->
+<style>
+.scards { display: flex; gap: 20px; flex-wrap: wrap; }
+.scard { width: 300px; min-height: 380px; border-radius: 28px; background: var(--card); padding: 28px; box-shadow: var(--shadow-card); transition: box-shadow .3s var(--ease-card), transform .3s var(--ease-card); display: flex; flex-direction: column; cursor: pointer; }
+.scard:hover { box-shadow: var(--shadow-card-h); transform: scale3d(1.01, 1.01, 1.01); }
+.scard .new { font: 400 12px/1.33 var(--text); color: var(--orange); }
+.scard .art { flex: 1; margin: 18px 0 0; border-radius: 16px; min-height: 150px; }
+.scard .price { font: 400 14px/1.42859 var(--text); margin-top: 8px; }
+.fcards { display: flex; gap: 20px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 4px 4px 20px; scrollbar-width: none; }
+.fcards::-webkit-scrollbar { display: none; }
+.fcard { flex: 0 0 320px; height: 500px; border-radius: 28px; background: var(--card); position: relative; overflow: hidden; scroll-snap-align: start; padding: 30px; }
+.fcard .lbl { font: 600 17px/1.235 var(--text); letter-spacing: -.022em; }
+.fcard .art { position: absolute; left: 30px; right: 30px; bottom: 80px; height: 230px; border-radius: 20px; }
+.fcard .plusb { position: absolute; right: 22px; bottom: 22px; }
+.bento { display: grid; grid-template-columns: repeat(4, 1fr); grid-auto-rows: 170px; gap: 16px; width: 100%; }
+.btile { border-radius: 18px; background: var(--card); padding: 22px; box-shadow: 8px 8px 16px rgba(0,0,0,.08); transition: transform .3s var(--ease-card); display: flex; flex-direction: column; justify-content: space-between; cursor: pointer; }
+:root[data-theme="dark"] .btile { box-shadow: none; }
+.btile:hover { transform: scale3d(1.02, 1.02, 1.02); }
+.btile.w2 { grid-column: span 2; } .btile.h2 { grid-row: span 2; }
+.btile i.ic { width: 44px; height: 44px; border-radius: 12px; display: block; }
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 40px; width: 100%; }
+.stats .s .v { color: var(--glyph); }
+.stats .s .l { color: var(--glyph-2); margin-top: 6px; }
+@media (max-width: 734px) { .bento { grid-template-columns: 1fr 1fr; } }
+</style>
+<section class="cat" id="w-cards" data-title="Cards">
+  <h2 class="t-headline">Cards</h2>
+  <p class="lede t-intro">Cards on apple.com are 28px-radius white panels on #f5f5f7. The store lifts them on hover with a soft shadow and a 1% scale. Feature cards hide their details behind a “+”.</p>
+
+  <article class="comp" id="w-store-cards" data-title="Store cards" data-k="store card product card hover shadow lift">
+    <header><h3>Store cards with hover lift</h3></header>
+    <p class="purpose">Hover a card. Its shadow deepens from <code>2px 4px 12px / .08</code> to <code>2px 4px 16px / .16</code> and it scales to 1.01, both over .3s with <code>cubic-bezier(0,0,.5,1)</code>. That is the only hover motion on the site.</p>
+    <div class="stage"><div class="scards">
+      <div class="scard"><span class="new">New</span><div class="t-card-headline" style="font-size:24px">Lumen Pro</div><div class="price">From $999</div><div class="art" style="background:linear-gradient(160deg,#e3e3e8,#a9a9b2)"></div></div>
+      <div class="scard"><span class="new">Free engraving</span><div class="t-card-headline" style="font-size:24px">Pods Max</div><div class="price">$549</div><div class="art" style="background:linear-gradient(160deg,#c3cfe2,#f5f7fa)"></div></div>
+      <div class="scard"><div class="t-card-headline" style="font-size:24px">Air Studio</div><div class="price">From $1099</div><div class="art" style="background:linear-gradient(160deg,#9ea7b8,#4a5060)"></div></div>
+    </div></div>
+    <dl class="spec"><div><dt>Radius</dt><dd>28</dd></div><div><dt>Padding</dt><dd>28</dd></div><div><dt>Rest shadow</dt><dd>2px 4px 12px rgba(0,0,0,.08)</dd></div><div><dt>Hover</dt><dd>2px 4px 16px .16 · scale 1.01</dd></div><div><dt>Timing</dt><dd>.3s (0,0,.5,1)</dd></div></dl>
+  </article>
+
+  <article class="comp" id="w-feature-cards" data-title="Feature cards + modal" data-k="feature card highlights plus modal overlay get the highlights">
+    <header><h3>Feature cards that open a modal</h3></header>
+    <p class="purpose">A horizontal row of tall cards: a short label, a headline and an image. The “+” opens the full story in a modal: a 48% scrim, an 18px-radius card and a sticky close button, crossfading in over .4s.</p>
+    <div class="stage"><div class="fcards" id="fcards"></div></div>
+  </article>
+
+  <article class="comp" id="w-bento" data-title="Bento tiles" data-k="bento grid tiles support help category">
+    <header><h3>Bento tiles (support)</h3></header>
+    <p class="purpose">Support pages use an 18px bento grid with a soft offset shadow. Hover grows a tile to 102%.</p>
+    <div class="stage"><div class="bento">
+      <div class="btile w2 h2" style="background:linear-gradient(160deg,#1d1d1f,#3a3a3c);color:#f5f5f7"><i class="ic" style="background:linear-gradient(135deg,#ff9a8b,#ff6a88)"></i><div><div class="t-card-headline">Get Support</div><div class="t-reduced" style="color:#a1a1a6">Chat, call or book a repair.</div></div></div>
+      <div class="btile"><i class="ic" style="background:linear-gradient(135deg,#a1c4fd,#c2e9fb)"></i><div class="t-body-tight">Phones</div></div>
+      <div class="btile"><i class="ic" style="background:linear-gradient(135deg,#d4fc79,#96e6a1)"></i><div class="t-body-tight">Laptops</div></div>
+      <div class="btile w2"><i class="ic" style="background:linear-gradient(135deg,#f6d365,#fda085)"></i><div class="t-body-tight">Billing &amp; Subscriptions</div></div>
+    </div></div>
+  </article>
+
+  <article class="comp" id="w-stats" data-title="Stats & specs" data-k="stats numbers specs figures highlight">
+    <header><h3>Stats</h3></header>
+    <p class="purpose">A big number in 48px semibold with a short label under it. The numbers do <em>not</em> count up: Apple's pages fade the block in once and leave the figure alone.</p>
+    <div class="stage white"><div class="stats">
+      <div class="s"><div class="t-stat v">Up to 33 hrs</div><div class="t-body l">video playback</div></div>
+      <div class="s"><div class="t-stat v">2x</div><div class="t-body l">faster graphics than the previous generation</div></div>
+      <div class="s"><div class="t-stat v">48MP</div><div class="t-body l">main camera</div></div>
+    </div></div>
+  </article>
+</section>
+<!-- =====================================================================
+     6. GALLERIES
+     ===================================================================== -->
+<style>
+.scroller { position: relative; width: 100%; }
+.scroller .track { display: flex; gap: 20px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; scrollbar-width: none; padding: 4px 0 24px; }
+html.rm .scroller .track { scroll-behavior: auto; }
+.scroller .track::-webkit-scrollbar { display: none; }
+.scroller .card { flex: 0 0 min(400px, 80%); height: 480px; border-radius: 28px; scroll-snap-align: start; padding: 30px; color: #fff; position: relative; overflow: hidden; }
+.scroller .paddles { display: flex; gap: 9px; justify-content: flex-end; margin-top: 4px; }
+.tg { position: relative; width: 100%; height: 460px; border-radius: 28px; overflow: hidden; }
+.tg .tslide { position: absolute; inset: 0; display: flex; align-items: flex-end; padding: 40px 40px 110px; color: #fff; }
+.tg .tslide h4 { margin: 0; }
+.dotbar { position: absolute; left: 50%; bottom: 22px; transform: translateX(-50%); display: flex; align-items: center; gap: 10px; z-index: 3; }
+.dotnav { display: flex; align-items: center; height: 56px; padding: 0 20px; border-radius: 28px; background: rgba(210,210,215,.64); -webkit-backdrop-filter: saturate(180%) blur(20px); backdrop-filter: saturate(180%) blur(20px); }
+.dotnav button { position: relative; width: 8px; height: 8px; margin: 0 4px; border-radius: 4px; border: 0; padding: 0; background: rgba(0,0,0,.42); cursor: pointer; overflow: hidden; transition: width 250ms ease-in, background-color 120ms linear; }
+.dotnav button:hover { background: rgba(0,0,0,.54); }
+.dotnav button.on { width: 32px; background: rgba(0,0,0,.42); }
+.dotnav button .fill { position: absolute; left: 0; top: 0; bottom: 0; width: 0; background: rgba(0,0,0,.8); border-radius: 4px; }
+.dotnav button.on.static .fill { width: 100%; }
+.ppbtn { width: 56px; height: 56px; border-radius: 28px; border: 0; background: rgba(210,210,215,.64); -webkit-backdrop-filter: saturate(180%) blur(20px); backdrop-filter: saturate(180%) blur(20px); color: rgba(0,0,0,.56); font-size: 18px; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: opacity .1s linear, transform .2s ease; }
+.ppbtn:hover { color: rgba(0,0,0,.72); }
+.fg { display: grid; grid-template-columns: 1fr; gap: 18px; width: 100%; }
+.fg .media { position: relative; height: 380px; border-radius: 28px; overflow: hidden; }
+.fg .media div { position: absolute; inset: 0; opacity: 0; transition: opacity 400ms ease-in-out; }
+.fg .media div.on { opacity: 1; }
+.fg .cap { min-height: 50px; text-align: center; transition: opacity 300ms cubic-bezier(.33,1,.68,1); }
+.fg .tabs { display: flex; gap: 8px; justify-content: center; }
+.colornav { display: flex; gap: 6px; justify-content: center; }
+.colornav button { width: 36px; height: 36px; border-radius: 50%; border: 2px solid transparent; padding: 0; background: none; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+.colornav button[aria-checked="true"] { border-color: var(--blue); }
+.colornav button i { width: 28px; height: 28px; border-radius: 50%; display: block; box-shadow: inset 0 0 0 1px rgba(0,0,0,.12), inset 0 2px 3px rgba(255,255,255,.35); }
+.colornav-lbl { text-align: center; font: 400 12px/1.33 var(--text); color: var(--glyph-2); margin-top: 10px; }
+.swatch-stage { position: relative; height: 340px; width: 100%; display: flex; align-items: flex-end; justify-content: center; overflow: hidden; }
+.swatch-stage .device { transition: background .5s var(--ease); }
+</style>
+<section class="cat" id="w-galleries" data-title="Galleries">
+  <h2 class="t-headline">Galleries</h2>
+  <p class="lede t-intro">Horizontal rows of cards with paddles, autoplay galleries with timed dots, crossfading tab galleries and colour pickers. Every gallery still scrolls with touch and keys. Paddles and dots are only a shortcut.</p>
+
+  <article class="comp" id="w-card-scroller" data-title="Card scroller + paddles" data-k="carousel scroller paddles horizontal cards snap">
+    <header><h3>Card scroller with paddles</h3></header>
+    <p class="purpose">Cards snap to their start edge. The paddles at the bottom right advance one card and grey out at either end. Swipe, scroll, or use the paddles.</p>
+    <div class="stage"><div class="scroller" id="scrollerA"><div class="track"></div><div class="paddles"><button class="paddle" data-d="-1" aria-label="Previous"><i data-i="chevron.left"></i></button><button class="paddle" data-d="1" aria-label="Next"><i data-i="chevron.right"></i></button></div></div></div>
+    <dl class="spec"><div><dt>Card</dt><dd>r28 · snap start</dd></div><div><dt>Gap</dt><dd>20</dd></div><div><dt>Paddles</dt><dd>36 · 9 apart</dd></div><div><dt>Disabled</dt><dd>at either end</dd></div></dl>
+  </article>
+
+  <article class="comp" id="w-timed-gallery" data-title="Timed dot nav gallery" data-k="autoplay slideshow dots timed progress play pause">
+    <header><h3>Autoplay gallery with timed dots</h3></header>
+    <p class="purpose">The current dot grows from 8px into a 32px pill (250ms ease-in), and a fill runs across it linearly for 3 seconds. Then the slide changes and the pill passes to the next dot. Pause freezes the fill. The dots sit on a 56px blurred scrim pill. Reduce Motion turns autoplay off.</p>
+    <div class="stage flush"><div class="tg" id="tgEl"><div class="dotbar"><div class="dotnav" id="tgDots" role="tablist"></div><button class="ppbtn" id="tgPP" aria-label="Pause"><i data-i="pause.fill"></i></button></div></div></div>
+    <dl class="spec"><div><dt>Dot</dt><dd>8 · pitch 16</dd></div><div><dt>Current</dt><dd>32px pill</dd></div><div><dt>Expand</dt><dd>250ms ease-in</dd></div><div><dt>Timer</dt><dd>3000ms linear</dd></div><div><dt>Scrim</dt><dd>56 high · blur 20</dd></div><div><dt>Play/pause</dt><dd>36–56 circle</dd></div></dl>
+  </article>
+
+  <article class="comp" id="w-tab-gallery" data-title="Tab gallery (crossfade)" data-k="tabs gallery crossfade media caption">
+    <header><h3>Tab gallery: crossfading media</h3></header>
+    <p class="purpose">Pill tabs switch the media with a 400ms crossfade. The caption fades on its own curve, <code>cubic-bezier(.33,1,.68,1)</code> over 300ms. Nothing slides.</p>
+    <div class="stage white"><div class="fg" id="fgEl"><div class="media"></div><div class="cap t-intro"></div><div class="tabs"></div></div></div>
+  </article>
+
+  <article class="comp" id="w-colornav" data-title="Colour swatch picker" data-k="color picker swatch finish product colour">
+    <header><h3>Colour swatch picker</h3></header>
+    <p class="purpose">28px swatches inside 36px rings; the current one gets a 2px blue ring and its name underneath. Changing colour crossfades the product.</p>
+    <div class="stage white col" style="align-items:stretch"><div class="swatch-stage"><div class="device" id="swDevice"></div></div><div class="colornav" id="colornav" role="radiogroup" aria-label="Finish"></div><div class="colornav-lbl" id="colornavLbl"></div></div>
+  </article>
+</section>
+
+<!-- =====================================================================
+     7. SCROLL-DRIVEN
+     ===================================================================== -->
+<style>
+.sfi { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; width: 100%; }
+.sfi .it { height: 260px; border-radius: 28px; padding: 28px; color: #fff; display: flex; align-items: flex-end; }
+.sfi.armed .it { opacity: 0; transform: translateY(30px); }
+.words { font: 600 clamp(32px, 5vw, 64px)/1.0625 var(--display); letter-spacing: -.009em; }
+.words .w { display: inline-block; overflow: hidden; vertical-align: bottom; padding-bottom: .08em; }
+.words .w span { display: inline-block; transform: translateY(105%); }
+.sticky-seq { position: relative; height: 1800px; }
+.sticky-seq .pin { position: sticky; top: 52px; height: calc(100vh - 52px); min-height: 460px; display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 40px; padding: 0 4%; overflow: hidden; }
+.sticky-seq .steps p { margin: 0 0 24px; opacity: .25; transition: opacity .4s var(--ease); }
+.sticky-seq .steps p.on { opacity: 1; }
+.sticky-seq .vis { position: relative; height: 70%; border-radius: 28px; overflow: hidden; }
+.sticky-seq .vis div { position: absolute; inset: 0; opacity: 0; transition: opacity .6s var(--ease); }
+.sticky-seq .vis div.on { opacity: 1; }
+.scrub { position: relative; height: 1500px; }
+.scrub .pin { position: sticky; top: 52px; height: calc(100vh - 52px); min-height: 420px; display: flex; flex-direction: column; align-items: center; justify-content: center; overflow: hidden; }
+.scrub .frame { width: 70%; height: 60%; border-radius: 28px; background: #000; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+.scrub canvas { width: 100%; height: 100%; display: block; }
+.grad-text { font: 600 clamp(32px, 5vw, 64px)/1.0625 var(--display); letter-spacing: -.009em; background: linear-gradient(90deg, var(--glyph) 0%, var(--glyph) var(--p, 0%), var(--line) var(--p, 0%)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+@media (max-width: 734px) { .sfi { grid-template-columns: 1fr; } .sticky-seq .pin { grid-template-columns: 1fr; } .sticky-seq .vis { height: 40vh; } }
+</style>
+<section class="cat" id="w-scroll" data-title="Scroll-driven">
+  <h2 class="t-headline">Scroll-driven motion</h2>
+  <p class="lede t-intro">Two kinds. <em>Triggered</em> effects (staggered fades, words sliding up) play once, on a timer, when their section comes into view. <em>Scrubbed</em> effects (sticky sequences, video scrubbing) map scroll position directly onto progress, so scrolling backwards reverses them.</p>
+
+  <article class="comp" id="w-stagger" data-title="Staggered fade-in" data-k="stagger fade in reveal on scroll appear">
+    <header><h3>Staggered fade-in (triggered)</h3></header>
+    <p class="purpose">Apple's <em>StaggeredFadeIn</em>: each item rises 30px over 0.7s and fades in over 0.9s, starting 0.15s after the one before, with <em>easeInOutQuad</em>. It plays once when the group scrolls into view and is not tied to scroll position. Scroll it out of view and back to replay.</p>
+    <div class="stage white"><div class="sfi armed" id="sfiEl">
+      <div class="it" style="background:linear-gradient(135deg,#ff9a8b,#ff6a88)"><span class="t-card-headline">Camera</span></div>
+      <div class="it" style="background:linear-gradient(135deg,#a18cd1,#fbc2eb)"><span class="t-card-headline">Chip</span></div>
+      <div class="it" style="background:linear-gradient(135deg,#84fab0,#8fd3f4)"><span class="t-card-headline">Battery</span></div>
+    </div></div>
+    <dl class="spec"><div><dt>Y</dt><dd>30px → 0 · 0.7s</dd></div><div><dt>Opacity</dt><dd>0 → 1 · 0.9s</dd></div><div><dt>Stagger</dt><dd>0.15s</dd></div><div><dt>Ease</dt><dd>easeInOutQuad</dd></div><div><dt>Trigger</dt><dd>in view, once</dd></div></dl>
+  </article>
+
+  <article class="comp" id="w-words" data-title="Word slide-up" data-k="word animation text reveal headline split">
+    <header><h3>Words sliding up (triggered)</h3></header>
+    <p class="purpose">Each word rises out of its own clipping line once the headline reaches 85% down the viewport: 0.5s with easeOutQuad, staggered across the words.</p>
+    <div class="stage white"><div class="words" id="wordsEl">Power that fits in your pocket and lasts all day.</div></div>
+  </article>
+
+  <article class="comp" id="w-sticky" data-title="Sticky sequence" data-k="sticky pinned scroll story steps text over media">
+    <header><h3>Sticky sequence (scrubbed)</h3></header>
+    <p class="purpose">The section pins under the nav while you scroll through it. Scroll progress picks the active step: the text lights up and the matching image crossfades. Scroll back and it reverses.</p>
+    <div class="stage flush" style="background:var(--fill-3);overflow:visible"><div class="sticky-seq" id="seqEl"><div class="pin"><div class="steps t-label"><p>Design that's tough on the outside.</p><p>A display that's brighter in the sun.</p><p>A battery that just keeps going.</p><p>A camera that sees in the dark.</p></div>
+      <div class="vis"><div style="background:linear-gradient(135deg,#ff9a8b,#ff6a88)"></div><div style="background:linear-gradient(135deg,#f6d365,#fda085)"></div><div style="background:linear-gradient(135deg,#84fab0,#8fd3f4)"></div><div style="background:linear-gradient(135deg,#30305a,#000)"></div></div></div></div></div>
+  </article>
+
+  <article class="comp" id="w-scrub" data-title="Scroll scrub" data-k="video scrub scroll progress currenttime frames">
+    <header><h3>Scroll-scrubbed media</h3></header>
+    <p class="purpose">Apple's <em>VideoScrub</em> sets <code>video.currentTime = duration × progress</code>, so the film plays exactly as far as you scroll. Here a canvas stands in for the video, drawing the frame for the current progress. The headline fills in with the same progress.</p>
+    <div class="stage flush" style="background:var(--bg);overflow:visible"><div class="scrub" id="scrubEl"><div class="pin"><div class="frame"><canvas id="scrubCanvas" width="800" height="450"></canvas></div><div class="grad-text" id="gradText" style="margin-top:28px;text-align:center">Scroll to unfold.</div></div></div></div>
+  </article>
+</section>
+
+<!-- =====================================================================
+     8. FORMS & SELECTION
+     ===================================================================== -->
+<style>
+.choices { display: grid; gap: 14px; width: min(460px, 100%); }
+.choice { display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 83px; padding: 15px; border: 1px solid var(--glyph-3); border-radius: 12px; cursor: pointer; background: color-mix(in srgb, var(--bg) 80%, transparent); }
+.choice:hover { border-color: #8f8f94; }
+.choice.on { border-width: 2px; border-color: var(--blue); padding: 14px; }
+.choice .n { font: 600 17px/1.235 var(--text); } .choice .d { font: 400 14px/1.43 var(--text); color: var(--glyph-2); } .choice .p { font: 400 12px/1.33 var(--text); text-align: right; white-space: nowrap; }
+.choice.dis { opacity: .42; pointer-events: none; }
+.ffield { position: relative; width: min(380px, 100%); }
+.ffield input { width: 100%; height: 56px; padding: 22px 16px 6px; border: 1px solid var(--glyph-3); border-radius: 12px; font: 400 17px/1.235 var(--text); letter-spacing: -.022em; background: var(--bg); color: var(--glyph); outline: none; transition: border-color .2s var(--ease); }
+.ffield input:focus { border-color: var(--blue); box-shadow: 0 0 0 4px color-mix(in srgb, var(--blue) 25%, transparent); }
+.ffield label { position: absolute; left: 17px; top: 18px; font: 400 17px/1.235 var(--text); color: var(--glyph-2); pointer-events: none; transform-origin: left top; transition: transform .2s var(--ease), color .2s var(--ease); }
+.ffield input:focus + label, .ffield input:not(:placeholder-shown) + label { transform: translateY(-10px) scale(.7); }
+.ffield.err input { border-color: var(--red); background: color-mix(in srgb, var(--red) 5%, var(--bg)); }
+.ffield .msg { display: none; margin: 8px 2px 0; font: 400 12px/1.33 var(--text); color: var(--red); align-items: center; gap: 6px; }
+.ffield.err .msg { display: flex; }
+.cselect { position: relative; width: min(320px, 100%); }
+.cselect select { width: 100%; appearance: none; -webkit-appearance: none; padding: 17px 44px 17px 14px; border: 1px solid var(--line-2); border-radius: 5px; background: var(--bg); color: var(--glyph); font: 600 19px/1.21 var(--display); letter-spacing: .012em; cursor: pointer; transition: border-color 200ms ease; outline: none; }
+.cselect select:hover { border-color: var(--glyph); }
+.cselect svg { position: absolute; right: 14px; top: 50%; margin-top: -10px; font-size: 20px; color: var(--blue); pointer-events: none; stroke-width: 2; }
+.ck { display: flex; align-items: center; gap: 12px; cursor: pointer; font: 400 17px/1.47 var(--text); }
+.ck input { position: absolute; opacity: 0; }
+.ck i { width: 22px; height: 22px; border-radius: 6px; border: 1px solid var(--glyph-3); display: flex; align-items: center; justify-content: center; color: #fff; font-size: 14px; transition: background-color .15s var(--ease), border-color .15s var(--ease); background: var(--bg); }
+.ck i svg { opacity: 0; transform: scale(.6); transition: opacity .15s, transform .25s cubic-bezier(.3,2,.5,1); stroke-width: 3; }
+.ck input:checked + i { background: var(--blue); border-color: var(--blue); }
+.ck input:checked + i svg { opacity: 1; transform: none; }
+.ck input:focus-visible + i { outline: 2px solid var(--blue); outline-offset: 2px; }
+.segw { display: inline-flex; padding: 4px; border-radius: 980px; background: var(--fill-3); position: relative; }
+.segw button { position: relative; z-index: 1; border: 0; background: none; padding: 8px 18px; border-radius: 980px; font: 400 14px/1.28 var(--text); color: var(--glyph); cursor: pointer; letter-spacing: -.016em; }
+.segw button.on { color: var(--bg); }
+.segw .th { position: absolute; top: 4px; bottom: 4px; left: 0; border-radius: 980px; background: var(--glyph); }
+.searchov { width: min(560px, 100%); border-radius: 18px; background: var(--bg); padding: 28px 28px 22px; box-shadow: 0 0 0 1px var(--line-2); }
+.searchov .f { display: flex; align-items: center; gap: 10px; color: var(--glyph-2); font: 600 24px/1.17 var(--display); }
+.searchov input { flex: 1; border: 0; outline: none; background: none; font: 600 24px/1.17 var(--display); letter-spacing: .009em; color: var(--glyph); }
+.searchov .ql { margin-top: 22px; font: 400 12px var(--text); color: var(--glyph-2); }
+.searchov .ql a { display: flex; align-items: center; gap: 8px; padding: 6px 8px; margin: 2px -8px; border-radius: 5px; color: var(--glyph); font: 600 14px/1.43 var(--text); letter-spacing: -.016em; opacity: 0; transform: translateY(-4px); transition: opacity .32s var(--ease), transform .32s var(--ease), background-color .1s; }
+.searchov .ql a:hover { background: var(--fill-3); text-decoration: none; }
+.searchov.show .ql a { opacity: 1; transform: none; }
+</style>
+<section class="cat" id="w-forms" data-title="Forms & selection">
+  <h2 class="t-headline">Forms and selection</h2>
+  <p class="lede t-intro">The Store turns every choice into a large, tappable card. Fields use floating labels, and errors are written in red under the field: one line that says how to fix it.</p>
+
+  <article class="comp" id="w-choice-cards" data-title="Choice cards" data-k="radio store configure storage option selector card">
+    <header><h3>Choice cards (Store configurator)</h3></header>
+    <p class="purpose">A 12px-radius card with a 1px #86868b border. When selected the border becomes 2px #0071e3 and the padding drops from 15 to 14px, so the card doesn't grow by a pixel. Arrow keys move the selection.</p>
+    <div class="stage white"><div class="choices" id="choicesEl" role="radiogroup" aria-label="Storage">
+      <div class="choice" role="radio" tabindex="0"><div><div class="n">256GB<sup style="font-size:10px">¹</sup></div><div class="d">Plenty for photos and apps</div></div><div class="p">From $999<br>or $41.62/mo.</div></div>
+      <div class="choice on" role="radio" tabindex="0"><div><div class="n">512GB</div><div class="d">For 4K video and big libraries</div></div><div class="p">From $1199<br>or $49.95/mo.</div></div>
+      <div class="choice" role="radio" tabindex="0"><div><div class="n">1TB</div><div class="d">Room for everything</div></div><div class="p">From $1399<br>or $58.29/mo.</div></div>
+      <div class="choice dis" role="radio" aria-disabled="true"><div><div class="n">2TB</div><div class="d">Currently unavailable</div></div><div class="p">—</div></div>
+    </div></div>
+    <dl class="spec"><div><dt>Radius</dt><dd>12</dd></div><div><dt>Rest</dt><dd>1px #86868b · pad 15</dd></div><div><dt>Selected</dt><dd>2px #0071e3 · pad 14</dd></div><div><dt>Min height</dt><dd>83</dd></div><div><dt>Disabled</dt><dd>opacity .42</dd></div></dl>
+  </article>
+
+  <article class="comp" id="w-fields" data-title="Text fields" data-k="input floating label error form field email password">
+    <header><h3>Text fields with floating labels</h3></header>
+    <p class="purpose">The label sits inside a 56px field and shrinks to 70% at the top when you focus or type. Focus shows a blue border and a soft ring. An error tints the field red and adds a one-line fix below it.</p>
+    <div class="stage white">
+      <div class="ffield"><input id="wf1" placeholder=" " autocomplete="email"><label for="wf1">Email</label></div>
+      <div class="ffield err"><input id="wf2" placeholder=" " value="name@" aria-invalid="true" aria-describedby="wf2m"><label for="wf2">Email</label><div class="msg" id="wf2m"><i data-i="exclamationmark.triangle.fill"></i>Enter a valid email address.</div></div>
+      <div class="ffield"><input id="wf3" type="password" placeholder=" " autocomplete="current-password"><label for="wf3">Password</label></div>
+    </div>
+  </article>
+
+  <article class="comp" id="w-select" data-title="Select & checkbox" data-k="select dropdown compare picker checkbox toggle segmented">
+    <header><h3>Select, checkbox and segmented toggle</h3></header>
+    <p class="purpose">The compare page restyles the native <code>&lt;select&gt;</code> at 19px semibold with a blue chevron, and keeps native behaviour. The checkbox pops its tick on a small overshoot. The pill toggle slides a near-black thumb between options.</p>
+    <div class="stage white">
+      <div class="demo"><div class="cap">compare select</div><div class="cselect"><select aria-label="Model"><option>Lumen Pro</option><option>Lumen Pro Max</option><option>Lumen</option><option>Lumen Air</option></select><i data-i="chevron.down"></i></div></div>
+      <div class="demo"><div class="cap">checkbox</div><label class="ck"><input type="checkbox" checked><i><i data-i="checkmark"></i></i>Add AppleCare+</label><label class="ck"><input type="checkbox"><i><i data-i="checkmark"></i></i>Gift wrap</label></div>
+      <div class="demo"><div class="cap">pill toggle</div><div class="segw" id="segw"><span class="th"></span><button class="on">Lumen Pro</button><button>Lumen Pro Max</button></div></div>
+    </div>
+  </article>
+
+  <article class="comp" id="w-search" data-title="Search flyout" data-k="search overlay quick links suggestions">
+    <header><h3>Search flyout</h3></header>
+    <p class="purpose">The global search opens as a flyout with a 24px field and <em>Quick Links</em> that drop in with a 20ms stagger. Click into the field to replay.</p>
+    <div class="stage"><div class="searchov" id="searchOv"><div class="f"><i data-i="magnifyingglass"></i><input placeholder="Search" aria-label="Search the site"></div><div class="ql">Quick Links<a href="#w-search">› Find a Store</a><a href="#w-search">› Accessories</a><a href="#w-search">› Gift Cards</a><a href="#w-search">› Trade In</a></div></div></div>
+  </article>
+</section>
+<!-- =====================================================================
+     9. OVERLAYS
+     ===================================================================== -->
+<style>
+.modal { position: fixed; inset: 0; z-index: 9500; overflow: auto; opacity: 0; visibility: hidden; transition: opacity .4s ease, visibility 0s .4s; background: rgba(0,0,0,.48); }
+.modal.open { opacity: 1; visibility: visible; transition: opacity .4s ease, visibility 0s; }
+.modal .mc { position: relative; width: min(816px, calc(100% - 40px)); margin: 40px auto; border-radius: 18px; background: var(--card); padding: 76px 76px 96px; }
+.modal .mc .closeb { position: sticky; top: 16px; float: right; margin: -60px -60px 0 0; }
+.modal.full { background: var(--bg); }
+.modal.full .mc { width: 100%; margin: 0; border-radius: 0; min-height: 100%; padding: 96px 8%; }
+@media (max-width: 734px) { .modal .mc { padding: 56px 24px; margin: 20px auto; } .modal .mc .closeb { margin: -40px -10px 0 0; } }
+.vmodal .frame { aspect-ratio: 16/9; border-radius: 18px; background: #000; display: flex; align-items: center; justify-content: center; color: #fff; }
+</style>
+<section class="cat" id="w-overlays" data-title="Overlays">
+  <h2 class="t-headline">Overlays</h2>
+  <p class="lede t-intro">Modals crossfade in over .4s and never slide or scale. The scrim is 48% black. The close button sticks to the top corner as you scroll the content, and Escape or a click on the scrim closes it.</p>
+
+  <article class="comp" id="w-modal" data-title="Modal" data-k="modal dialog overlay lightbox page overlay full screen">
+    <header><h3>Modal: page overlay and full screen</h3></header>
+    <p class="purpose">The <em>page overlay</em> is an 816px card with 18px corners floating over a scrim. The <em>full-screen</em> modal covers the page with the background colour. Both have the 36px sticky close button. Focus moves into the modal and back to the trigger when it closes.</p>
+    <div class="stage white"><div class="row"><a class="button" data-modal="page">Open page overlay</a><a class="button secondary" data-modal="full">Open full-screen modal</a><a class="button neutral" data-modal="video">Play film</a></div></div>
+    <dl class="spec"><div><dt>Scrim</dt><dd>rgba(0,0,0,.48)</dd></div><div><dt>Card</dt><dd>816 · r18 · pad 76</dd></div><div><dt>Transition</dt><dd>opacity .4s ease</dd></div><div><dt>Close</dt><dd>36 in 44 · sticky · 16 offset</dd></div><div><dt>Dismiss</dt><dd>✕ · Esc · scrim</dd></div></dl>
+  </article>
+</section>
+
+<!-- =====================================================================
+     10. CONTENT
+     ===================================================================== -->
+<style>
+.acc { width: 100%; max-width: 820px; }
+.acc .ai { border-top: 1px solid var(--line); }
+.acc .ai:last-child { border-bottom: 1px solid var(--line); }
+.acc button.ah { width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 20px; padding: 1em 0; border: 0; background: none; cursor: pointer; text-align: left; font: 600 24px/1.17 var(--display); letter-spacing: .009em; color: var(--glyph); }
+.acc button.ah .ic { width: 22px; height: 22px; flex: none; position: relative; color: var(--glyph-3); transition: transform .32s ease-out, color .2s; }
+.acc button.ah:hover .ic { color: var(--glyph-2); }
+.acc button.ah .ic::before, .acc button.ah .ic::after { content: ''; position: absolute; left: 50%; top: 50%; width: 16px; height: 2.25px; margin: -1.1px 0 0 -8px; border-radius: 2px; background: currentColor; }
+.acc button.ah .ic::after { transform: rotate(90deg); }
+.acc .ai.open button.ah .ic { transform: rotate(45deg); }
+.acc .ab { height: 0; overflow: hidden; transition: height 400ms ease-in-out; }
+html.rm .acc .ab { transition: none; }
+.acc .ab p { margin: 0; padding: 0 60px 28px 0; color: var(--glyph-2); }
+.cmp { width: 100%; display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 28px; }
+.cmp .col { text-align: center; }
+.cmp .cselect { width: 100%; margin-bottom: 26px; }
+.cmp .dev { height: 160px; display: flex; align-items: flex-end; justify-content: center; margin-bottom: 18px; }
+.cmp .dev i { width: 80px; border-radius: 16px 16px 4px 4px; display: block; }
+.cmp .rowv { padding: 16px 0; border-bottom: 1px solid var(--line); }
+.cmp .rowv b { display: block; font: 600 21px/1.19 var(--display); letter-spacing: .011em; }
+.cmp .rowv span { font: 400 14px/1.43 var(--text); color: var(--glyph-2); }
+.tabsC { width: 100%; }
+.tabsC .tl { display: flex; gap: 30px; border-bottom: 1px solid var(--line); margin-bottom: 26px; overflow-x: auto; }
+.tabsC .tl button { border: 0; background: none; padding: 12px 0; font: 400 17px/1.24 var(--text); color: var(--glyph-2); cursor: pointer; position: relative; white-space: nowrap; }
+.tabsC .tl button.on { color: var(--glyph); }
+.tabsC .tl button.on::after { content: ''; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: var(--glyph); }
+.tabsC .pane { display: none; } .tabsC .pane.on { display: block; animation: paneIn .4s ease both; }
+@keyframes paneIn { from { opacity: 0; } to { opacity: 1; } }
+.gfoot { width: 100%; background: var(--fill-3); padding: 0 22px; font: 400 12px/1.33337 var(--text); letter-spacing: -.01em; color: rgba(0,0,0,.56); border-radius: 14px; }
+:root[data-theme="dark"] .gfoot { color: rgba(255,255,255,.56); }
+.gfoot .in { max-width: 980px; margin: 0 auto; }
+.gfoot .notes { padding: 17px 0 11px; border-bottom: 1px solid var(--line-a); }
+.gfoot .notes p { margin: 0 0 8px; }
+.gfoot .crumbs { padding: 17px 0; }
+.gfoot .dir { display: grid; grid-template-columns: repeat(5, 1fr); gap: 20px; padding-top: 20px; }
+.gfoot .dir h5 { margin: 0 0 8px; font: 600 12px/1.33 var(--text); color: rgba(0,0,0,.88); }
+:root[data-theme="dark"] .gfoot .dir h5 { color: rgba(255,255,255,.88); }
+.gfoot .dir h5 button { all: unset; display: flex; justify-content: space-between; width: 100%; cursor: default; }
+.gfoot .dir h5 button svg { display: none; }
+.gfoot .dir ul { list-style: none; margin: 0 0 24px; padding: 0; }
+.gfoot .dir li { margin-bottom: 8px; } .gfoot .dir a { color: rgba(0,0,0,.72); } :root[data-theme="dark"] .gfoot .dir a { color: rgba(255,255,255,.72); }
+.gfoot .legal { border-top: 1px solid var(--line-a); padding: 17px 0 11px; display: flex; justify-content: space-between; gap: 14px; flex-wrap: wrap; }
+.gfoot .legal a { color: rgba(0,0,0,.72); } :root[data-theme="dark"] .gfoot .legal a { color: rgba(255,255,255,.72); }
+.gfoot .legal .pipe { color: rgba(0,0,0,.48); padding: 0 6px; }
+@media (max-width: 833px) {
+  .gfoot .dir { grid-template-columns: 1fr; gap: 0; }
+  .gfoot .dir h5 { margin: 0; border-bottom: 1px solid var(--line-a); }
+  .gfoot .dir h5 button { cursor: pointer; padding: 12px 0; } .gfoot .dir h5 button svg { display: inline; transition: transform .3s ease; }
+  .gfoot .dir .open h5 button svg { transform: rotate(180deg); }
+  .gfoot .dir ul { height: 0; overflow: hidden; margin: 0; transition: height .3s ease; } .gfoot .dir ul li:first-child { margin-top: 10px; }
+  .cmp { grid-template-columns: 1fr 1fr; } .cmp .col:nth-child(3) { display: none; }
+}
+</style>
+<section class="cat" id="w-content" data-title="Content">
+  <h2 class="t-headline">Content</h2>
+  <p class="lede t-intro">FAQs, comparisons, tabbed specs and the global footer. These are the quiet patterns that hold the long pages together.</p>
+
+  <article class="comp" id="w-accordion" data-title="Accordion (FAQ)" data-k="accordion faq expand collapse disclosure plus">
+    <header><h3>Accordion</h3></header>
+    <p class="purpose">1px #d2d2d7 rules between items. The panel's height animates over 400ms ease-in-out, and the plus turns 45° into an ×. The whole row is the button.</p>
+    <div class="stage white"><div class="acc" id="accEl">
+      <div class="ai"><button class="ah" aria-expanded="false">Can I trade in my old phone?<span class="ic"></span></button><div class="ab"><p>Yes. Get credit toward a new device, or a gift card you can use any time. If it isn't eligible for credit, we'll recycle it for free.</p></div></div>
+      <div class="ai"><button class="ah" aria-expanded="false">How long does delivery take?<span class="ic"></span></button><div class="ab"><p>Most orders arrive in two to four business days. You can track every step in your account, and change the delivery address until it ships.</p></div></div>
+      <div class="ai"><button class="ah" aria-expanded="false">What's included in the box?<span class="ic"></span></button><div class="ab"><p>The device, a braided USB‑C cable and documentation. To reduce waste, there's no power adapter. Any USB‑C adapter works.</p></div></div>
+    </div></div>
+    <dl class="spec"><div><dt>Rule</dt><dd>1px #d2d2d7</dd></div><div><dt>Height</dt><dd>400ms ease-in-out</dd></div><div><dt>Icon</dt><dd>+ → × · 45° · .32s ease-out</dd></div><div><dt>Icon colour</dt><dd>#86868b → #6e6e73</dd></div></dl>
+  </article>
+
+  <article class="comp" id="w-compare" data-title="Compare" data-k="compare table models specs columns">
+    <header><h3>Compare models</h3></header>
+    <p class="purpose">Columns, each headed by a select, so you choose which models sit side by side. Rows are a bold value with a quiet label, separated by hairlines. Three columns become two at 833px.</p>
+    <div class="stage white"><div class="cmp" id="cmpEl"></div></div>
+  </article>
+
+  <article class="comp" id="w-tabs" data-title="Tabs" data-k="tabs tab bar panes specs underline">
+    <header><h3>Text tabs</h3></header>
+    <p class="purpose">Underlined text tabs for tech-spec sections. The panel crossfades in; nothing slides.</p>
+    <div class="stage white"><div class="tabsC" id="tabsEl"><div class="tl" role="tablist"><button class="on" role="tab">Display</button><button role="tab">Camera</button><button role="tab">Battery</button><button role="tab">In the Box</button></div>
+      <div class="pane on t-intro">6.3‑inch display. Up to 3000 nits outdoors, down to 1 nit at night.</div><div class="pane t-intro">48MP Fusion camera with a 5x telephoto and a macro mode.</div><div class="pane t-intro">Up to 33 hours of video playback, and 50% charge in 30 minutes.</div><div class="pane t-intro">Lumen Pro, a USB‑C cable and documentation.</div></div></div>
+  </article>
+
+  <article class="comp" id="w-footer" data-title="Global footer" data-k="footer directory sitemap legal footnotes breadcrumbs">
+    <header><h3>Global footer</h3></header>
+    <p class="purpose">12px type on #f5f5f7, in order: footnotes, breadcrumbs, a five-column directory, then the legal row. Below 834px the directory columns become accordions; narrow the window to try them.</p>
+    <div class="stage flush" style="background:none"><footer class="gfoot"><div class="in">
+      <div class="notes"><p>1. Trade-in values vary by condition, year and configuration. Must be at least 18 years old.</p><p>2. Battery life depends on use and settings. See the support site for details.</p></div>
+      <div class="crumbs"><span class="logo" style="width:12px;height:12px;border-radius:3px;background:var(--glyph);display:inline-block"></span><i data-i="chevron.right"></i><a href="#w-footer">Phones</a><i data-i="chevron.right"></i><span>Lumen Pro</span></div>
+      <div class="dir" id="dirEl"></div>
+      <div class="legal"><span>Copyright © 2026 Example Inc. All rights reserved.</span><span><a href="#w-footer">Privacy Policy</a><span class="pipe">|</span><a href="#w-footer">Terms of Use</a><span class="pipe">|</span><a href="#w-footer">Site Map</a></span></div>
+    </div></footer></div>
+    <dl class="spec"><div><dt>Type</dt><dd>12/1.333 · −.01em</dd></div><div><dt>Text</dt><dd>rgba(0,0,0,.56)</dd></div><div><dt>Links</dt><dd>rgba(0,0,0,.72)</dd></div><div><dt>Rules</dt><dd>rgba(0,0,0,.16)</dd></div><div><dt>Mobile</dt><dd>accordion · .3s ease</dd></div></dl>
+  </article>
+</section>
+
+<!-- =====================================================================
+     11. iOS CONTROLS ON THE WEB
+     ===================================================================== -->
+<section class="cat" id="w-ios" data-title="iOS controls on the web">
+  <h2 class="t-headline">iOS controls on the web</h2>
+  <p class="lede t-intro">For web apps that should feel native on an iPhone: the same springs and geometry as the <a href="mobile.html">mobile gallery</a>, built in HTML. Use them inside an app shell. Marketing pages use the pills above instead.</p>
+
+  <article class="comp" id="w-ios-controls" data-title="Switch, segmented, slider, stepper" data-k="ios switch toggle segmented slider stepper web app pwa">
+    <header><h3>Switch, segmented control, slider, stepper</h3></header>
+    <p class="purpose">Same code as the mobile gallery: drag the switch knob or the segmented thumb, flick them, and use the keyboard. The full set of variants and states is in <a href="mobile.html#controls">mobile.html › Controls</a>.</p>
+    <div class="stage" style="background:var(--gbg);align-items:center">
+      <div class="demo"><div class="cap">switch</div><span id="wiSw"></span></div>
+      <div class="demo"><div class="cap">segmented</div><span id="wiSeg"></span></div>
+      <div class="demo"><div class="cap">slider</div><span id="wiSl"></span></div>
+      <div class="demo"><div class="cap">stepper</div><div class="row"><span id="wiStpOut" style="min-width:60px;font-variant-numeric:tabular-nums">Qty 1</span><span id="wiStp"></span></div></div>
+      <div class="demo"><div class="cap">menu</div><button class="button secondary" id="wiMenu">Sort ⌄</button></div>
+    </div>
+  </article>
+
+  <article class="comp" id="w-ios-list" data-title="Inset list & action sheet" data-k="inset grouped list settings action sheet web">
+    <header><h3>Inset grouped list and action sheet</h3></header>
+    <p class="purpose">A settings-style list for web apps, and a bottom action sheet that rises on the sheet spring. The full versions, with swipe actions, edit mode, sheets with detents and alerts, are in <a href="mobile.html#lists">mobile.html</a>.</p>
+    <div class="stage" style="background:var(--gbg);justify-content:center;position:relative;min-height:420px" id="wiStage">
+      <div style="width:min(360px,100%);border-radius:26px;background:var(--gbg2);overflow:hidden" id="wiList"></div>
+    </div>
+  </article>
+</section>
+</main>
+</div>
+<!--ENGINE:BEGIN (generated by sync-engine.py from mobile.html; do not edit here)-->
+<style>
+/* Switch: classic 51x31 knob 27; iOS 26 ~64x28 with a 38x24 oval knob that turns to a glass lens while held */
+.sw { --w: 64px; --h: 28px; --kw: 38px; --kh: 24px; --i: 2px; width: var(--w); height: var(--h); border-radius: calc(var(--h) / 2); position: relative; border: 0; padding: 0; cursor: pointer; flex: none;
+  background: var(--fill2); touch-action: none; -webkit-user-select: none; user-select: none; }
+:root[data-design="classic"] .sw { --w: 51px; --h: 31px; --kw: 27px; --kh: 27px; }
+.sw.small { zoom: .72; }
+.sw .knob { position: absolute; top: var(--i); left: var(--i); width: var(--kw); height: var(--kh); border-radius: calc(var(--kh) / 2); background: #fff;
+  box-shadow: 0 3px 8px rgba(0,0,0,.15), 0 3px 1px rgba(0,0,0,.06), 0 0 0 .5px rgba(0,0,0,.04); transform-origin: center; }
+.sw .knob.lens { background: rgba(255,255,255,calc(1 - .7 * var(--h, 0))); box-shadow: inset 0 0 0 .75px rgba(255,255,255,.9), inset 0 1px 2px rgba(255,255,255,.8), 0 4px 14px rgba(0,0,0,.16); -webkit-backdrop-filter: blur(1.5px) saturate(160%); backdrop-filter: blur(1.5px) saturate(160%); }
+.sw:disabled { opacity: .5; cursor: default; }
+.sw:focus-visible, .seg:focus-within, .sl:focus-visible { outline: 3px solid color-mix(in srgb, var(--tint) 45%, transparent); outline-offset: 2px; }
+/* Segmented control */
+.seg { --sr: 16px; --tr: 14px; display: inline-grid; grid-auto-flow: column; grid-auto-columns: 1fr; height: 32px; padding: 2px; border-radius: var(--sr); background: var(--fill3); position: relative; touch-action: none; -webkit-user-select: none; user-select: none; vertical-align: middle; }
+:root[data-design="classic"] .seg { --sr: 9px; --tr: 7px; }
+.seg.small { height: 28px; }
+.seg-item { border: 0; background: none; font: 500 13px/1 var(--font); letter-spacing: -.08px; padding: 0 14px; position: relative; z-index: 1; color: var(--label); cursor: pointer; min-width: 64px; transition: opacity .2s; white-space: nowrap; }
+.seg.small .seg-item { font-size: 12px; min-width: 52px; padding: 0 10px; }
+.seg-item.on { font-weight: 600; }
+.seg-item.pressing { opacity: .45; transition: none; }
+:root[data-design="classic"] .seg-item + .seg-item::before { content: ''; position: absolute; left: 0; top: 25%; bottom: 25%; width: 1px; background: var(--sep); transition: opacity .2s; }
+:root[data-design="classic"] .seg-item.on::before, :root[data-design="classic"] .seg-item.on + .seg-item::before { opacity: 0; }
+.seg-thumb { position: absolute; top: 2px; bottom: 2px; left: 0; border-radius: var(--tr); background: #fff; box-shadow: 0 3px 8px rgba(0,0,0,.12), 0 3px 1px rgba(0,0,0,.04), 0 0 0 .5px rgba(0,0,0,.04); }
+:root[data-theme="dark"] .seg-thumb { background: #636366; }
+.seg-thumb.lens { background: rgba(255,255,255,.55); box-shadow: inset 0 0 0 .75px rgba(255,255,255,.9), 0 6px 18px rgba(0,0,0,.14); }
+.seg.ico .seg-item { font-size: 16px; min-width: 52px; }
+/* Slider */
+.sl { --th: 28px; --tw: 28px; --tk: 4px; position: relative; width: 280px; height: 44px; touch-action: none; cursor: pointer; display:flex; align-items:center; flex: none; }
+:root:not([data-design="classic"]) .sl { --tw: 38px; --th: 24px; --tk: 6px; }
+.sl .tr { position: absolute; left: 0; right: 0; height: var(--tk); border-radius: 3px; background: var(--fill); overflow: hidden; }
+.sl .fl { position: absolute; left: 0; top: 0; bottom: 0; background: var(--tint); }
+.sl .th { position: absolute; top: 50%; left: 0; width: var(--tw); height: var(--th); margin-top: calc(var(--th) / -2); border-radius: calc(var(--th) / 2); background: #fff;
+  box-shadow: 0 .5px 4px rgba(0,0,0,.12), 0 6px 13px rgba(0,0,0,.12), 0 0 0 .5px rgba(0,0,0,.06); }
+.sl .th.lens { background: rgba(255,255,255,.35); box-shadow: inset 0 0 0 .75px rgba(255,255,255,.95), inset 0 1px 2px #fff, 0 6px 16px rgba(0,0,0,.16); -webkit-backdrop-filter: blur(1px); backdrop-filter: blur(1px); }
+.sl .ticks { position: absolute; left: calc(var(--tw) / 2); right: calc(var(--tw) / 2); top: calc(50% + 7px); display: flex; justify-content: space-between; pointer-events: none; }
+.sl .ticks i { width: 2px; height: 5px; border-radius: 1px; background: var(--label3); }
+.sl-wrap { display: flex; align-items: center; gap: 12px; color: var(--label2); font-size: 15px; }
+/* Stepper */
+.stp { display: inline-flex; height: 32px; border-radius: 16px; background: var(--fill3); position: relative; flex: none; }
+:root[data-design="classic"] .stp { border-radius: 8px; }
+.stp button { width: 47px; border: 0; background: transparent; color: var(--label); font-size: 17px; cursor: pointer; display: flex; align-items: center; justify-content: center; border-radius: inherit; transition: background-color .25s; touch-action: manipulation; }
+.stp button.hl { background: var(--fill); transition: none; }
+.stp button:disabled { color: var(--label3); cursor: default; }
+.stp::after { content: ''; position: absolute; left: 50%; top: 8px; bottom: 8px; width: 1px; background: var(--sep); }
+.stp-val { font: 400 17px/22px var(--font); font-variant-numeric: tabular-nums; min-width: 92px; display: inline-block; }
+/* Wheel picker */
+.wheel { position: relative; height: 216px; display: flex; justify-content: center; gap: 0; -webkit-user-select: none; user-select: none; touch-action: none; overflow: hidden; width: 320px; }
+.wheel .band { position: absolute; left: 8px; right: 8px; top: 50%; height: 34px; margin-top: -17px; border-radius: 8px; background: var(--fill3); pointer-events: none; }
+.wcol { position: relative; height: 100%; flex: 1; perspective: 1000px; cursor: grab; outline: none; }
+.wcol .cyl { position: absolute; inset: 0; transform-style: preserve-3d; }
+.wcol .wr { position: absolute; left: 0; right: 0; top: 50%; height: 34px; margin-top: -17px; display: flex; align-items: center; justify-content: center; font: 400 22px/1 var(--font); letter-spacing: .3px; backface-visibility: hidden; -webkit-backface-visibility: hidden; color: var(--label); font-variant-numeric: tabular-nums; }
+.wcol.l .wr { justify-content: flex-end; padding-right: 14px; } .wcol.r .wr { justify-content: flex-start; padding-left: 14px; }
+/* Date picker */
+.dp-compact { display: inline-flex; gap: 8px; }
+.dp-chip { height: 34px; padding: 0 11px; border: 0; border-radius: 6px; background: var(--fill3); color: var(--label); font: 400 17px/1 var(--font); letter-spacing: -.43px; cursor: pointer; transition: color .2s; }
+.dp-chip.open { color: var(--tint); }
+.cal { width: 340px; padding: 10px 10px 14px; border-radius: 13px; background: var(--bg3); }
+.cal.pop { position: absolute; z-index: 30; box-shadow: 0 10px 50px rgba(0,0,0,.2), 0 0 0 .5px var(--sep); transform-origin: top center; }
+:root:not([data-design="classic"]) .cal.pop { border-radius: 26px; }
+.cal-h { display: flex; align-items: center; justify-content: space-between; padding: 4px 6px 10px 8px; }
+.cal-h .m { font: 600 17px/22px var(--font); letter-spacing: -.43px; display: flex; align-items: center; gap: 4px; }
+.cal-h .m svg { color: var(--tint); font-size: 14px; }
+.cal-h .nav { display: flex; gap: 14px; }
+.cal-h .nav button { border: 0; background: none; color: var(--tint); font-size: 20px; width: 32px; height: 32px; cursor: pointer; display:flex; align-items:center; justify-content:center; }
+.cal-wd, .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); text-align: center; }
+.cal-wd span { font: 600 13px/18px var(--font); color: var(--label3); text-transform: uppercase; padding-bottom: 4px; }
+.cal-grid-wrap { overflow: hidden; position: relative; }
+.cal-grid button { height: 44px; border: 0; background: none; font: 400 20px/1 var(--font); letter-spacing: .38px; color: var(--label); cursor: pointer; display: flex; align-items: center; justify-content: center; padding: 0; }
+.cal-grid button span { width: 40px; height: 40px; border-radius: 20px; display: flex; align-items: center; justify-content: center; }
+.cal-grid button.today span { color: var(--tint); font-weight: 600; }
+.cal-grid button.sel span { background: var(--tint); color: #fff; font-weight: 600; }
+.cal-grid button.sel.today span { color: #fff; }
+.cal-grid button.mute { visibility: hidden; }
+/* Colour well */
+.cwell { width: 28px; height: 28px; border-radius: 14px; border: 0; padding: 0; cursor: pointer; background: conic-gradient(from 0deg, #ff383c, #ffcc00, #34c759, #00c0e8, #0088ff, #cb30e0, #ff383c); display: flex; align-items: center; justify-content: center; }
+.cwell i, .cwell span { width: 18px; height: 18px; border-radius: 9px; box-shadow: 0 0 0 2.5px var(--gbg); display: block; }
+.palette { display: grid; grid-template-columns: repeat(6, 36px); gap: 10px; }
+.palette button { width: 36px; height: 36px; border-radius: 18px; border: 0; cursor: pointer; position: relative; padding: 0; }
+.palette button::after { content: ''; position: absolute; inset: -4px; border-radius: 50%; box-shadow: 0 0 0 2.5px var(--label); transform: scale(.8); opacity: 0; transition: transform .35s cubic-bezier(.34,1.4,.64,1), opacity .2s; }
+.palette button[aria-checked="true"]::after { transform: scale(1); opacity: 1; }
+/* Menus (pop-up, pull-down, context): one implementation */
+.menu { position: absolute; z-index: 35; width: 250px; border-radius: 13px; overflow: hidden; background: var(--mat-thick); -webkit-backdrop-filter: blur(40px) saturate(180%); backdrop-filter: blur(40px) saturate(180%);
+  box-shadow: 0 12px 48px rgba(0,0,0,.2), 0 0 0 .5px rgba(0,0,0,.06); color: var(--label); }
+:root:not([data-design="classic"]) .menu { border-radius: 24px; padding: 6px 0; background: color-mix(in srgb, var(--bg3) 72%, transparent); }
+.menu .mi { width: 100%; min-height: 44px; display: flex; align-items: center; gap: 10px; padding: 0 16px; border: 0; background: none; font: 400 17px/22px var(--font); letter-spacing: -.43px; text-align: left; color: inherit; cursor: pointer; }
+.menu .mi .ck { width: 16px; color: var(--label); font-size: 15px; flex: none; }
+.menu .mi .tx { flex: 1; }
+.menu .mi .ic { font-size: 18px; flex: none; }
+.menu .mi.hl { background: var(--fill3); }
+.menu .mi.danger { color: var(--red); }
+.menu .mi + .mi { box-shadow: inset 0 .5px 0 var(--sep); }
+:root:not([data-design="classic"]) .menu .mi + .mi { box-shadow: none; }
+.menu .gap { height: 8px; background: var(--fill4); }
+:root:not([data-design="classic"]) .menu .gap { height: 1px; margin: 5px 16px; background: var(--sep); }
+.menu .mh { padding: 10px 16px 6px; font: 400 13px/18px var(--font); color: var(--label2); }
+.popbtn { display: inline-flex; align-items: center; gap: 4px; border: 0; background: none; color: var(--tint); font: 400 17px/22px var(--font); letter-spacing: -.43px; cursor: pointer; padding: 6px 4px; }
+.popbtn svg { font-size: 13px; }
+.check-list { width: 320px; border-radius: 10px; background: var(--gbg2); overflow: hidden; }
+:root:not([data-design="classic"]) .check-list { border-radius: 26px; }
+.check-list > button { width: 100%; height: 44px; border: 0; background: none; display: flex; align-items: center; justify-content: space-between; padding: 0 16px; font: 400 17px/22px var(--font); letter-spacing: -.43px; color: var(--label); cursor: pointer; transition: background-color .3s; }
+:root:not([data-design="classic"]) .check-list > button { height: 52px; padding: 0 20px; }
+.check-list > button + button { box-shadow: inset 16px .5px 0 var(--gbg2), inset 0 .5px 0 var(--sep); }
+.check-list > button.hl { background: var(--fill); transition: none; }
+.check-list > button svg { color: var(--tint); font-size: 17px; stroke-width: 2.4; }
+</style>
+<style>
+.ig { --lr: 26px; --rh: 52px; --pl: 20px; width: 361px; }
+:root[data-design="classic"] .ig { --lr: 10px; --rh: 44px; --pl: 16px; }
+.ig .hd { padding: 16px calc(var(--pl) + 0px) 7px; font: 600 15px/20px var(--font); letter-spacing: -.23px; color: var(--label2); }
+:root[data-design="classic"] .ig .hd { font: 400 13px/18px var(--font); letter-spacing: -.08px; text-transform: uppercase; padding-top: 22px; }
+.ig .ft { padding: 7px var(--pl) 0; font: 400 13px/18px var(--font); letter-spacing: -.08px; color: var(--label2); }
+.ig .grp { background: var(--gbg2); border-radius: var(--lr); overflow: hidden; }
+.cell { position: relative; display: flex; align-items: center; min-height: var(--rh, 44px); padding-left: var(--pl, 16px); gap: 14px; background: var(--gbg2); color: var(--label); cursor: default; transition: background-color .35s; -webkit-user-select: none; user-select: none; }
+.cell.tap { cursor: pointer; }
+.cell.hl { background: var(--fill3); transition: none; }
+.cell .ct { flex: 1; min-width: 0; align-self: stretch; display: flex; align-items: center; gap: 8px; padding-right: 16px; min-height: var(--rh, 44px); }
+.cell + .cell .ct, .cell + .cell.noicon { box-shadow: inset 0 .5px 0 var(--sep); }
+.cell .ti { flex: 1; min-width: 0; font: 400 17px/22px var(--font); letter-spacing: -.43px; }
+.cell .ti small { display: block; font: 400 15px/20px var(--font); letter-spacing: -.23px; color: var(--label2); }
+.cell .val { font: 400 17px/22px var(--font); letter-spacing: -.43px; color: var(--label2); white-space: nowrap; }
+.cell .chev { color: var(--label3); font-size: 14px; stroke-width: 2.6; flex: none; }
+.cell .ico { width: 30px; height: 30px; border-radius: 8px; display: flex; align-items: center; justify-content: center; color: #fff; font-size: 18px; flex: none; }
+:root[data-design="classic"] .cell .ico { width: 29px; height: 29px; border-radius: 7px; }
+.cell .ico svg.i:not(.f) { stroke-width: 2.2; }
+.badge { min-width: 22px; height: 22px; padding: 0 7px; border-radius: 11px; background: var(--red); color: #fff; font: 400 15px/22px var(--font); text-align: center; font-variant-numeric: tabular-nums; }
+.cell .info { color: var(--tint); font-size: 22px; border: 0; background: none; padding: 0; display: flex; cursor: pointer; }
+.cell .tick { color: var(--tint); font-size: 18px; stroke-width: 2.4; }
+.cell .avatar { width: 60px; height: 60px; border-radius: 30px; background: linear-gradient(160deg, #a5b1c2, #6b7a8f); color: #fff; display: flex; align-items: center; justify-content: center; font: 500 24px var(--font-round); flex: none; margin: 10px 0; }
+/* swipe rows */
+.mail { width: 380px; background: var(--bg); border-radius: 14px; overflow: hidden; }
+.srow { position: relative; overflow: hidden; touch-action: pan-y; }
+.srow .front { position: relative; z-index: 1; background: var(--bg); display: flex; gap: 10px; padding: 10px 16px 11px 12px; cursor: grab; }
+.srow + .srow .front { box-shadow: inset 30px .5px 0 var(--bg), inset 0 .5px 0 var(--sep); }
+.srow .dot { width: 10px; height: 10px; border-radius: 5px; background: var(--tint); margin-top: 6px; flex: none; transition: opacity .2s; }
+.srow.read .dot { opacity: 0; }
+.srow .body { flex: 1; min-width: 0; }
+.srow .top { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+.srow .from { font: 600 17px/22px var(--font); letter-spacing: -.43px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.srow .when { font: 400 15px/20px var(--font); color: var(--label2); white-space: nowrap; display: flex; align-items: center; gap: 4px; }
+.srow .when svg { font-size: 12px; color: var(--label3); stroke-width: 2.6; }
+.srow .subj { font: 400 15px/20px var(--font); letter-spacing: -.23px; }
+.srow .prev { font: 400 15px/20px var(--font); letter-spacing: -.23px; color: var(--label2); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.srow .acts { position: absolute; top: 0; bottom: 0; display: flex; overflow: hidden; }
+.srow .acts.r { right: 0; flex-direction: row; } .srow .acts.l { left: 0; flex-direction: row-reverse; }
+.srow .act { flex: 1 1 0; min-width: 0; border: 0; color: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; font: 500 15px/1 var(--font); letter-spacing: -.23px; cursor: pointer; overflow: hidden; white-space: nowrap; transition: flex-grow .25s cubic-bezier(.2,.9,.3,1); }
+.srow .act svg { font-size: 20px; }
+.srow .acts.full .act { flex-grow: 0; } .srow .acts.full .act.last { flex-grow: 1; }
+/* edit mode */
+.erow { position: absolute; left: 0; right: 0; height: 52px; display: flex; align-items: center; background: var(--gbg2); }
+.erow .minus { position: absolute; left: 16px; width: 22px; height: 22px; border-radius: 11px; background: var(--red); border: 0; padding: 0; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+.erow .minus::after { content: ''; width: 11px; height: 2px; border-radius: 1px; background: #fff; }
+.erow .lab { position: absolute; left: 20px; right: 60px; font: 400 17px/22px var(--font); letter-spacing: -.43px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.erow .grip { position: absolute; right: 8px; width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; color: var(--label3); font-size: 20px; cursor: grab; touch-action: none; }
+.erow .del { position: absolute; right: 0; top: 0; bottom: 0; width: 80px; border: 0; background: var(--red); color: #fff; font: 400 17px var(--font); cursor: pointer; }
+.erow .sepl { position: absolute; left: 52px; right: 0; top: 0; height: .5px; background: var(--sep); }
+.erow.lift { z-index: 5; box-shadow: 0 8px 24px rgba(0,0,0,.18); }
+/* disclosure */
+.disc .chev { transition: none; }
+.disc-body { overflow: hidden; }
+/* pull to refresh */
+.ptr { position: relative; width: 340px; height: 360px; border-radius: 14px; overflow: hidden; background: var(--bg); touch-action: none; }
+.ptr .spin { position: absolute; top: 18px; left: 50%; margin-left: -14px; width: 28px; height: 28px; color: var(--label2); }
+.ptr .content { position: absolute; inset: 0; background: var(--bg); }
+</style>
+<div id="hapticPill" aria-live="polite" style="position:fixed;right:18px;bottom:18px;z-index:90;display:flex;align-items:center;gap:8px;height:34px;padding:0 14px;border-radius:17px;background:var(--mat-regular);-webkit-backdrop-filter:blur(20px) saturate(180%);backdrop-filter:blur(20px) saturate(180%);box-shadow:var(--shadow-float);font:500 13px/1 var(--font);color:var(--ink);opacity:0;transform:translateY(8px) scale(.96);pointer-events:none"></div>
+<script>
+/* ==========================================================================
+   ENGINE. Apple-style springs (duration + bounce), velocity tracking,
+   rubber-banding, momentum projection, icons, TOC, toolbar.
+   ========================================================================== */
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const root = document.documentElement;
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+const lerp = (a, b, t) => a + (b - a) * t;
+
+/* Spring tokens. d = perceptual duration (s), b = bounce (0 = no overshoot). Same names as references/motion.md */
+const M = {
+  smooth:      { d: .5,  b: 0   },  // SwiftUI .smooth / .spring default: navigation, sheets, most UI
+  snappy:      { d: .5,  b: .15 },  // SwiftUI .snappy: toggles, segmented thumb, small controls
+  bouncy:      { d: .5,  b: .3  },  // SwiftUI .bouncy: playful confirmations, app-icon / like pops
+  interactive: { d: .15, b: .14 },  // SwiftUI .interactiveSpring: following a finger
+  quick:       { d: .3,  b: 0   },  // small UI that must feel instant: press highlights, chevrons
+  sheet:       { d: .5,  b: 0   },  // UIKit sheet presentation feel
+  gentle:      { d: .7,  b: 0   },  // large hero / card expansion
+};
+/* Apple's conversion (WWDC23 "Animate with springs"): mass 1 */
+function springKC({ d, b }) {
+  const k = Math.pow(2 * Math.PI / d, 2);
+  const c = b >= 0 ? 4 * Math.PI * (1 - b) / d : 4 * Math.PI / (d * (1 + b));
+  return { k, c };
+}
+const reduced = () => root.classList.contains('rm');
+
+const Loop = {
+  set: new Set(), last: 0, running: false,
+  add(s) { this.set.add(s); if (!this.running) { this.running = true; this.last = performance.now(); requestAnimationFrame(Loop.tick); } },
+  remove(s) { this.set.delete(s); },
+  tick(now) {
+    const dt = Math.min(.05, (now - Loop.last) / 1000); Loop.last = now;
+    for (const s of [...Loop.set]) if (!s.step(dt)) Loop.set.delete(s);
+    if (Loop.set.size) requestAnimationFrame(Loop.tick); else Loop.running = false;
+  }
+};
+/* One animated number. Retargeting keeps the current velocity: this is what makes Apple motion interruptible. */
+class Spring {
+  constructor(value, onUpdate, eps = .01) { this.x = value; this.v = 0; this.t = value; this.u = onUpdate || (() => {}); this.eps = eps; this.done = true; this.cb = null; this.u(value, this); }
+  to(target, token = M.smooth, o = {}) {
+    this.t = target; if (o.v !== undefined) this.v = o.v; this.cb = o.done || null;
+    /* Reduce Motion (Apple): tighten the spring and remove bounce; never overshoot. Components swap slides for fades where it matters. */
+    if (reduced() && !o.force) { token = { d: Math.min(token.d, .3), b: 0 }; this.v = 0; }
+    const { k, c } = springKC(token); this.k = k; this.c = c;
+    if (this.done) { this.done = false; Loop.add(this); }
+    return this;
+  }
+  set(x) { this.x = x; this.t = x; this.v = 0; this.stop(); this.u(x, this); }
+  stop() { if (!this.done) { this.done = true; Loop.remove(this); } }
+  step(dt) {
+    const n = Math.max(1, Math.ceil(dt * 480)), h = dt / n;
+    for (let i = 0; i < n; i++) { const a = -this.k * (this.x - this.t) - this.c * this.v; this.v += a * h; this.x += this.v * h; }
+    if (Math.abs(this.x - this.t) < this.eps && Math.abs(this.v) < this.eps * 20) { this.x = this.t; this.v = 0; this.done = true; }
+    this.u(this.x, this);
+    if (this.done) { const cb = this.cb; this.cb = null; cb && cb(); }
+    return !this.done;
+  }
+}
+/* Sample a spring into a CSS linear() easing, for CSS-only use (see references/motion.md). */
+function springCSS(token, samples = 40) {
+  const { k, c } = springKC(token); let x = 0, v = 0; const pts = []; const T = token.d * 2, h = 1 / 600;
+  let t = 0, next = 0; const stepT = T / samples;
+  while (t <= T + 1e-9) { if (t >= next - 1e-9) { pts.push(+x.toFixed(3)); next += stepT; } const a = -k * (x - 1) - c * v; v += a * h; x += v * h; t += h; }
+  return { easing: `linear(${pts.join(', ')})`, duration: Math.round(T * 1000) };
+}
+
+/* Finger tracking */
+class VT {
+  constructor() { this.s = []; }
+  add(x, y) { const t = performance.now(); this.s.push({ x, y, t }); while (this.s.length > 2 && t - this.s[0].t > 80) this.s.shift(); }
+  v() { if (this.s.length < 2) return { x: 0, y: 0 }; const a = this.s[0], b = this.s[this.s.length - 1]; const dt = Math.max(.008, (b.t - a.t) / 1000); return { x: (b.x - a.x) / dt, y: (b.y - a.y) / dt }; }
+}
+/* UIScrollView rubber band: c = 0.55 */
+const rubber = (x, dim, c = .55) => Math.sign(x) * (1 - 1 / (Math.abs(x) * c / dim + 1)) * dim;
+/* WWDC18 momentum projection: where a flick will come to rest. rate .998 = normal deceleration */
+const project = (v, rate = .998) => (v / 1000) * rate / (1 - rate);
+
+/* drag(el, {start(e)->bool?, move(dx,dy,e), end(vx,vy,dx,dy,e), axis:'x'|'y'|null, slop}) */
+function drag(el, h) {
+  el.addEventListener('pointerdown', e => {
+    if (e.button !== 0) return;
+    if (h.start && h.start(e) === false) return;
+    const x0 = e.clientX, y0 = e.clientY, vt = new VT(); vt.add(x0, y0);
+    let live = false, dead = false; const slop = h.slop ?? 4;
+    const mv = ev => {
+      const dx = ev.clientX - x0, dy = ev.clientY - y0;
+      if (!live) {
+        if (Math.hypot(dx, dy) < slop) return;
+        if (h.axis === 'x' && Math.abs(dy) > Math.abs(dx)) { dead = true; cleanup(); h.cancel && h.cancel(); return; }
+        if (h.axis === 'y' && Math.abs(dx) > Math.abs(dy)) { dead = true; cleanup(); h.cancel && h.cancel(); return; }
+        live = true; try { el.setPointerCapture(e.pointerId); } catch (_) {}
+        h.begin && h.begin(ev);
+      }
+      vt.add(ev.clientX, ev.clientY); h.move && h.move(dx, dy, ev); ev.preventDefault();
+    };
+    const up = ev => { cleanup(); if (dead) return; const v = vt.v(); if (live) h.end && h.end(v.x, v.y, ev.clientX - x0, ev.clientY - y0, ev); else h.tap && h.tap(ev); };
+    const cleanup = () => { window.removeEventListener('pointermove', mv); window.removeEventListener('pointerup', up); window.removeEventListener('pointercancel', up); };
+    window.addEventListener('pointermove', mv, { passive: false }); window.addEventListener('pointerup', up); window.addEventListener('pointercancel', up);
+  });
+}
+/* Long press: calls fn after ms unless the finger moves */
+function longPress(el, fn, ms = 450, onDown, onCancel) {
+  let t = 0, x0 = 0, y0 = 0;
+  el.addEventListener('pointerdown', e => { x0 = e.clientX; y0 = e.clientY; onDown && onDown(); t = setTimeout(() => { t = 0; fn(e); }, ms); });
+  const cancel = () => { if (t) { clearTimeout(t); t = 0; onCancel && onCancel(); } };
+  el.addEventListener('pointermove', e => { if (Math.hypot(e.clientX - x0, e.clientY - y0) > 8) cancel(); });
+  el.addEventListener('pointerup', cancel); el.addEventListener('pointerleave', cancel);
+  el.addEventListener('contextmenu', e => e.preventDefault());
+}
+/* Press feedback: the shared "scale down while held, spring back" used by Apple buttons and cards */
+function pressable(el, scale = .96, opts = {}) {
+  const s = new Spring(1, v => { el.style.transform = `scale(${v})`; if (opts.dim) el.style.opacity = String(lerp(opts.dim, 1, (v - scale) / (1 - scale))); }, .0005);
+  el.addEventListener('pointerdown', e => { if (el.disabled || el.getAttribute('aria-disabled') === 'true') return; s.to(scale, M.quick, { force: true }); });
+  const rel = () => s.to(1, M.snappy, { force: true });
+  el.addEventListener('pointerup', rel); el.addEventListener('pointerleave', rel); el.addEventListener('pointercancel', rel);
+  return s;
+}
+
+/* Haptics: the web can't tap the Taptic Engine, so the gallery names the generator the app should fire */
+let hapT = 0; const hapPill = $('#hapticPill');
+const hapS = new Spring(0, v => { hapPill.style.opacity = clamp(v, 0, 1); hapPill.style.transform = `translateY(${(1 - v) * 8}px) scale(${.96 + .04 * v})`; }, .002);
+function haptic(kind) {
+  hapPill.innerHTML = `<svg class="i" viewBox="0 0 24 24"><path d="M7 4v16M17 4v16M3 9v6M21 9v6"/></svg> Haptic · <b style="font-weight:600">${kind}</b>`;
+  hapS.to(1, M.snappy, { force: true }); clearTimeout(hapT); hapT = setTimeout(() => hapS.to(0, M.smooth, { force: true }), 1100);
+  if (navigator.vibrate && kind.startsWith('impact')) navigator.vibrate(8);
+}
+
+/* ---------- Icons (SF-Symbols-style, drawn on a 24 grid) ---------- */
+const IC = {
+  'chevron.right': '<path d="m9 5 7 7-7 7"/>', 'chevron.left': '<path d="m15 5-7 7 7 7"/>', 'chevron.down': '<path d="m5 9 7 7 7-7"/>', 'chevron.up': '<path d="m5 15 7-7 7 7"/>',
+  'chevron.up.down': '<path d="m8 9 4-4 4 4M8 15l4 4 4-4"/>', 'plus': '<path d="M12 5v14M5 12h14"/>', 'minus': '<path d="M5 12h14"/>', 'xmark': '<path d="m6 6 12 12M18 6 6 18"/>',
+  'checkmark': '<path d="m5 12.5 4.5 4.5L19 7"/>', 'magnifyingglass': '<circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/>',
+  'mic': '<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>', 'square.and.arrow.up': '<path d="M12 3v12M8 7l4-4 4 4"/><path d="M8 10H6a1 1 0 0 0-1 1v9a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-9a1 1 0 0 0-1-1h-2"/>',
+  'heart': '<path d="M12 20s-7.5-4.6-9-9.3C2 7.4 4.3 4.5 7.4 4.5c2 0 3.5 1.2 4.6 2.8 1.1-1.6 2.6-2.8 4.6-2.8 3.1 0 5.4 2.9 4.4 6.2C19.5 15.4 12 20 12 20Z"/>',
+  'heart.fill': '<path fill="currentColor" stroke="none" d="M12 20.5s-7.8-4.7-9.4-9.6C1.5 7.3 4 4 7.4 4c2 0 3.6 1.1 4.6 2.6C13 5.1 14.6 4 16.6 4 20 4 22.5 7.3 21.4 10.9 19.8 15.8 12 20.5 12 20.5Z"/>',
+  'star.fill': '<path fill="currentColor" stroke="none" d="m12 2.8 2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8Z"/>',
+  'trash': '<path d="M4 7h16M9 7V4.5h6V7M6.5 7l1 13h9l1-13M10 11v5M14 11v5"/>', 'trash.fill': '<path fill="currentColor" stroke="none" d="M9 3h6l.6 2H20a1 1 0 1 1 0 2h-.9l-1 12.6A2.5 2.5 0 0 1 15.6 22H8.4a2.5 2.5 0 0 1-2.5-2.4L4.9 7H4a1 1 0 1 1 0-2h4.4Z"/>',
+  'flag.fill': '<path fill="currentColor" stroke="none" d="M5 3a1 1 0 0 1 1 1v.4c1.4-.8 3-.9 5-.2 2.1.8 3.7.7 6.1-.4A1 1 0 0 1 18.5 4.7v9a1 1 0 0 1-.6.9c-2.8 1.3-4.9 1.4-7.3.5-1.8-.7-3.2-.6-4.6.3V21a1 1 0 1 1-2 0V4a1 1 0 0 1 1-1Z"/>',
+  'archivebox.fill': '<path fill="currentColor" stroke="none" d="M3 4.5A1.5 1.5 0 0 1 4.5 3h15A1.5 1.5 0 0 1 21 4.5V7a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1Zm1.5 5h15V19a2 2 0 0 1-2 2h-11a2 2 0 0 1-2-2Zm5 3a1 1 0 0 0 0 2h5a1 1 0 0 0 0-2Z"/>',
+  'envelope.fill': '<path fill="currentColor" stroke="none" d="M2 6.5A2.5 2.5 0 0 1 4.5 4h15A2.5 2.5 0 0 1 22 6.5v.3l-10 6-10-6Zm0 2.6v8.4A2.5 2.5 0 0 0 4.5 20h15a2.5 2.5 0 0 0 2.5-2.5V9.1l-9.5 5.7a1 1 0 0 1-1 0Z"/>',
+  'pin.fill': '<path fill="currentColor" stroke="none" d="M15.5 2.6a1 1 0 0 1 1.4 0l4.5 4.5a1 1 0 0 1 0 1.4l-1.2 1.2a1 1 0 0 1-1 .2l-3.4 3.4.2 3.6a1 1 0 0 1-.3.8l-1 1a1 1 0 0 1-1.4 0L9.9 15.3 4.7 20.5a1 1 0 0 1-1.4-1.4l5.2-5.2-3.4-3.4a1 1 0 0 1 0-1.4l1-1a1 1 0 0 1 .8-.3l3.6.2 3.4-3.4a1 1 0 0 1 .2-1Z"/>',
+  'gear': '<circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M5.5 18.5l1.7-1.7M16.8 7.2l1.7-1.7"/>',
+  'person.fill': '<circle cx="12" cy="8" r="4" fill="currentColor" stroke="none"/><path fill="currentColor" stroke="none" d="M4 20.2C4 16.6 7.6 14 12 14s8 2.6 8 6.2c0 .5-.4.8-.8.8H4.8c-.4 0-.8-.3-.8-.8Z"/>',
+  'person.crop.circle': '<circle cx="12" cy="12" r="9.2"/><circle cx="12" cy="10" r="3.2"/><path d="M6.2 18.6c1.3-2 3.4-3.1 5.8-3.1s4.5 1.1 5.8 3.1"/>',
+  'house.fill': '<path fill="currentColor" stroke="none" d="M11.3 3.3a1 1 0 0 1 1.4 0l8 7.3a1 1 0 0 1-.7 1.7H19V20a1 1 0 0 1-1 1h-4v-5.5h-4V21H6a1 1 0 0 1-1-1v-7.7H4a1 1 0 0 1-.7-1.7Z"/>',
+  'square.grid.2x2.fill': '<path fill="currentColor" stroke="none" d="M4 3h6a1 1 0 0 1 1 1v6a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1Zm10 0h6a1 1 0 0 1 1 1v6a1 1 0 0 1-1 1h-6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1ZM4 13h6a1 1 0 0 1 1 1v6a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-6a1 1 0 0 1 1-1Zm10 0h6a1 1 0 0 1 1 1v6a1 1 0 0 1-1 1h-6a1 1 0 0 1-1-1v-6a1 1 0 0 1 1-1Z"/>',
+  'play.fill': '<path fill="currentColor" stroke="none" d="M7 4.6v14.8a1 1 0 0 0 1.5.9l12-7.4a1 1 0 0 0 0-1.7l-12-7.4A1 1 0 0 0 7 4.6Z"/>',
+  'pause.fill': '<rect x="6" y="4" width="4.2" height="16" rx="1.2" fill="currentColor" stroke="none"/><rect x="13.8" y="4" width="4.2" height="16" rx="1.2" fill="currentColor" stroke="none"/>',
+  'forward.fill': '<path fill="currentColor" stroke="none" d="M2 6.3v11.4a.8.8 0 0 0 1.2.7L12 12.7v5a.8.8 0 0 0 1.2.7l9.4-6a.8.8 0 0 0 0-1.4l-9.4-6a.8.8 0 0 0-1.2.7v5L3.2 5.6A.8.8 0 0 0 2 6.3Z"/>',
+  'backward.fill': '<path fill="currentColor" stroke="none" d="M22 6.3v11.4a.8.8 0 0 1-1.2.7L12 12.7v5a.8.8 0 0 1-1.2.7l-9.4-6a.8.8 0 0 1 0-1.4l9.4-6a.8.8 0 0 1 1.2.7v5l8.8-5.1a.8.8 0 0 1 1.2.7Z"/>',
+  'bell.fill': '<path fill="currentColor" stroke="none" d="M12 2.5a6.5 6.5 0 0 0-6.5 6.5v3.6L3.8 15.5A1 1 0 0 0 4.7 17h14.6a1 1 0 0 0 .9-1.5l-1.7-2.9V9A6.5 6.5 0 0 0 12 2.5ZM9.2 18.5a2.9 2.9 0 0 0 5.6 0Z"/>',
+  'wifi': '<path d="M2.5 9a14 14 0 0 1 19 0M5.8 12.5a9 9 0 0 1 12.4 0M9.2 16a4 4 0 0 1 5.6 0"/><circle cx="12" cy="19.2" r="1.1" fill="currentColor"/>',
+  'airplane': '<path fill="currentColor" stroke="none" d="M21 15.5v-1.7a1 1 0 0 0-.5-.9L13.5 9V4a1.5 1.5 0 0 0-3 0v5l-7 3.9a1 1 0 0 0-.5.9v1.7l7.5-2.3V18l-2 1.4V21l3.5-1 3.5 1v-1.6l-2-1.4v-4.8Z"/>',
+  'bolt.fill': '<path fill="currentColor" stroke="none" d="M13.5 2 4.5 13.5h6L9.5 22l9-11.5h-6Z"/>', 'moon.fill': '<path fill="currentColor" stroke="none" d="M20.5 14.8A8.5 8.5 0 0 1 9.2 3.5a8.5 8.5 0 1 0 11.3 11.3Z"/>',
+  'sun.max': '<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/>',
+  'speaker.wave.2.fill': '<path fill="currentColor" stroke="none" d="M11 4.5v15a.8.8 0 0 1-1.3.6L5.5 16.5H3.5A1.5 1.5 0 0 1 2 15V9a1.5 1.5 0 0 1 1.5-1.5h2l4.2-3.6a.8.8 0 0 1 1.3.6Z"/><path d="M15 9a4.2 4.2 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/>',
+  'speaker.fill': '<path fill="currentColor" stroke="none" d="M13 4.5v15a.8.8 0 0 1-1.3.6L7.5 16.5h-2A1.5 1.5 0 0 1 4 15V9a1.5 1.5 0 0 1 1.5-1.5h2l4.2-3.6a.8.8 0 0 1 1.3.6Z"/>',
+  'ellipsis': '<circle cx="5.5" cy="12" r="1.6" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.6" fill="currentColor" stroke="none"/><circle cx="18.5" cy="12" r="1.6" fill="currentColor" stroke="none"/>',
+  'ellipsis.circle': '<circle cx="12" cy="12" r="9.2"/><circle cx="8" cy="12" r="1.2" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.2" fill="currentColor" stroke="none"/><circle cx="16" cy="12" r="1.2" fill="currentColor" stroke="none"/>',
+  'doc.on.doc': '<rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h2"/>',
+  'pencil': '<path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16Z"/><path d="m13.5 6.5 4 4"/>', 'square.and.pencil': '<path d="M11 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5"/><path d="M9.5 14.5h3l8-8a2.1 2.1 0 0 0-3-3l-8 8Z"/>',
+  'photo': '<rect x="3" y="4.5" width="18" height="15" rx="2.5"/><circle cx="8.5" cy="9.5" r="1.8"/><path d="m3.5 17 5-5 4 4 2.5-2.5 5.5 5"/>',
+  'camera.fill': '<path fill="currentColor" stroke="none" d="M8.6 4.5a1 1 0 0 1 .9-.5h5a1 1 0 0 1 .9.5L16.5 6H19a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3V9a3 3 0 0 1 3-3h2.5ZM12 9a4 4 0 1 0 0 8 4 4 0 0 0 0-8Z"/>',
+  'info.circle': '<circle cx="12" cy="12" r="9.2"/><path d="M12 11v6"/><circle cx="12" cy="7.6" r="1.1" fill="currentColor" stroke="none"/>',
+  'exclamationmark.triangle.fill': '<path fill="currentColor" stroke="none" d="M10.3 3.6a2 2 0 0 1 3.4 0l8.4 14.6A2 2 0 0 1 20.4 21H3.6a2 2 0 0 1-1.7-2.8ZM11 9v5a1 1 0 0 0 2 0V9a1 1 0 0 0-2 0Zm1 7.3a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4Z"/>',
+  'checkmark.circle.fill': '<path fill="currentColor" stroke="none" d="M12 2.5a9.5 9.5 0 1 1 0 19 9.5 9.5 0 0 1 0-19Zm4.3 6.3a1 1 0 0 0-1.4.1l-4 4.8-1.8-1.8a1 1 0 1 0-1.4 1.4l2.6 2.6a1 1 0 0 0 1.5-.1l4.6-5.6a1 1 0 0 0-.1-1.4Z"/>',
+  'circle': '<circle cx="12" cy="12" r="9.2"/>', 'line.3.horizontal': '<path d="M4 7h16M4 12h16M4 17h16"/>', 'line.3.horizontal.decrease': '<path d="M4 7h16M7 12h10M10 17h4"/>',
+  'calendar': '<rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/>', 'clock': '<circle cx="12" cy="12" r="9.2"/><path d="M12 7v5l3.5 2"/>',
+  'location.fill': '<path fill="currentColor" stroke="none" d="M20.6 3.4a.9.9 0 0 1 .2 1L13.2 21a.9.9 0 0 1-1.7-.2l-1.3-7-7-1.3a.9.9 0 0 1-.2-1.7l16.6-7.6a.9.9 0 0 1 1 .2Z"/>',
+  'cloud.sun.fill': '<path fill="currentColor" stroke="none" d="M8 3.2a1 1 0 0 1 1 1v.8a1 1 0 0 1-2 0v-.8a1 1 0 0 1 1-1ZM3.3 5.3a1 1 0 0 1 1.4 0l.6.6a1 1 0 0 1-1.4 1.4l-.6-.6a1 1 0 0 1 0-1.4ZM8 7a4 4 0 0 1 3.6 2.3A6 6 0 0 1 18.4 13 4 4 0 0 1 17.5 21H8.5a4.5 4.5 0 0 1-3-7.9A4 4 0 0 1 8 7Z"/>',
+  'globe': '<circle cx="12" cy="12" r="9.2"/><path d="M2.8 12h18.4M12 2.8c2.6 2.6 3.8 5.7 3.8 9.2s-1.2 6.6-3.8 9.2c-2.6-2.6-3.8-5.7-3.8-9.2S9.4 5.4 12 2.8Z"/>',
+  'lock.fill': '<path fill="currentColor" stroke="none" d="M7 10V7.5a5 5 0 0 1 10 0V10h.5A2.5 2.5 0 0 1 20 12.5v7a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 19.5v-7A2.5 2.5 0 0 1 6.5 10Zm2 0h6V7.5a3 3 0 0 0-6 0Z"/>',
+  'faceid': '<path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2M9 9v1.5M15 9v1.5M12 9v4h-1M9 15.5a4.5 4.5 0 0 0 6 0"/>',
+  'creditcard.fill': '<path fill="currentColor" stroke="none" d="M2 7a3 3 0 0 1 3-3h14a3 3 0 0 1 3 3v1H2Zm0 4h20v6a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3Zm4 4.5a.5.5 0 0 0 0 1h4a.5.5 0 0 0 0-1Z"/>',
+  'music.note': '<path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/>',
+  'app.badge': '<rect x="3" y="5" width="14" height="16" rx="4"/><circle cx="18.5" cy="5.5" r="3" fill="currentColor" stroke="none"/>',
+  'arrow.clockwise': '<path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3M19.5 4v4h-4"/>', 'arrow.up': '<path d="M12 20V4M6 10l6-6 6 6"/>',
+  'figure.walk': '<circle cx="13" cy="4.5" r="2" fill="currentColor" stroke="none"/><path d="m10 21 2.5-6 2.5 2.5V21M8 12l2-4.5 3 .5 2.5 3.5 2.5 1M10 8l-1.5 6"/>',
+  'sparkles': '<path fill="currentColor" stroke="none" d="M10 2.5 11.6 8 17 9.5l-5.4 1.6L10 16.5l-1.6-5.4L3 9.5 8.4 8Zm8 10 .9 2.6 2.6.9-2.6.9-.9 2.6-.9-2.6-2.6-.9 2.6-.9Z"/>',
+  'tray': '<path d="M3 13.5 5.5 5h13l2.5 8.5V18a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/><path d="M3 13.5h5l1 2.5h6l1-2.5h5"/>',
+  'books.vertical.fill': '<path fill="currentColor" stroke="none" d="M3 4a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1Zm6 0a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1h-3a1 1 0 0 1-1-1Zm6.3.7a1 1 0 0 1 1.2-.7l2.9.8a1 1 0 0 1 .7 1.2l-3.7 14.4a1 1 0 0 1-1.2.7l-2.9-.8a1 1 0 0 1-.7-1.2Z"/>',
+  'rectangle.stack.fill': '<path fill="currentColor" stroke="none" d="M6 3h12a1 1 0 0 1 0 2H6a1 1 0 0 1 0-2Zm-1.5 3.5h15a1 1 0 0 1 0 2h-15a1 1 0 0 1 0-2ZM5 10h14a3 3 0 0 1 3 3v5a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3v-5a3 3 0 0 1 3-3Z"/>',
+  'battery': '<rect x="2" y="7" width="18" height="10" rx="3"/><rect x="4" y="9" width="14" height="6" rx="1.5" fill="currentColor" stroke="none"/><path d="M22 10.5v3"/>',
+  'cellular': '<rect x="3" y="14" width="3" height="6" rx="1" fill="currentColor" stroke="none"/><rect x="8" y="11" width="3" height="9" rx="1" fill="currentColor" stroke="none"/><rect x="13" y="7.5" width="3" height="12.5" rx="1" fill="currentColor" stroke="none"/><rect x="18" y="4" width="3" height="16" rx="1" fill="currentColor" stroke="none"/>',
+};
+function icon(name, extra = '') { const p = IC[name] || IC['circle']; return `<svg class="i ${extra}" viewBox="0 0 24 24" aria-hidden="true">${p}</svg>`; }
+function hydrateIcons(scope = document) { $$('i[data-i]', scope).forEach(el => { el.outerHTML = icon(el.dataset.i, el.className); }); }
+</script>
+<script>
+/* ---------- 3. Controls ---------- */
+const isGlass = () => root.dataset.design !== 'classic';
+const cssPx = (el, v) => parseFloat(getComputedStyle(el).getPropertyValue(v));
+
+function makeSwitch(host, o = {}) {
+  const el = document.createElement('button'); el.type = 'button'; el.className = 'sw' + (o.small ? ' small' : '');
+  el.setAttribute('role', 'switch'); el.setAttribute('aria-checked', !!o.on); el.setAttribute('aria-label', o.label || 'Toggle'); if (o.disabled) el.disabled = true;
+  el.innerHTML = '<span class="knob"></span>'; host.appendChild(el);
+  const knob = el.firstChild, tint = o.tint || 'var(--green-ios)'; let on = !!o.on, g, base = 0;
+  const geo = () => (g = { w: cssPx(el, '--w'), kw: cssPx(el, '--kw'), i: cssPx(el, '--i') });
+  const render = () => {
+    if (!g) return; const p = clamp(P.x, -.15, 1.15), h = H.x, glass = isGlass();
+    const kw = g.kw + (glass ? 0 : 7 * h), x = p * (g.w - 2 * g.i - kw);
+    knob.style.width = kw + 'px';
+    knob.style.transform = `translateX(${x}px) scale(${glass ? 1 + .5 * h : 1}, ${glass ? 1 + .55 * h : 1})`;
+    knob.style.setProperty('--h', h.toFixed(3)); knob.classList.toggle('lens', glass && h > .04);
+    el.style.background = `color-mix(in srgb, ${tint} ${(clamp(p, 0, 1) * 100).toFixed(1)}%, var(--fill2))`;
+  };
+  const P = new Spring(on ? 1 : 0, null, .001), H = new Spring(0, null, .001); P.u = H.u = render; geo(); render();
+  const set = v => { if (v !== on) { on = v; el.setAttribute('aria-checked', on); haptic('impact · light'); o.onChange && o.onChange(on); } P.to(on ? 1 : 0, M.snappy, { force: o.small }); };
+  const range = () => g.w - 2 * g.i - g.kw;
+  drag(el, {
+    axis: 'x', slop: 3,
+    start() { if (el.disabled) return false; H.to(1, M.snappy, { force: true }); },
+    begin() { base = P.x; P.stop(); },
+    move(dx) { P.set(clamp(base + dx / range(), 0, 1)); },
+    end(vx) { H.to(0, M.snappy, { force: true }); set(P.x + project(vx) / range() / 4 > .5); },
+    tap() { H.to(0, M.snappy, { force: true }); set(!on); },
+    cancel() { H.to(0, M.snappy, { force: true }); }
+  });
+  el.addEventListener('keydown', e => { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); set(!on); } });
+  document.addEventListener('designchange', () => { geo(); render(); });
+  el.toggle = () => set(!on);
+  return el;
+}
+
+function makeSegmented(host, items, idx = 0, onChange, o = {}) {
+  const el = document.createElement('div'); el.className = 'seg' + (o.small ? ' small' : '') + (o.icons ? ' ico' : ''); el.setAttribute('role', 'radiogroup');
+  el.innerHTML = '<span class="seg-thumb"></span>' + items.map((t, i) => `<button type="button" class="seg-item${i === idx ? ' on' : ''}" role="radio" aria-checked="${i === idx}" ${o.icons ? `aria-label="${o.labels[i]}"` : ''}>${o.icons ? icon(t) : t}</button>`).join('');
+  host.appendChild(el);
+  const thumb = el.firstChild, btns = $$('.seg-item', el); let sel = idx, cur = idx, mode = null, pressI = -1;
+  const w = () => btns[0].offsetWidth;
+  const render = () => { thumb.style.width = w() + 'px'; thumb.style.transform = `translateX(${2 + X.x}px) scale(${T.x})`; thumb.classList.toggle('lens', isGlass() && T.x > 1.01); };
+  const X = new Spring(0, null, .05), T = new Spring(1, null, .0005); X.u = T.u = render;
+  requestAnimationFrame(() => X.set(sel * w()));
+  new ResizeObserver(() => X.set(cur * w())).observe(el);
+  const mark = i => btns.forEach((b, j) => { b.classList.toggle('on', j === i); b.setAttribute('aria-checked', j === i); });
+  const select = (i, fire = true) => { cur = i; X.to(i * w(), M.snappy, { force: o.small }); mark(i); if (i !== sel) { sel = i; haptic('selection'); fire && onChange && onChange(i); } };
+  const at = e => clamp(Math.floor((e.clientX - el.getBoundingClientRect().left - 2) / w()), 0, items.length - 1);
+  el.addEventListener('pointerdown', e => {
+    const i = at(e); try { el.setPointerCapture(e.pointerId); } catch (_) {}
+    if (i === sel) { mode = 'thumb'; T.to(isGlass() ? 1.1 : .95, M.snappy, { force: true }); }
+    else { mode = 'press'; pressI = i; btns[i].classList.add('pressing'); }
+  });
+  el.addEventListener('pointermove', e => {
+    if (mode === 'thumb') { const i = at(e); if (i !== cur) { cur = i; X.to(i * w(), M.snappy, { force: o.small }); mark(i); } }
+    else if (mode === 'press') btns[pressI].classList.toggle('pressing', at(e) === pressI);
+  });
+  const up = e => {
+    if (mode === 'thumb') { T.to(1, M.snappy, { force: true }); select(cur); }
+    else if (mode === 'press') { btns[pressI].classList.remove('pressing'); if (at(e) === pressI) select(pressI); }
+    mode = null;
+  };
+  el.addEventListener('pointerup', up); el.addEventListener('pointercancel', up);
+  el.addEventListener('keydown', e => { if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); const i = clamp(sel + (e.key === 'ArrowRight' ? 1 : -1), 0, items.length - 1); select(i); btns[i].focus(); } });
+  btns.forEach((b, i) => b.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); select(i); } }));
+  document.addEventListener('designchange', () => requestAnimationFrame(() => X.set(cur * w())));
+  return el;
+}
+
+function makeSlider(host, o = {}) {
+  const el = document.createElement('div'); el.className = 'sl'; el.tabIndex = 0; el.setAttribute('role', 'slider'); el.setAttribute('aria-valuemin', 0); el.setAttribute('aria-valuemax', 100);
+  if (o.width) el.style.width = o.width + 'px';
+  el.innerHTML = `<div class="tr"><div class="fl"></div></div>${o.steps ? `<div class="ticks">${'<i></i>'.repeat(o.steps)}</div>` : ''}<div class="th"></div>`;
+  host.appendChild(el);
+  const th = $('.th', el), fl = $('.fl', el); let v = o.value ?? .5, base = 0;
+  const tw = () => th.offsetWidth, span = () => el.clientWidth - tw();
+  const render = () => { const x = clamp(V.x, 0, 1) * span(); th.style.transform = `translateX(${x}px) scale(${1 + .5 * H.x}, ${1 + .6 * H.x})`; th.classList.toggle('lens', isGlass() && H.x > .04); fl.style.width = (x + tw() / 2) + 'px'; };
+  const V = new Spring(v, null, .0005), H = new Spring(0, null, .001); V.u = H.u = render; render();
+  const snap = x => o.steps ? Math.round(x * (o.steps - 1)) / (o.steps - 1) : x;
+  const commit = (x, animate) => { const nv = snap(clamp(x, 0, 1)); if (o.steps && nv !== v) haptic('selection'); v = nv; el.setAttribute('aria-valuenow', Math.round(v * 100)); o.onChange && o.onChange(v); animate ? V.to(v, M.snappy) : V.set(v); };
+  drag(th, {
+    slop: 0,
+    start() { if (isGlass()) H.to(1, M.snappy, { force: true }); },
+    begin() { base = V.x; },
+    move(dx) { const raw = clamp(base + dx / span(), 0, 1); if (o.steps) { const s = snap(raw); if (s !== v) commit(s, true); } else commit(raw, false); },
+    end() { H.to(0, M.snappy, { force: true }); },
+    tap() { H.to(0, M.snappy, { force: true }); }
+  });
+  el.addEventListener('keydown', e => { const d = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1 }[e.key]; if (d) { e.preventDefault(); commit(v + d * (o.steps ? 1 / (o.steps - 1) : .05), true); } });
+  new ResizeObserver(render).observe(el); document.addEventListener('designchange', () => requestAnimationFrame(render));
+  return el;
+}
+
+function makeStepper(host, o) {
+  const el = document.createElement('div'); el.className = 'stp';
+  el.innerHTML = `<button type="button" aria-label="Decrement">${icon('minus')}</button><button type="button" aria-label="Increment">${icon('plus')}</button>`; host.appendChild(el);
+  const [dec, inc] = $$('button', el); let v = o.value, t = 0, n = 0;
+  const upd = () => { dec.disabled = v <= o.min; inc.disabled = v >= o.max; o.onChange(v); };
+  const step = d => { const nv = clamp(v + d, o.min, o.max); if (nv !== v) { v = nv; upd(); } };
+  [[dec, -1], [inc, 1]].forEach(([b, d]) => {
+    b.addEventListener('pointerdown', () => { if (b.disabled) return; b.classList.add('hl'); step(d); n = 0; const rep = () => { step(d); n++; t = setTimeout(rep, Math.max(40, 140 - n * 8)); }; t = setTimeout(rep, 500); });
+    const stop = () => { clearTimeout(t); b.classList.remove('hl'); }; b.addEventListener('pointerup', stop); b.addEventListener('pointerleave', stop);
+    b.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); step(d); } });
+  });
+  upd(); return el;
+}
+
+/* Wheel: a cylinder of rows. pos is a fractional row index. */
+function makeWheelCol(host, values, idx, o = {}) {
+  const col = document.createElement('div'); col.className = 'wcol ' + (o.align || ''); col.tabIndex = 0; col.setAttribute('role', 'listbox'); if (o.flex) col.style.flex = o.flex;
+  col.innerHTML = '<div class="cyl">' + values.map(v => `<div class="wr">${v}</div>`).join('') + '</div>';
+  host.appendChild(col);
+  const rows = $$(".wr", col), RH = 34, R = 112, step = RH / R; let last = idx, base = 0;
+  const render = p => rows.forEach((r, i) => {
+    const a = (i - p) * step;
+    if (Math.abs(a) > Math.PI / 2) { r.style.visibility = 'hidden'; return; }
+    r.style.visibility = 'visible';
+    r.style.transform = `translateZ(${-R}px) rotateX(${-a}rad) translateZ(${R}px)`;
+    r.style.opacity = (1 - Math.abs(a) / (Math.PI / 2) * .75).toFixed(3);
+    r.style.fontWeight = Math.abs(i - p) < .5 ? 500 : 400;
+  });
+  const P = new Spring(idx, p => { render(p); const r = Math.round(clamp(p, 0, values.length - 1)); if (r !== last) { last = r; haptic('selection'); } }, .002);
+  const settle = (v = 0) => { const target = clamp(Math.round(P.x + project(v) ), 0, values.length - 1); P.to(target, M.smooth, { v, done: () => o.onChange && o.onChange(target, values[target]) }); };
+  drag(col, {
+    axis: 'y', slop: 2,
+    begin() { base = P.x; P.stop(); col.style.cursor = 'grabbing'; },
+    move(dx, dy) { let p = base - dy / RH; const max = values.length - 1; if (p < 0) p = -rubber(-p, 3); if (p > max) p = max + rubber(p - max, 3); P.set(p); },
+    end(vx, vy) { col.style.cursor = ''; settle(-vy / RH); },
+    tap(e) { const y = e.clientY - col.getBoundingClientRect().top - col.clientHeight / 2; const d = Math.round(Math.asin(clamp(y / R, -1, 1)) / step); P.to(clamp(Math.round(P.x) + d, 0, values.length - 1), M.smooth, { done: () => o.onChange && o.onChange(Math.round(P.x), values[Math.round(P.x)]) }); }
+  });
+  let wt = 0; col.addEventListener('wheel', e => { e.preventDefault(); P.set(clamp(P.x + e.deltaY / 120, -.3, values.length - .7)); clearTimeout(wt); wt = setTimeout(() => settle(0), 90); }, { passive: false });
+  col.addEventListener('keydown', e => { const d = { ArrowDown: 1, ArrowUp: -1 }[e.key]; if (d) { e.preventDefault(); P.to(clamp(Math.round(P.x) + d, 0, values.length - 1), M.smooth, { done: () => o.onChange && o.onChange(Math.round(P.x), values[Math.round(P.x)]) }); } });
+  return col;
+}
+
+/* Calendar (inline and popover) */
+function makeCalendar(el, o = {}) {
+  let view = new Date(2026, 10, 1), sel = new Date(2026, 10, 24); const today = new Date(2026, 10, 24);
+  el.innerHTML = `<div class="cal-h"><span class="m"></span><span class="nav"><button aria-label="Previous month">${icon('chevron.left')}</button><button aria-label="Next month">${icon('chevron.right')}</button></span></div>
+    <div class="cal-wd">${['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].map(d => `<span>${d}</span>`).join('')}</div><div class="cal-grid-wrap"><div class="cal-grid"></div></div>`;
+  const grid = $('.cal-grid', el), wrap = $('.cal-grid-wrap', el);
+  const draw = () => {
+    $('.m', el).innerHTML = view.toLocaleString('en', { month: 'long', year: 'numeric' }) + ' ' + icon('chevron.right');
+    const first = new Date(view.getFullYear(), view.getMonth(), 1).getDay(), days = new Date(view.getFullYear(), view.getMonth() + 1, 0).getDate();
+    let h = ''; for (let i = 0; i < first; i++) h += '<button class="mute" tabindex="-1"></button>';
+    for (let d = 1; d <= days; d++) { const dt = new Date(view.getFullYear(), view.getMonth(), d); const cls = (+dt === +today ? ' today' : '') + (+dt === +sel ? ' sel' : '');
+      h += `<button class="${cls}" data-d="${d}" aria-label="${dt.toDateString()}"><span>${d}</span></button>`; }
+    grid.innerHTML = h;
+  };
+  const S = new Spring(0, x => { grid.style.transform = `translateX(${x}px)`; grid.style.opacity = String(1 - Math.min(1, Math.abs(x) / 160)); }, .2);
+  const go = d => { view = new Date(view.getFullYear(), view.getMonth() + d, 1); draw(); S.set(d * 60); S.to(0, M.smooth); };
+  const [pv, nx] = $$('.cal-h .nav button', el); pv.onclick = () => go(-1); nx.onclick = () => go(1);
+  grid.addEventListener('click', e => { const b = e.target.closest('button[data-d]'); if (!b) return; sel = new Date(view.getFullYear(), view.getMonth(), +b.dataset.d); draw();
+    const s = $('.sel span', grid); const P = new Spring(.6, v => s.style.transform = `scale(${v})`, .001); P.to(1, M.bouncy); haptic('selection'); o.onPick && o.onPick(sel); });
+  draw(); return el;
+}
+
+/* Menus: one engine for pop-up, pull-down and context menus */
+let openMenuEl = null;
+function closeMenu(fast) {
+  const m = openMenuEl; if (!m) return; openMenuEl = null;
+  const S = new Spring(1, v => { m.style.opacity = v; m.style.transform = `scale(${.9 + .1 * v})`; }, .01);
+  S.to(0, M.quick, { force: true, done: () => m.remove() });
+  m._onClose && m._onClose();
+}
+function openMenu(anchor, items, o = {}) {
+  closeMenu();
+  const box = o.container || anchor.closest('.stage, .phone, .screen') || document.body;
+  if (getComputedStyle(box).position === 'static') box.style.position = 'relative';
+  const m = document.createElement('div'); m.className = 'menu'; m.setAttribute('role', 'menu');
+  m.innerHTML = items.map(it => it === '-' ? '<div class="gap"></div>' : it.header ? `<div class="mh">${it.header}</div>` :
+    `<button class="mi${it.danger ? ' danger' : ''}" role="menuitem">${o.checks ? `<span class="ck">${it.checked ? icon('checkmark') : ''}</span>` : ''}<span class="tx">${it.t}</span>${it.i ? `<span class="ic">${icon(it.i)}</span>` : ''}</button>`).join('');
+  box.appendChild(m);
+  const a = anchor.getBoundingClientRect(), b = box.getBoundingClientRect();
+  let left = o.alignRight ? a.right - b.left - m.offsetWidth : a.left - b.left;
+  left = clamp(left, 8, box.clientWidth - m.offsetWidth - 8);
+  let top = a.bottom - b.top + (o.gap ?? 6); if (o.above || top + m.offsetHeight > box.clientHeight - 8) top = Math.max(8, a.top - b.top - m.offsetHeight - (o.gap ?? 6));
+  m.style.left = left + 'px'; m.style.top = top + 'px';
+  const ox = clamp(a.left + a.width / 2 - b.left - left, 0, m.offsetWidth), oy = top > a.top - b.top ? 0 : m.offsetHeight;
+  m.style.transformOrigin = `${ox}px ${oy}px`;
+  const S = new Spring(0, v => { m.style.opacity = clamp(v * 1.6, 0, 1); m.style.transform = `scale(${.25 + .75 * v})`; }, .001);
+  S.to(1, { d: .42, b: .12 });
+  $$('.mi', m).forEach((btn, i) => {
+    const it = items.filter(x => x !== '-' && !x.header)[i];
+    btn.addEventListener('pointerdown', () => btn.classList.add('hl')); btn.addEventListener('pointerleave', () => btn.classList.remove('hl'));
+    btn.addEventListener('click', () => { it.do && it.do(); closeMenu(); });
+  });
+  m._onClose = o.onClose; openMenuEl = m;
+  setTimeout(() => { const off = e => { if (!m.contains(e.target)) { closeMenu(); document.removeEventListener('pointerdown', off, true); } }; document.addEventListener('pointerdown', off, true); }, 0);
+  return m;
+}
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeMenu(); });
+
+
+function wireCells(scope = document) {
+  $$('.cell.tap', scope).forEach(c => {
+    if (c.dataset.wired) return; c.dataset.wired = 1;
+    c.addEventListener('pointerdown', e => { if (!e.target.closest('.sw, button')) c.classList.add('hl'); });
+    const off = () => c.classList.remove('hl'); c.addEventListener('pointerup', () => setTimeout(off, 60)); c.addEventListener('pointerleave', off); c.addEventListener('pointercancel', off);
+  });
+}
+
+</script>
+<!--ENGINE:END-->
+<script>
+/* ==========================================================================
+   WEB GALLERY. apple.com timings: house easing (.4,0,.6,1), .24/.32s, 80ms lead.
+   ========================================================================== */
+const easeInOutQuad = t => t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+const easeOutQuad = t => 1 - (1 - t) * (1 - t);
+/* timed tween for triggered effects (Apple's AnimSystem uses timed eases, not springs) */
+function tween(ms, ease, fn, done) { if (reduced()) { fn(1); done && done(); return; } const t0 = performance.now(); const step = now => { const t = clamp((now - t0) / ms, 0, 1); fn(ease(t)); if (t < 1) requestAnimationFrame(step); else done && done(); }; requestAnimationFrame(step); }
+
+/* ---------- 1. Foundations ---------- */
+(function () {
+  const sw = [['glyph', '#1d1d1f', 'Body text, headlines'], ['glyph-2', '#6e6e73', 'Secondary text'], ['glyph-3', '#86868b', 'Tertiary, icons'], ['link', '#0066cc', 'Links in text'], ['blue', '#0071e3', 'Buttons'], ['blue-hover', '#0076df', 'Button hover'],
+    ['bg', '#ffffff', 'Page'], ['fill-2', '#fafafc', 'Nav solid, fills'], ['fill-3', '#f5f5f7', 'Alt sections, tiles'], ['line', '#d2d2d7', 'Dividers'], ['line-2', '#e8e8ed', 'Selects, light rules'], ['green', '#008009', 'In stock'], ['orange', '#b64400', '“New” label'], ['red', '#e30000', 'Errors']];
+  const paint = () => { const cs = getComputedStyle(root); $('#wSw').innerHTML = sw.map(([k, , u]) => `<div><i style="background:var(--${k});box-shadow:inset 0 -1px 0 var(--line-2)"></i><p><b>--${k}</b>${cs.getPropertyValue('--' + k).trim()} · ${u}</p></div>`).join(''); };
+  paint(); new MutationObserver(paint).observe(root, { attributes: true, attributeFilter: ['data-theme'] });
+  $('#g12').innerHTML = '<i></i>'.repeat(12);
+  const eases = [['House curve', '.4,0,.6,1', 320, 'nav, flyouts, curtains'], ['Card hover', '0,0,.5,1', 300, 'store + support cards'], ['Local nav bg', '.28,.11,.32,1', 240, 'sticky bar background'], ['Ease-in-out', '.42,0,.58,1', 800, 'ribbon drop'],
+    ['Caption fade', '.33,1,.68,1', 300, 'fade gallery'], ['Store reveal', '.23,1,.32,1', 1000, 'mobile reveal'], ['Overshoot pop', '.3,2,.5,1', 400, 'colour-chip pop'], ['Bag badge', '.25,.1,.3,1', 300, 'badge']];
+  $('#easeGrid').innerHTML = eases.map(([n, c, ms, u]) => { const [x1, y1, x2, y2] = c.split(',').map(Number); const Y = v => 70 - v * 56; return `<div class="ecard" data-c="${c}" data-ms="${ms}"><h4>${n}</h4><div class="m">cubic-bezier(${c}) · ${ms}ms</div><svg viewBox="0 0 220 80" preserveAspectRatio="none"><line x1="10" y1="${Y(0)}" x2="210" y2="${Y(1)}" stroke="var(--line)" stroke-dasharray="3 3"/><path d="M10 ${Y(0)} C ${10 + x1 * 200} ${Y(y1)} ${10 + x2 * 200} ${Y(y2)} 210 ${Y(1)}" fill="none" stroke="var(--blue)" stroke-width="2"/></svg><div class="trk"><span class="bl"></span></div><div class="m">${u}</div></div>`; }).join('');
+  $$('.ecard').forEach(c => { let on = false; c.addEventListener('click', () => { on = !on; const b = $('.bl', c), w = $('.trk', c).clientWidth - 30; b.style.transition = reduced() ? 'none' : `transform ${c.dataset.ms}ms cubic-bezier(${c.dataset.c})`; b.style.transform = on ? `translateX(${w}px)` : ''; }); });
+})();
+
+/* ---------- 2. Navigation ---------- */
+(function () {
+  const menus = {
+    store: [['Shop', 1, ['Shop the Latest', 'Laptops', 'Phones', 'Watch', 'Accessories']], ['Quick Links', 0, ['Find a Store', 'Order Status', 'Financing', 'Trade In']], ['Shop Special Stores', 0, ['Certified Refurbished', 'Education', 'Business']]],
+    mac: [['Explore Laptops', 1, ['Air Studio', 'Studio Pro', 'Compare', 'Switch to Us']], ['Shop Laptops', 0, ['Shop Laptops', 'Accessories', 'Financing']], ['More from Laptops', 0, ['Support', 'Care', 'Apps']]],
+    phone: [['Explore Phones', 1, ['Lumen Pro', 'Lumen', 'Lumen Air', 'Compare']], ['Shop Phones', 0, ['Shop Phones', 'Accessories', 'Trade In']]],
+    watch: [['Explore Watch', 1, ['Orbit Watch', 'Orbit Ultra', 'Compare']], ['Shop Watch', 0, ['Shop Watch', 'Bands']]],
+    audio: [['Explore Audio', 1, ['Pods', 'Pods Pro', 'Pods Max']], ['Shop Audio', 0, ['Shop Audio', 'Accessories']]],
+    support: [['Explore Support', 1, ['Phones', 'Laptops', 'Watch', 'Billing']], ['Get Help', 0, ['Community', 'Check Coverage', 'Repair']]],
+  };
+  const nav = $('#gnav'), fly = $('#gnFly'), inn = $('#gnIn'), cur = $('#gnCurtain'); let openT = 0, closeT = 0, current = null;
+  const fill = k => {
+    let gd = 0;
+    inn.innerHTML = menus[k].map(([h, elev, items]) => { const d0 = gd; gd += elev ? 80 : 40; return `<div class="grp ${elev ? 'elev' : 'norm'}"><div class="gh it" style="transition-delay:${d0 + 80}ms">${h}</div>${items.map((t, i) => `<a class="it" href="#w-globalnav" style="transition-delay:${d0 + i * 20 + 80}ms">${t}</a>`).join('')}</div>`; }).join('');
+  };
+  const open = k => {
+    clearTimeout(closeT); if (current === k) return; const first = !current; current = k;
+    $$('.gnav li a').forEach(a => a.classList.toggle('cur', a.dataset.m === k));
+    fly.classList.remove('show'); fill(k);
+    const h = inn.scrollHeight + 44, rate = first ? clamp(h / 2, 240, 480) : 120;
+    fly.style.setProperty('--fly-rate', (reduced() ? 0 : rate) + 'ms'); fly.style.height = h + 'px';
+    nav.classList.add('open'); cur.classList.add('on'); requestAnimationFrame(() => requestAnimationFrame(() => fly.classList.add('show')));
+  };
+  const close = () => { closeT = setTimeout(() => { current = null; fly.classList.remove('show'); fly.style.height = '44px'; nav.classList.remove('open'); cur.classList.remove('on'); $$('.gnav li a').forEach(a => a.classList.remove('cur')); }, 120); };
+  $$('.gnav li a[data-m]').forEach(a => { a.addEventListener('mouseenter', () => { clearTimeout(openT); openT = setTimeout(() => open(a.dataset.m), 120); }); a.addEventListener('mouseleave', () => clearTimeout(openT)); a.addEventListener('click', e => { e.preventDefault(); current === a.dataset.m ? close() : open(a.dataset.m); }); a.setAttribute('href', '#w-globalnav'); });
+  nav.addEventListener('mouseleave', close); nav.addEventListener('mouseenter', () => clearTimeout(closeT)); cur.addEventListener('click', close);
+
+  /* hamburger: collapse to the middle (ease-in), then rotate into an X (ease-out), 0.24s */
+  const w = $('#mmWrap'), b1 = $('#hb1'), b2 = $('#hb2'), menu = $('#mmMenu'); let isOpen = false;
+  const P = { a: [[2, 5, 16, 5], [2, 12, 16, 12]], m: [[2, 9, 16, 9], [2, 9, 16, 9]], x: [[3.5, 3.5, 15, 15], [3.5, 15, 15, 3.5]] };
+  const set = (A, B, t) => [b1, b2].forEach((el, i) => el.setAttribute('points', A[i].map((v, j) => lerp(v, B[i][j], t).toFixed(2)).reduce((s, v, j) => s + (j === 2 ? ',' : j ? ' ' : '') + v, '')));
+  const morph = (from, to) => tween(120, t => t * t, t => set(P[from], P.m, t), () => tween(120, easeOutQuad, t => set(P.m, P[to], t)));
+  $('#mmBtn').addEventListener('click', () => {
+    isOpen = !isOpen; morph(isOpen ? 'a' : 'x', isOpen ? 'x' : 'a'); w.classList.toggle('open', isOpen);
+    menu.style.height = isOpen ? (w.clientHeight - 48) + 'px' : '0px';
+    $$('li', menu).forEach((li, i) => li.style.transitionDelay = isOpen ? (200 + i * 20) + 'ms' : '0ms');
+  });
+
+  /* local nav: background once stuck */
+  const sc = $('#lnScroll'), ln = $('#lnav'); sc.addEventListener('scroll', () => ln.classList.toggle('stuck', sc.scrollTop > 90), { passive: true });
+
+  /* floating local nav: radius 18 → 32 with expand progress, .4s ease-out */
+  const fln = $('#fln'), pick = $('#flnPick'); let ex = false;
+  const draw = p => { fln.style.borderRadius = (32 - 14 * (1 - p)) + 'px'; pick.style.height = (p * 150) + 'px'; pick.style.opacity = p; pick.style.paddingTop = (18 * p) + 'px'; pick.style.paddingBottom = (8 * p) + 'px'; };
+  draw(0); let pc = 0;
+  $('#flnBtn').addEventListener('click', () => { ex = !ex; const from = pc, to = ex ? 1 : 0; tween(400, easeOutQuad, t => { pc = lerp(from, to, t); draw(pc); }); $('#flnBtn').textContent = ex ? 'Close' : 'Models'; });
+})();
+
+/* ---------- 3. Buttons ---------- */
+(function () { const pp = $('#ppDemo'); let playing = true; pp.addEventListener('click', () => { playing = !playing; pp.innerHTML = icon(playing ? 'pause.fill' : 'play.fill'); pp.setAttribute('aria-label', playing ? 'Pause' : 'Play'); }); })();
+
+/* ---------- 4. Heroes ---------- */
+(function () { const r = $('#ribbonEl'); const play = () => { r.classList.remove('drop'); void r.offsetWidth; if (!reduced()) r.classList.add('drop'); }; $('#ribbonReplay').addEventListener('click', play);
+  new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { play(); o.disconnect(); } }, { threshold: .6 }).observe(r); })();
+
+/* ---------- 5. Cards + modal ---------- */
+const Modal = (() => {
+  const m = document.createElement('div'); m.className = 'modal'; m.setAttribute('role', 'dialog'); m.setAttribute('aria-modal', 'true');
+  m.innerHTML = '<div class="mc"><button class="closeb" aria-label="Close">' + icon('xmark') + '</button><div class="body"></div></div>'; document.body.appendChild(m);
+  let back = null;
+  const close = () => { m.classList.remove('open'); document.documentElement.style.overflow = ''; back && back.focus(); };
+  m.addEventListener('click', e => { if (e.target === m) close(); }); $('.closeb', m).addEventListener('click', close);
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && m.classList.contains('open')) close(); });
+  return { open(html, full, from) { back = from || document.activeElement; $('.body', m).innerHTML = html; m.classList.toggle('full', !!full); m.scrollTop = 0; m.classList.add('open'); document.documentElement.style.overflow = 'hidden'; setTimeout(() => $('.closeb', m).focus(), 30); } };
+})();
+(function () {
+  const feats = [['Camera', 'A 48MP camera that sees in the dark.', 'linear-gradient(135deg,#30305a,#000)'], ['Display', 'Brighter outside. Dimmer at night.', 'linear-gradient(135deg,#f6d365,#fda085)'], ['Battery', 'The longest battery life ever.', 'linear-gradient(135deg,#84fab0,#8fd3f4)'], ['Design', 'Tough outside. Light in hand.', 'linear-gradient(135deg,#cfd9df,#e2ebf0)'], ['Privacy', 'Your data stays yours.', 'linear-gradient(135deg,#a18cd1,#fbc2eb)']];
+  $('#fcards').innerHTML = feats.map(([l, h, g], i) => `<div class="fcard"><div class="lbl">${l}</div><div class="t-card-headline" style="margin-top:6px">${h}</div><div class="art" style="background:${g}"></div><button class="plusb" data-i="${i}" aria-label="More about ${l}">${icon('plus')}</button></div>`).join('');
+  $$('#fcards .plusb').forEach(b => b.addEventListener('click', () => { const [l, h, g] = feats[+b.dataset.i]; Modal.open(`<div class="t-eyebrow" style="color:var(--glyph-2)">${l}</div><div class="t-headline" style="margin:6px 0 24px">${h}</div><div style="height:320px;border-radius:18px;background:${g};margin-bottom:28px"></div><p class="t-intro" style="color:var(--glyph-2)">Modals on apple.com crossfade over .4s with a 48% scrim. The close button stays stuck to the top corner while you scroll this card, and Escape or a click outside closes it.</p>${'<p class="t-body" style="color:var(--glyph-2)">More detail goes here, so the card is long enough to scroll and you can watch the close button stay put.</p>'.repeat(6)}`, false, b); }));
+  $$('[data-modal]').forEach(b => b.addEventListener('click', () => { const k = b.dataset.modal;
+    if (k === 'video') Modal.open('<div class="vmodal"><div class="frame">' + icon('play.fill') + '&nbsp; Film</div></div>', false, b);
+    else Modal.open(`<div class="t-headline">${k === 'full' ? 'Full-screen modal' : 'Page overlay'}</div><p class="t-intro" style="color:var(--glyph-2)">${k === 'full' ? 'Covers the whole page with the background colour. For long-form content like a product tour.' : 'An 816px card with 18px corners over a 48% scrim.'}</p>${'<p class="t-body" style="color:var(--glyph-2)">Scroll to see the sticky close button.</p>'.repeat(10)}`, k === 'full', b); }));
+})();
+
+/* ---------- 6. Galleries ---------- */
+(function () {
+  const sc = $('#scrollerA'), tr = $('.track', sc);
+  const g = [['#ff9a8b', '#ff6a88'], ['#a18cd1', '#fbc2eb'], ['#84fab0', '#8fd3f4'], ['#f6d365', '#fda085'], ['#30305a', '#000'], ['#cfd9df', '#a3b1c6']];
+  tr.innerHTML = g.map(([a, b], i) => `<div class="card" style="background:linear-gradient(160deg,${a},${b})"><div class="t-reduced" style="font-weight:600;opacity:.9">Chapter ${i + 1}</div><div class="t-card-headline" style="margin-top:6px">${['Shot on Lumen', 'Made for you', 'All day, every day', 'Bright ideas', 'Night mode', 'Built to last'][i]}</div></div>`).join('');
+  const [pv, nx] = $$('.paddle', sc);
+  const upd = () => { pv.disabled = tr.scrollLeft < 4; nx.disabled = tr.scrollLeft > tr.scrollWidth - tr.clientWidth - 4; };
+  tr.addEventListener('scroll', upd, { passive: true }); upd();
+  [pv, nx].forEach(b => b.addEventListener('click', () => { const c = $('.card', tr).offsetWidth + 20; tr.scrollBy({ left: +b.dataset.d * c }); }));
+
+  /* timed dotnav */
+  const tg = $('#tgEl'), dots = $('#tgDots'), pp = $('#tgPP');
+  const slides = [['Lumen Pro', 'Hello, new era.', '#30305a,#000'], ['Air Studio', 'Light. Years ahead.', '#ff9a8b,#ff6a88'], ['Orbit Watch', 'Your health, on your wrist.', '#84fab0,#2f9e8f'], ['Pods Max', 'Sound, reimagined.', '#a18cd1,#5b3f8c']];
+  tg.insertAdjacentHTML('afterbegin', slides.map(([h, s, c], i) => `<div class="tslide" style="background:linear-gradient(160deg,${c});opacity:${i ? 0 : 1};transition:opacity .6s var(--ease)"><div><div class="t-headline">${h}</div><div class="t-intro" style="opacity:.85">${s}</div></div></div>`).join(''));
+  dots.innerHTML = slides.map((_, i) => `<button role="tab" aria-label="Slide ${i + 1}"><span class="fill"></span></button>`).join('');
+  const sl = $$('.tslide', tg), db = $$('button', dots); let cur = 0, playing = !reduced(), t0 = 0, elapsed = 0, raf = 0;
+  const show = i => { cur = i; sl.forEach((s, j) => s.style.opacity = j === i ? 1 : 0); db.forEach((d, j) => { d.classList.toggle('on', j === i); d.setAttribute('aria-selected', j === i); $('.fill', d).style.width = '0'; }); elapsed = 0; t0 = performance.now(); };
+  const loop = now => { if (playing) { const p = clamp((elapsed + now - t0) / 3000, 0, 1); $('.fill', db[cur]).style.width = (p * 100) + '%'; if (p >= 1) show((cur + 1) % slides.length); } raf = requestAnimationFrame(loop); };
+  db.forEach((d, i) => d.addEventListener('click', () => show(i)));
+  pp.addEventListener('click', () => { if (playing) { elapsed += performance.now() - t0; } else t0 = performance.now(); playing = !playing; pp.innerHTML = icon(playing ? 'pause.fill' : 'play.fill'); pp.setAttribute('aria-label', playing ? 'Pause' : 'Play'); });
+  if (!playing) pp.innerHTML = icon('play.fill');
+  show(0); new IntersectionObserver(es => { if (es[0].isIntersecting) { if (!raf) raf = requestAnimationFrame(loop); } else { cancelAnimationFrame(raf); raf = 0; } }).observe(tg);
+
+  /* tab gallery */
+  const fg = $('#fgEl'), items = [['Cinematic mode', 'Shift focus after you shoot.', '#30305a,#000'], ['Action mode', 'Smooth video, even on the run.', '#f6d365,#fda085'], ['Macro', 'Get close. Really close.', '#84fab0,#8fd3f4']];
+  $('.media', fg).innerHTML = items.map(([, , c], i) => `<div class="${i ? '' : 'on'}" style="background:linear-gradient(160deg,${c})"></div>`).join('');
+  $('.tabs', fg).innerHTML = items.map(([t], i) => `<button class="button reduced ${i ? 'secondary-neutral' : 'neutral'}">${t}</button>`).join('');
+  const cap = $('.cap', fg); cap.textContent = items[0][1];
+  $$('.tabs button', fg).forEach((b, i) => b.addEventListener('click', () => { $$('.media div', fg).forEach((d, j) => d.classList.toggle('on', i === j)); $$('.tabs button', fg).forEach((x, j) => x.className = 'button reduced ' + (i === j ? 'neutral' : 'secondary-neutral')); cap.style.opacity = 0; setTimeout(() => { cap.textContent = items[i][1]; cap.style.opacity = 1; }, 150); }));
+
+  /* colour swatches */
+  const fin = [['Desert Titanium', '#d6c3a5', '#a58e6f'], ['Natural Titanium', '#d3d0c9', '#9e9a92'], ['Black Titanium', '#4b4b52', '#1c1c1f'], ['Deep Blue', '#3b4a6b', '#1f2a40']];
+  const cn = $('#colornav'), dev = $('#swDevice'), lbl = $('#colornavLbl');
+  cn.innerHTML = fin.map(([n, a], i) => `<button role="radio" aria-checked="${!i}" aria-label="${n}"><i style="background:${a}"></i></button>`).join('');
+  const pickC = i => { $$('button', cn).forEach((b, j) => b.setAttribute('aria-checked', i === j)); dev.style.background = `linear-gradient(160deg, ${fin[i][1]}, ${fin[i][2]})`; lbl.textContent = fin[i][0]; };
+  $$('button', cn).forEach((b, i) => b.addEventListener('click', () => pickC(i))); pickC(0);
+})();
+
+/* ---------- 7. Scroll-driven ---------- */
+(function () {
+  const g = $('#sfiEl'), its = $$('.it', g);
+  new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) { its.forEach((el, i) => setTimeout(() => { const s = performance.now(); tween(900, t => t, t => { const ty = easeInOutQuad(clamp((performance.now() - s) / 700, 0, 1)); el.style.opacity = easeInOutQuad(t); el.style.transform = `translateY(${30 * (1 - ty)}px)`; }); }, reduced() ? 0 : i * 150)); }
+    else its.forEach(el => { el.style.opacity = 0; el.style.transform = 'translateY(30px)'; });
+  }), { threshold: .35 }).observe(g);
+  g.classList.remove('armed'); its.forEach(el => { el.style.opacity = 0; el.style.transform = 'translateY(30px)'; });
+
+  const wd = $('#wordsEl'); wd.innerHTML = wd.textContent.split(' ').map(w => `<span class="w"><span>${w}</span></span> `).join('');
+  const ws = $$('.w span', wd); let shown = false;
+  const chk = () => { const r = wd.getBoundingClientRect(); const on = r.top < innerHeight * .85 && r.bottom > 0;
+    if (on && !shown) { shown = true; ws.forEach((s, i) => setTimeout(() => tween(500, easeOutQuad, t => s.style.transform = `translateY(${105 * (1 - t)}%)`), reduced() ? 0 : i * 60)); }
+    if (!on && r.top > innerHeight && shown) { shown = false; ws.forEach(s => s.style.transform = 'translateY(105%)'); } };
+
+  const seq = $('#seqEl'), ps = $$('.steps p', seq), vs = $$('.vis div', seq);
+  const scrub = $('#scrubEl'), cv = $('#scrubCanvas'), ctx = cv.getContext('2d'), gt = $('#gradText');
+  const progressOf = el => { const r = el.getBoundingClientRect(); return clamp(-r.top / (r.height - innerHeight + 52), 0, 1); };
+  const drawFrame = p => { /* stand-in for video.currentTime = duration * p */
+    const W = cv.width, H = cv.height; ctx.fillStyle = '#000'; ctx.fillRect(0, 0, W, H);
+    const cx = W / 2, cy = H / 2, open = p;
+    ctx.save(); ctx.translate(cx, cy); ctx.rotate((-12 + 12 * open) * Math.PI / 180);
+    const gw = 180 + 260 * open, gh = 300 - 40 * open; const grd = ctx.createLinearGradient(-gw / 2, 0, gw / 2, 0); grd.addColorStop(0, '#5b5b63'); grd.addColorStop(.5, '#c9c9cf'); grd.addColorStop(1, '#5b5b63');
+    ctx.fillStyle = grd; const r = 28; ctx.beginPath(); ctx.roundRect(-gw / 2, -gh / 2, gw, gh, r); ctx.fill();
+    ctx.fillStyle = `hsl(${220 + 60 * p} 70% ${20 + 30 * p}%)`; ctx.beginPath(); ctx.roundRect(-gw / 2 + 10, -gh / 2 + 10, gw - 20, gh - 20, r - 8); ctx.fill();
+    ctx.restore(); ctx.fillStyle = 'rgba(255,255,255,.7)'; ctx.font = '600 16px -apple-system, Inter, sans-serif'; ctx.fillText(`currentTime = duration × ${p.toFixed(2)}`, 24, H - 24);
+  };
+  const onScroll = () => {
+    chk();
+    const p = progressOf(seq), k = Math.min(ps.length - 1, Math.floor(p * ps.length)); ps.forEach((x, i) => x.classList.toggle('on', i === k)); vs.forEach((x, i) => x.classList.toggle('on', i === k));
+    const q = progressOf(scrub); drawFrame(q); gt.style.setProperty('--p', (q * 100).toFixed(1) + '%');
+  };
+  addEventListener('scroll', onScroll, { passive: true }); addEventListener('resize', onScroll); onScroll();
+})();
+
+/* ---------- 8. Forms ---------- */
+(function () {
+  const ch = $$('#choicesEl .choice:not(.dis)');
+  const pick = c => { ch.forEach(x => { x.classList.toggle('on', x === c); x.setAttribute('aria-checked', x === c); }); };
+  ch.forEach((c, i) => { c.addEventListener('click', () => pick(c)); c.addEventListener('keydown', e => { const d = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key]; if (d) { e.preventDefault(); const n = ch[clamp(i + d, 0, ch.length - 1)]; pick(n); n.focus(); } if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); pick(c); } }); });
+  pick($('#choicesEl .choice.on'));
+  const sg = $('#segw'), th = $('.th', sg), bs = $$('button', sg);
+  const T = new Spring(0, null, .1), Wd = new Spring(0, null, .1); const r = () => { th.style.transform = `translateX(${T.x}px)`; th.style.width = Wd.x + 'px'; }; T.u = Wd.u = r;
+  const go = (i, anim) => { bs.forEach((b, j) => b.classList.toggle('on', i === j)); const b = bs[i]; if (anim) { T.to(b.offsetLeft, M.snappy); Wd.to(b.offsetWidth, M.snappy); } else { T.set(b.offsetLeft); Wd.set(b.offsetWidth); } };
+  bs.forEach((b, i) => b.addEventListener('click', () => go(i, true))); requestAnimationFrame(() => go(0, false));
+  const so = $('#searchOv'), si = $('input', so); $$('.ql a', so).forEach((a, i) => a.style.transitionDelay = (80 + i * 20) + 'ms');
+  si.addEventListener('focus', () => { so.classList.remove('show'); void so.offsetWidth; requestAnimationFrame(() => so.classList.add('show')); });
+  new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { so.classList.add('show'); o.disconnect(); } }, { threshold: .6 }).observe(so);
+})();
+
+/* ---------- 10. Content ---------- */
+(function () {
+  $$('#accEl .ai').forEach(ai => { const b = $('.ah', ai), body = $('.ab', ai);
+    b.addEventListener('click', () => { const open = !ai.classList.contains('open'); ai.classList.toggle('open', open); b.setAttribute('aria-expanded', open);
+      if (open) { body.style.height = body.scrollHeight + 'px'; } else { body.style.height = body.scrollHeight + 'px'; requestAnimationFrame(() => body.style.height = '0px'); } });
+    body.addEventListener('transitionend', () => { if (ai.classList.contains('open')) body.style.height = 'auto'; }); });
+  const models = { 'Lumen Pro': ['6.3″', '48MP Fusion + 5x', 'Up to 33 hrs', 'linear-gradient(160deg,#d3d0c9,#9e9a92)', 150], 'Lumen Pro Max': ['6.9″', '48MP Fusion + 5x', 'Up to 37 hrs', 'linear-gradient(160deg,#d6c3a5,#a58e6f)', 160], 'Lumen': ['6.1″', '48MP Fusion', 'Up to 26 hrs', 'linear-gradient(160deg,#a8edea,#6cc6c0)', 140], 'Lumen Air': ['6.6″', '48MP Fusion', 'Up to 27 hrs', 'linear-gradient(160deg,#e0c3fc,#8ec5fc)', 152] };
+  const names = Object.keys(models), cmp = $('#cmpEl');
+  cmp.innerHTML = [0, 1, 2].map(c => `<div class="col"><div class="cselect"><select aria-label="Model ${c + 1}">${names.map((n, i) => `<option ${i === c ? 'selected' : ''}>${n}</option>`).join('')}</select>${icon('chevron.down')}</div><div class="body"></div></div>`).join('');
+  const drawC = col => { const m = models[$('select', col).value]; $('.body', col).innerHTML = `<div class="dev"><i style="height:${m[4]}px;background:${m[3]}"></i></div><div class="rowv"><b>${m[0]}</b><span>display</span></div><div class="rowv"><b>${m[1]}</b><span>camera</span></div><div class="rowv"><b>${m[2]}</b><span>video playback</span></div>`; };
+  $$('.col', cmp).forEach(col => { drawC(col); $('select', col).addEventListener('change', () => drawC(col)); });
+  const tb = $('#tabsEl'), tbs = $$('.tl button', tb), pn = $$('.pane', tb);
+  tbs.forEach((b, i) => b.addEventListener('click', () => { tbs.forEach((x, j) => x.classList.toggle('on', i === j)); pn.forEach((x, j) => x.classList.toggle('on', i === j)); }));
+  const dir = [['Shop and Learn', ['Store', 'Laptops', 'Phones', 'Watch', 'Audio', 'Gift Cards']], ['Account', ['Manage Your Account', 'Store Account', 'Cloud']], ['Services', ['Music', 'TV', 'Fitness', 'News', 'Arcade']], ['For Business', ['Business', 'Shop for Business']], ['About Us', ['Newsroom', 'Leadership', 'Careers', 'Contact Us']]];
+  $('#dirEl').innerHTML = dir.map(([h, l]) => `<div><h5><button aria-expanded="false">${h}${icon('chevron.down')}</button></h5><ul>${l.map(x => `<li><a href="#w-footer">${x}</a></li>`).join('')}</ul></div>`).join('');
+  $$('#dirEl > div').forEach(d => { const b = $('h5 button', d), ul = $('ul', d); b.addEventListener('click', () => { if (innerWidth > 833) return; const o = !d.classList.contains('open'); d.classList.toggle('open', o); b.setAttribute('aria-expanded', o); ul.style.height = o ? ul.scrollHeight + 'px' : '0px'; }); });
+  addEventListener('resize', () => { if (innerWidth > 833) $$('#dirEl ul').forEach(u => u.style.height = ''); });
+})();
+
+/* ---------- 11. iOS controls on the web ---------- */
+(function () {
+  makeSwitch($('#wiSw'), { on: true, tint: 'var(--green-ios)', label: 'Notifications' });
+  makeSegmented($('#wiSeg'), ['Day', 'Week', 'Month'], 0);
+  makeSlider($('#wiSl'), { value: .4, width: 220 });
+  makeStepper($('#wiStp'), { value: 1, min: 1, max: 10, onChange: v => $('#wiStpOut').textContent = 'Qty ' + v });
+  let s = 0; $('#wiMenu').addEventListener('click', e => openMenu(e.currentTarget, ['Featured', 'Newest', 'Price: Low to High', 'Price: High to Low'].map((t, i) => ({ t, checked: i === s, do: () => { s = i; } })), { checks: true }));
+  const rows = [['Account', '#0088FF'], ['Notifications', '#FF383C'], ['Privacy', '#34C759'], ['Sign Out', null]];
+  const list = $('#wiList');
+  list.innerHTML = rows.map(([t, c], i) => `<div class="cell tap" style="--rh:52px;--pl:20px" data-i="${i}">${c ? `<div class="ico" style="background:${c}"></div>` : ''}<div class="ct"><div class="ti" ${c ? '' : 'style="color:var(--red-ios)"'}>${t}</div>${c ? icon('chevron.right', 'chev') : ''}</div></div>`).join('');
+  wireCells(list);
+  const st = $('#wiStage');
+  $('[data-i="3"]', list).addEventListener('click', () => {
+    const sc = document.createElement('div'); sc.style.cssText = 'position:absolute;inset:0;background:#000;opacity:0;z-index:5'; st.appendChild(sc);
+    const a = document.createElement('div'); a.className = 'wi-as'; a.style.cssText = 'position:absolute;left:16px;right:16px;bottom:16px;z-index:6;max-width:400px;margin:0 auto';
+    a.innerHTML = `<div style="border-radius:26px;overflow:hidden;background:var(--mat-thick);-webkit-backdrop-filter:blur(40px);backdrop-filter:blur(40px)"><div style="padding:14px;text-align:center;font:400 13px var(--text);color:var(--label2)">Sign out of your account on this device?</div><button style="width:100%;height:57px;border:0;background:none;color:var(--red-ios);font:400 20px var(--text);box-shadow:inset 0 .5px 0 var(--sep);cursor:pointer">Sign Out</button></div><button style="margin-top:8px;width:100%;height:57px;border:0;border-radius:26px;background:var(--mat-thick);color:var(--tint);font:600 20px var(--text);cursor:pointer">Cancel</button>`;
+    st.appendChild(a);
+    const S = new Spring(0, v => { a.style.transform = `translateY(${(1 - v) * 260}px)`; sc.style.opacity = .2 * clamp(v, 0, 1); }, .001); S.to(1, M.sheet);
+    const close = () => S.to(0, M.smooth, { done: () => { a.remove(); sc.remove(); } });
+    $$('button', a).forEach(b => b.addEventListener('click', close)); sc.addEventListener('click', close);
+  });
+})();
+</script>
+<script>
+/* ---------- Boot: TOC, scroll-spy, toolbar ---------- */
+hydrateIcons();
+(function toc() {
+  const list = $('#tocList'); let html = '';
+  $$('section.cat').forEach(sec => {
+    const comps = $$('article.comp', sec);
+    html += `<li><a class="cat" href="#${sec.id}">${sec.dataset.title}<span>${comps.length}</span></a><ol>`;
+    comps.forEach(a => { const t = a.dataset.title || $('h3', a).textContent; const h3 = $('h3', a); if (h3 && !$('.perma', h3)) h3.insertAdjacentHTML('beforeend', `<a class="perma" href="#${a.id}" aria-label="Link to ${t}">#</a>`);
+      html += `<li><a href="#${a.id}" data-k="${(t + ' ' + (a.dataset.k || '')).toLowerCase()}">${t}</a></li>`; });
+    html += '</ol></li>';
+  });
+  list.innerHTML = html;
+  $('#tocFilter').addEventListener('input', e => { const q = e.target.value.trim().toLowerCase();
+    $$('#tocList > li').forEach(li => { let any = false; $$('ol a', li).forEach(a => { const hit = !q || a.dataset.k.includes(q); a.parentElement.classList.toggle('hide', !hit); any = any || hit; }); li.classList.toggle('hide', !any); }); });
+  const links = new Map($$('#tocList ol a').map(a => [a.getAttribute('href').slice(1), a]));
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { $$('#tocList a.on').forEach(x => x.classList.remove('on')); const a = links.get(e.target.id); if (a) { a.classList.add('on'); a.scrollIntoView({ block: 'nearest' }); } } }), { rootMargin: '-30% 0px -60% 0px' });
+  $$('article.comp').forEach(a => io.observe(a));
+  $('#tocList').addEventListener('click', e => { if (e.target.closest('a')) document.body.classList.remove('toc-open'); });
+  $('#menuBtn').addEventListener('click', () => document.body.classList.toggle('toc-open'));
+})();
+(function toolbar() {
+  const pref = (() => { try { return localStorage.getItem('aui-web-theme'); } catch (_) { return null; } })() || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  root.dataset.theme = pref;
+  makeSegmented($('#themeCtl'), ['Light', 'Dark'], pref === 'dark' ? 1 : 0, i => { root.dataset.theme = i ? 'dark' : 'light'; try { localStorage.setItem('aui-web-theme', root.dataset.theme); } catch (_) {} }, { small: true });
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) root.classList.add('rm');
+  makeSwitch($('#rmSw'), { on: root.classList.contains('rm'), small: true, onChange: v => root.classList.toggle('rm', v) });
+})();
+</script>
+</body>
+</html>
